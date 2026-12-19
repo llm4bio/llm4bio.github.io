@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "88a284501196",
-    "date": "2024-11-18",
-    "title": "TrialGPT",
-    "source": "Nature Communications",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://www.nature.com/articles/s41467-024-53081-z.pdf",
-    "links": [
-      "https://github.com/ncbi-nlp/TrialGPT"
-    ]
-  },
-  {
     "id": "0e094412f241",
     "date": "2024-10-31",
     "title": "Empowering biomedical discovery with AI agents",
