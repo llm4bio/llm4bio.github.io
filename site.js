@@ -46,8 +46,10 @@ function compactByline(line) {
 
 const papers = Array.from(document.querySelectorAll('#papers li'), row => {
   const link = row.querySelector('h3 a');
-  const chineseTags = Array.from(row.querySelectorAll('.tags span'), tag => tag.dataset.zh);
-  const index = normalize([row.textContent, link.href, row.dataset.keywords, ...chineseTags].join(' '));
+  const tags = row.querySelector('.tags');
+  const labels = [...tags.children].sort((a, b) => compareTags(a.textContent, b.textContent));
+  const index = normalize([row.textContent, link.href, row.dataset.keywords, ...labels.map(tag => tag.dataset.zh)].join(' '));
+  tags.replaceChildren(...labels);
   link.target = '_blank';
   link.rel = 'noopener';
   compactByline(row.querySelector('p'));

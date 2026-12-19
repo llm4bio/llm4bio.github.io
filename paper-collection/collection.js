@@ -1,0 +1,681 @@
+import {connectOwner, openEditor} from './tag-store.js?v=7';
+
+const $ = selector => document.querySelector(selector);
+const grid = $('#grid');
+const search = $('#query');
+const year = $('#year');
+const menu = $('#tag-menu');
+const toggle = $('#toggle-tags');
+const detail = $('#detail');
+const editor = $('#editor');
+const input = $('#tag-input');
+const titleInput = $('#title-input');
+const retry = $('#retry-save');
+const saveState = $('#save-state');
+const deletePaper = $('#delete-paper');
+const confirmation = $('#delete-confirmation');
+const linkWork = $('#link-work');
+const picker = $('#related-picker');
+const workQuery = $('#work-query');
+const workLabel = $('#work-label');
+const workForm = $('#work-link-form');
+const editMessage = $('#editor-message');
+const selected = new Set();
+const cards = new Map();
+const pending = new Map();
+let papers = [];
+let overrides = {};
+let tagNames = [];
+let owner;
+let current;
+let draft;
+let related;
+let saving = false;
+let deleting = false;
+let saveTimer;
+let noticeTimer;
+
+// Match the colors of related subjects on the Publications page.
+const hues = new Map(Object.entries({
+  Protein: 245, Agent: 317, Design: 263, Benchmark: 157, AI: 289,
+  Cell: 188, AI4Science: 252, Optimization: 20, DNA: 342, RNA: 248,
+  'De novo': 147, Folding: 294, AIVC: 309, Binder: 252, LLM: 289,
+  Review: 231, Health: 197, News: 16, Peptide: 168, Antibody: 180,
+  Structure: 242, 'Drug discovery': 245,
+  'Small molecule': 220, Dynamics: 152, 'Generative model': 298,
+  Biology: 163, Cancer: 354, 'David Baker': 283, Skills: 270,
+  LLMs: 289, 'Cyclic peptides': 168, 'Peptide design': 263, 'Binder design': 252,
+  'Flow matching': 298, 'Protein dynamics': 152, 'Protein surfaces': 242,
+  Benchmarking: 157, 'World models': 309, 'Virtual screening': 302,
+  'Enzyme evolution': 283, 'Multi-agent AI': 317, 'All-atom design': 258,
+  'Interaction design': 235, 'Binding interfaces': 180, 'Small molecules': 220,
+  'High throughput': 175, 'Target discovery': 227, 'Disease biology': 197,
+  'RNA folding': 248, 'Cotranscriptional folding': 349, 'RNA biosensors': 238,
+  Riboswitches: 163, 'Receptor states': 4, GPCRs: 147, TLR4: 192,
+  'Biomolecular dynamics': 354, 'MD simulations': 312, 'Conformational ensembles': 188,
+  'Hydration water': 200, smFRET: 322, Diffusion: 359, Subdiffusion: 270,
+  'Self-similarity': 231, 'Neutron scattering': 288, 'Many-body effects': 10,
+  'Non-ergodicity': 16, Anharmonicity: 20, Ergodicity: 333, Entropy: 338, Aging: 342
+}));
+
+function hue(name) {
+  if (hues.has(name)) return hues.get(name);
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.codePointAt(0)) % 360;
+  return hash;
+}
+
+function tagButton(name, action, description) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tag';
+  button.style.setProperty('--hue', hue(name));
+  button.textContent = name;
+  button.title = description + name;
+  button.setAttribute('aria-label', button.title);
+  button.addEventListener('click', () => action(name));
+  return button;
+}
+
+function filterButton(name) {
+  return tagButton(name, selectTag, text('Filter by ', '筛选标签 '));
+}
+
+function link(url, label) {
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.textContent = label;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  return anchor;
+}
+
+function tagsOf(paper) {
+  return pending.get(paper)?.after.tags ?? overrides[paper.id] ?? paper.tags;
+}
+
+function titleOf(paper) {
+  return pending.get(paper)?.after.title ?? paper.title;
+}
+
+function metadata(time, paper) {
+  time.dateTime = paper.date;
+  time.textContent = paper.date.replaceAll('-', '/');
+  time.title = text('Collection date', '收藏日期');
+}
+
+function makeCard(paper, index) {
+  const card = $('#card-template').content.firstElementChild.cloneNode(true);
+  const image = card.querySelector('img');
+  image.loading = index < 4 ? 'eager' : 'lazy';
+  image.src = 'covers/' + paper.id + '.webp';
+  const title = card.querySelector('.open-paper');
+  title.addEventListener('click', () => showPaper(paper));
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'more-tags';
+  more.textContent = '…';
+  more.setAttribute('aria-haspopup', 'dialog');
+  more.addEventListener('click', () => showPaper(paper));
+  const source = card.querySelector('.source');
+  source.href = paper.url;
+  source.textContent = paper.source;
+  card.querySelector('.edit').addEventListener('click', () => showPaper(paper));
+  cards.set(paper, {card, more});
+  grid.append(card);
+}
+
+function refresh() {
+  const frequency = new Map();
+  for (const paper of papers) {
+    const entry = cards.get(paper);
+    const {card, more} = entry;
+    const tags = [...tagsOf(paper)].sort(compareTags);
+    for (const tag of tags) frequency.set(tag, (frequency.get(tag) || 0) + 1);
+    const title = titleOf(paper);
+    card.querySelector('.open-paper span').textContent = title;
+    card.querySelector('.open-paper').title = title;
+    const keywords = [title, paper.source, paper.date, paper.url, ...paper.links, ...tags];
+    entry.keywords = ' ' + normalize(keywords.join(' '));
+    more.hidden = true;
+    more.setAttribute('aria-label', text('Show all tags for ', '查看全部标签 · ') + title);
+    card.querySelector('.tags').replaceChildren(...tags.map(filterButton), more);
+    card.querySelector('.source').title = text('Open source · ', '打开原文 · ') + paper.source;
+    metadata(card.querySelector('time'), paper);
+    const edit = card.querySelector('.edit');
+    edit.hidden = !owner;
+    const failed = Boolean(pending.get(paper)?.error);
+    edit.classList.toggle('unsaved', failed);
+    edit.title = failed ? text('Unsaved changes. Retry', '尚未保存，点击重试') : text('Edit paper', '编辑论文');
+    edit.setAttribute('aria-label', edit.title + ' · ' + title);
+  }
+  tagNames = [...frequency.keys()].sort((a, b) => frequency.get(b) - frequency.get(a) || a.localeCompare(b));
+  for (const tag of selected) if (!frequency.has(tag)) selected.delete(tag);
+  $('#choices').replaceChildren(...tagNames.map(filterButton));
+  filter();
+}
+
+function filter() {
+  const query = normalize(search.value);
+  const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
+  let count = 0;
+  for (const [paper, {card, keywords}] of cards) {
+    const visible = paper.date.startsWith(year.value) && [...selected].every(tag => tagsOf(paper).includes(tag))
+      && terms.every(term => keywords.includes(term));
+    card.hidden = !visible;
+    if (visible) count++;
+  }
+  const filtered = Boolean(query || year.value || selected.size);
+  $('#empty').hidden = !papers.length || count > 0;
+  $('#applied').hidden = !filtered;
+  $('#count').textContent = filtered ? count + ' / ' + papers.length : papers.length;
+  $('#count').setAttribute('aria-label', text(count + ' collection entries', count + ' 条收藏'));
+  $('#chosen').replaceChildren(...Array.from(selected, name => tagButton(name, selectTag, text('Remove filter ', '移除筛选 '))));
+  $('#clear-tags').disabled = !selected.size;
+  for (const tag of $('#choices').children) tag.setAttribute('aria-pressed', String(selected.has(tag.textContent)));
+  toggle.classList.toggle('active', selected.size > 0);
+  year.parentElement.classList.toggle('active', Boolean(year.value));
+  scheduleTagLayout();
+}
+
+// Measure the wrapped chips together, then hide whole chips to make room for the ellipsis.
+let layoutFrame;
+function scheduleTagLayout() {
+  if (layoutFrame) return;
+  layoutFrame = requestAnimationFrame(() => {
+    layoutFrame = null;
+    const groups = grid.querySelectorAll('.card:not([hidden]) .tags');
+    for (const group of groups) {
+      for (const button of group.querySelectorAll('[hidden]')) button.hidden = false;
+    }
+    const hidden = [];
+    for (const group of groups) {
+      const more = group.lastElementChild;
+      const last = more.previousElementSibling;
+      const {top, right, bottom} = group.getBoundingClientRect();
+      if (!last || last.getBoundingClientRect().bottom <= bottom + 0.5) {
+        hidden.push(more);
+        continue;
+      }
+      const limit = right - more.offsetWidth - parseFloat(getComputedStyle(group).columnGap);
+      for (let chip = last; chip; chip = chip.previousElementSibling) {
+        const box = chip.getBoundingClientRect();
+        if (box.top <= top + 0.5 || (box.bottom <= bottom + 0.5 && box.right <= limit)) break;
+        hidden.push(chip);
+      }
+    }
+    for (const button of hidden) button.hidden = true;
+  });
+}
+window.addEventListener('resize', scheduleTagLayout);
+document.fonts.ready.then(scheduleTagLayout);
+
+function selectTag(name) {
+  if (selected.has(name)) selected.delete(name);
+  else selected.add(name);
+  if (detail.open) detail.close();
+  filter();
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+function reset() {
+  selected.clear();
+  search.value = '';
+  year.value = '';
+  filter();
+}
+
+function showMenu(open) {
+  menu.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+toggle.addEventListener('click', () => showMenu(menu.hidden));
+$('#clear-tags').addEventListener('click', () => {
+  selected.clear();
+  filter();
+});
+search.addEventListener('input', filter);
+year.addEventListener('change', filter);
+$('#reset').addEventListener('click', reset);
+$('#show-all').addEventListener('click', reset);
+document.addEventListener('click', event => {
+  if (!event.target.closest('#tag-filter')) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.hidden) {
+    showMenu(false);
+    toggle.focus();
+  }
+});
+
+function resource(url, primary) {
+  const {hostname, pathname} = new URL(url);
+  let label = primary ? text('View original', '查看原文') : hostname.replace(/^www\./, '');
+  if (/\.pdf$|\/pdf\b|\/getPdf$/i.test(pathname)) label = 'PDF';
+  else if (hostname === 'github.com') label = primary ? 'GitHub' : 'GitHub · ' + pathname.split('/')[2];
+  else if (hostname === 'huggingface.co') label = 'Hugging Face';
+  else if (hostname === 'doi.org') label = pathname.includes('zenodo.') ? 'Zenodo' : 'DOI';
+  else if (pathname.startsWith('/genome-gazing/')) label = 'Genome Gazing #' + pathname.split('/').at(-1);
+  return link(url, label);
+}
+
+function renderCredit(paper) {
+  const credit = $('#credit');
+  credit.replaceChildren();
+  if (paper.cover === 'typography') credit.textContent = text('Collection cover', '收藏页自制封面');
+  if (paper.cover === 'chart') credit.textContent = text('Chart redrawn from ', '图表数据来源 ');
+  if (paper.credit) {
+    for (const [label, url] of Object.entries(paper.credit)) credit.append(link(url, label));
+  } else if (paper.cover === 'chart') credit.append(link(paper.url, paper.source));
+}
+
+function renderResources() {
+  const resources = $('.resources');
+  resources.replaceChildren(resource(current.url, true));
+  for (const url of current.links) resources.append(resource(url, false));
+  for (const item of related) {
+    const target = item.id ? papers.find(paper => paper.id === item.id) : item;
+    if (!target) continue;
+    const name = item.id ? titleOf(target) : item.label;
+    const pill = document.createElement('span');
+    pill.className = 'related-link';
+    const anchor = link(target.url, name);
+    anchor.title = name;
+    pill.append(anchor);
+    if (owner) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', text('Unlink ', '解除关联 ') + name);
+      remove.addEventListener('click', () => {
+        related = related.filter(work => work !== item);
+        renderResources();
+        queueSave();
+      });
+      pill.append(remove);
+    }
+    resources.append(pill);
+  }
+  linkWork.hidden = !owner;
+  resources.append(linkWork);
+}
+
+function addWork(work) {
+  related = [...related, work];
+  picker.close();
+  renderResources();
+  queueSave();
+}
+
+function workURL() {
+  try {
+    const url = new URL(workQuery.value.trim());
+    if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password) return url;
+  } catch { /* A search term is also valid input. */ }
+}
+
+function findWorks() {
+  const results = $('#work-results');
+  const message = $('#work-message');
+  results.replaceChildren();
+  message.textContent = '';
+  workForm.hidden = true;
+  const url = workURL();
+  const linked = new Set([current.url, ...current.links]);
+  for (const item of related) linked.add(item.url || papers.find(paper => paper.id === item.id)?.url);
+  if (url && linked.has(url.href)) {
+    message.textContent = text('This link is already on the paper.', '这篇论文已有此链接。');
+    return;
+  }
+  const terms = normalize(workQuery.value).split(' ');
+  for (const paper of papers) {
+    if (linked.has(paper.url)) continue;
+    if (url ? paper.url !== url.href : !terms.every(term => cards.get(paper).keywords.includes(term))) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = titleOf(paper);
+    const info = document.createElement('small');
+    info.textContent = paper.source + ' · ' + paper.date;
+    button.append(info);
+    button.addEventListener('click', () => addWork({id: paper.id}));
+    results.append(button);
+  }
+  if (results.childElementCount) return;
+  if (url) workForm.hidden = false;
+  else message.textContent = text('No match. Paste a full web address to add a link.', '未找到匹配项，可粘贴完整网址添加外部链接。');
+}
+
+linkWork.addEventListener('click', () => {
+  workQuery.value = workLabel.value = '';
+  findWorks();
+  picker.showModal();
+});
+$('#related-picker .close').addEventListener('click', () => picker.close());
+workQuery.addEventListener('input', findWorks);
+workForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const url = workURL();
+  if (url && !workForm.hidden) addWork({url: url.href, label: workLabel.value.trim() || url.hostname});
+});
+
+function showPaper(paper) {
+  current = paper;
+  draft = [...tagsOf(paper)];
+  related = pending.get(paper)?.after.related ?? paper.related ?? [];
+  input.value = '';
+  editMessage.textContent = '';
+  saveState.textContent = '';
+  editor.hidden = !owner;
+  $('#title-editor').hidden = !owner;
+  $('#paper-title').hidden = Boolean(owner);
+  detail.classList.toggle('editing', !editor.hidden);
+  $('#cover').src = cards.get(paper).card.querySelector('img').src;
+  $('#paper-title').textContent = titleInput.value = titleOf(paper);
+  $('#source').textContent = paper.source;
+  metadata($('#detail time'), paper);
+  renderCredit(paper);
+  renderResources();
+  renderTags();
+  if (owner) renderSaveState();
+  detail.showModal();
+  detail.scrollTop = 0;
+  if (!editor.hidden && !compact.matches) input.focus({preventScroll: true});
+}
+
+function notify(message) {
+  clearTimeout(noticeTimer);
+  $('#notice').textContent = message;
+  noticeTimer = setTimeout(() => { $('#notice').textContent = ''; }, 4200);
+}
+
+function renderTags() {
+  const tags = $('#paper-tags');
+  const ordered = [...draft].sort(compareTags);
+  if (editor.hidden) {
+    tags.replaceChildren(...ordered.map(filterButton));
+    return;
+  }
+  tags.replaceChildren(...ordered.map(name => tagButton(name, removeTag, text('Remove ', '移除标签 '))));
+  renderSuggestions();
+}
+
+function removeTag(name) {
+  if (deleting) return;
+  draft = draft.filter(tag => tag !== name);
+  queueSave();
+  renderTags();
+}
+
+function renderSuggestions() {
+  const query = normalize(input.value);
+  const available = tagNames.filter(name => !draft.includes(name) && normalize(name).includes(query));
+  $('#suggestions').replaceChildren(...available.map(name => tagButton(name, addTags, text('Add ', '添加标签 '))));
+  $('#add-tag').disabled = deleting || !input.value.trim();
+}
+
+function addTags(value) {
+  if (deleting) return false;
+  const added = value.split(/[,，;；、\r\n\t]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const next = [...draft];
+  for (const name of added) {
+    const matches = tag => tag.toLowerCase() === name.toLowerCase();
+    if (!next.some(matches)) next.push(tagNames.find(matches) || name);
+  }
+  if (next.length > 40 || next.some(name => name.length > 60)) {
+    editMessage.textContent = text('Use up to 40 tags of 60 characters each.', '每篇最多 40 个标签，每个最多 60 个字符。');
+    return false;
+  }
+  const changed = next.length !== draft.length;
+  draft = next;
+  input.value = '';
+  editMessage.textContent = '';
+  if (changed) queueSave();
+  renderTags();
+  input.focus({preventScroll: true});
+  return true;
+}
+
+titleInput.addEventListener('input', event => {
+  if (!event.isComposing) queueSave();
+});
+titleInput.addEventListener('compositionend', queueSave);
+titleInput.addEventListener('keydown', event => {
+  if (event.isComposing || event.key !== 'Enter') return;
+  event.preventDefault();
+  input.focus();
+  flushSaves();
+});
+input.addEventListener('input', renderSuggestions);
+input.addEventListener('keydown', event => {
+  if (event.isComposing || !/^[,，;；、]$/.test(event.key)) return;
+  event.preventDefault();
+  addTags(input.value);
+});
+input.addEventListener('paste', event => {
+  const value = event.clipboardData?.getData('text') || '';
+  if (!/[,，;；、\r\n\t]/.test(value)) return;
+  event.preventDefault();
+  addTags(input.value.slice(0, input.selectionStart) + value + input.value.slice(input.selectionEnd));
+});
+editor.addEventListener('submit', event => {
+  event.preventDefault();
+  addTags(input.value);
+});
+detail.addEventListener('keydown', event => {
+  if (editor.hidden || event.isComposing || !(event.metaKey || event.ctrlKey)) return;
+  if (event.key.toLowerCase() === 's' || event.key === 'Enter') {
+    event.preventDefault();
+    if (input.value.trim()) addTags(input.value);
+    flushSaves();
+  }
+});
+
+function errorMessage(error) {
+  switch (error.message) {
+    case 'owner':
+    case '401': return text('Reopen the editor with your GitHub account.', '请用站主的 GitHub 账号重新打开编辑器。');
+    case '403':
+    case '404': return text('Check the GitHub app’s access to the website repository.', '请检查 GitHub 应用对网站仓库的授权。');
+    case '409':
+    case '422': return text('The collection changed. Reload and check the paper again.', '收藏已更新，请刷新后重新核对论文。');
+    default: return text('Could not reach the editor or GitHub. Retry.', '连接编辑器或 GitHub 失败，请重试。');
+  }
+}
+
+function renderSaveState() {
+  const edit = pending.get(current);
+  const invalidTitle = !titleInput.value.trim();
+  retry.hidden = !edit?.error;
+  if (edit) saveState.textContent = edit.error ? '' : text('Saving…', '保存中…');
+  if (edit?.error) editMessage.textContent = errorMessage(edit.error);
+  if (invalidTitle) editMessage.textContent = text('Enter a title.', '请输入标题。');
+  deletePaper.disabled = deleting || saving || Boolean(edit) || invalidTitle;
+  $('#done-edit').disabled = deleting || invalidTitle;
+}
+
+function queueSave() {
+  if (!owner || deleting) return;
+  const previous = pending.get(current);
+  const tagsChanged = JSON.stringify(tagsOf(current)) !== JSON.stringify(draft);
+  const before = previous?.before ?? {title: current.title, tags: tagsOf(current), related: current.related ?? []};
+  const title = titleInput.value.trim().replace(/\s+/g, ' ') || titleOf(current);
+  const after = {title, tags: draft, related};
+  editMessage.textContent = '';
+  if (previous || JSON.stringify(before) !== JSON.stringify(after)) {
+    pending.set(current, {before, after});
+    if (tagsChanged) refresh();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushSaves, 800);
+  }
+  renderSaveState();
+}
+
+// Serialize GitHub writes. A newer edit may arrive while a previous one is in flight.
+async function flushSaves() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  if (saving || deleting) return;
+  const next = [...pending].find(([, edit]) => !edit.error);
+  if (!next) return;
+  const [paper, edit] = next;
+  saving = true;
+  renderSaveState();
+  try {
+    const result = await owner.save(paper, edit.before, edit.after);
+    const latest = pending.get(paper);
+    if (latest === edit) pending.delete(paper);
+    else latest.before = edit.after;
+    syncCollection(result);
+    if (current === paper && detail.open && latest === edit) {
+      if (titleInput.value.trim() && document.activeElement !== titleInput) titleInput.value = paper.title;
+      draft = [...tagsOf(paper)];
+      related = paper.related ?? [];
+      renderResources();
+      renderTags();
+      saveState.textContent = text('Saved', '已保存');
+    }
+  } catch (error) {
+    edit.error = error;
+    refresh();
+    if (current !== paper || !detail.open) notify(text('Save failed. Reopen the marked card to retry.', '保存失败，请重新打开红色标记的卡片重试。'));
+  } finally {
+    saving = false;
+    if (detail.open) renderSaveState();
+    if (!saveTimer) flushSaves();
+  }
+}
+
+retry.addEventListener('click', () => {
+  queueSave();
+  flushSaves();
+});
+window.addEventListener('beforeunload', event => {
+  if (pending.size || deleting) event.preventDefault();
+});
+
+function setDeleting(busy) {
+  deleting = busy;
+  deletePaper.textContent = busy ? text('Deleting…', '删除中…') : text('Delete paper', '删除论文');
+  titleInput.disabled = input.disabled = busy;
+  $('#detail .close').disabled = busy;
+  $('#add-tag').disabled = busy || !input.value.trim();
+  for (const button of detail.querySelectorAll('.tag, .resources button')) button.disabled = busy;
+  renderSaveState();
+}
+
+deletePaper.addEventListener('click', () => {
+  if (!owner || deletePaper.disabled || !detail.open) return;
+  $('#delete-title').textContent = current.title;
+  confirmation.showModal();
+});
+$('#cancel-delete').addEventListener('click', () => confirmation.close());
+$('#confirm-delete').addEventListener('click', async () => {
+  if (!confirmation.open || deletePaper.disabled) return;
+  confirmation.close();
+  setDeleting(true);
+  try {
+    syncCollection(await owner.remove(current));
+    notify(text('Paper deleted. Publishing changes…', '论文已删除，网站正在更新。'));
+  } catch (error) {
+    editMessage.textContent = errorMessage(error);
+  } finally {
+    setDeleting(false);
+  }
+});
+
+function closeDetail() {
+  if (deleting) return;
+  detail.close();
+  if (pending.size) {
+    refresh();
+    flushSaves();
+  }
+}
+
+$('#done-edit').addEventListener('click', () => {
+  if (!input.value.trim() || addTags(input.value)) closeDetail();
+});
+$('#detail .close').addEventListener('click', closeDetail);
+detail.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeDetail();
+});
+detail.addEventListener('click', event => {
+  if (event.target !== detail) return;
+  const rect = detail.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDetail();
+});
+
+const compact = matchMedia('(max-width: 550px)');
+function setPlaceholder() {
+  search.placeholder = compact.matches ? text('Search', '搜索') : text('Search title, source or tag', '搜索标题、来源或标签');
+  search.setAttribute('aria-label', search.placeholder);
+  input.placeholder = compact.matches ? text('Search or add tags', '搜索或新建标签') : text('Search or add tags, separated by commas', '搜索或新建标签，多个标签用逗号分隔');
+  input.setAttribute('aria-label', input.placeholder);
+}
+compact.addEventListener('change', setPlaceholder);
+setupAppearance(() => {
+  setPlaceholder();
+  year.setAttribute('aria-label', text('Collection year', '收藏年份'));
+  workQuery.placeholder = text('Search papers or paste a URL', '搜索收藏或粘贴网址');
+  workLabel.placeholder = text('Link name (optional)', '链接名称（可选）');
+  workQuery.setAttribute('aria-label', workQuery.placeholder);
+  workLabel.setAttribute('aria-label', workLabel.placeholder);
+  document.querySelectorAll('.close').forEach(button => button.setAttribute('aria-label', text('Close', '关闭')));
+  refresh();
+});
+
+function updateYears() {
+  const previous = year.value;
+  year.replaceChildren(year.options[0]);
+  const years = new Set(papers.map(paper => paper.date.slice(0, 4)));
+  for (const value of years) year.add(new Option(value, value));
+  if (years.has(previous)) year.value = previous;
+  $('#no-papers').hidden = papers.length > 0;
+}
+
+// The owner can reopen the editor before GitHub Pages publishes a deletion.
+function syncCollection({entries, tags}) {
+  overrides = tags;
+  for (const [paper, {card}] of cards) {
+    if (Object.hasOwn(entries, paper.id)) {
+      paper.title = entries[paper.id].title;
+      paper.related = entries[paper.id].related;
+      continue;
+    }
+    pending.delete(paper);
+    card.remove();
+    cards.delete(paper);
+  }
+  if (detail.open && !cards.has(current)) detail.close();
+  papers = [...cards.keys()];
+  updateYears();
+  refresh();
+}
+
+async function loadCollection() {
+  if (openEditor()) return;
+  const [data, tags] = await Promise.all([fetch('papers.json', {cache: 'no-cache'}), fetch('tags.json', {cache: 'no-cache'})]);
+  if (!data.ok || !tags.ok) throw new Error('collection');
+  [papers, overrides] = await Promise.all([data.json(), tags.json()]);
+  updateYears();
+  papers.forEach(makeCard);
+  refresh();
+  $('#status').hidden = true;
+  try {
+    owner = await connectOwner();
+    if (owner) {
+      syncCollection(owner);
+      if (detail.open) showPaper(current);
+    }
+  } catch (error) {
+    notify(errorMessage(error));
+  }
+}
+loadCollection().catch(() => {
+  const status = $('#status');
+  status.removeAttribute('data-zh');
+  status.replaceChildren(link('./', text('Could not load the collection. Retry', '加载失败，点击重试')));
+  status.firstChild.target = '_self';
+});

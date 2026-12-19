@@ -1,5 +1,25 @@
 [
   {
+    "id": "6a2c93491ce8",
+    "date": "2026-12-19",
+    "title": "A BRINP3-derived peptide suppresses food ingestion without taste aversion",
+    "source": "Cell",
+    "tags": [
+      "Peptide",
+      "BRP3",
+      "Obesity",
+      "Appetite regulation"
+    ],
+    "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01386-3",
+    "links": [
+      "https://doi.org/10.1016/j.cell.2026.11.004"
+    ],
+    "credit": {
+      "Graphical abstract · Lone et al. (2026)": "https://doi.org/10.1016/j.cell.2026.11.004",
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
     "id": "63b7273cbd9c",
     "date": "2026-12-17",
     "title": "Claude Conjectures",
@@ -60,7 +80,7 @@
       "Protein",
       "Design",
       "Small molecule",
-      "Structure prediction",
+      "Folding",
       "Drug discovery"
     ],
     "url": "https://github.com/ocx-lab/ocdde",
@@ -86,7 +106,7 @@
     "source": "Nature",
     "tags": [
       "Protein",
-      "Structure prediction",
+      "Folding",
       "Dynamics",
       "Generative model"
     ],
@@ -129,7 +149,7 @@
     "source": "Google DeepMind",
     "tags": [
       "Protein",
-      "Structure prediction",
+      "Folding",
       "MSA",
       "Agent"
     ],
@@ -1025,7 +1045,7 @@
     "tags": [
       "AI",
       "Protein",
-      "Structure prediction",
+      "Folding",
       "Optimization"
     ],
     "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v1.full.pdf",
@@ -1881,7 +1901,7 @@
     "source": "bioRxiv",
     "tags": [
       "Protein",
-      "Structure prediction",
+      "Folding",
       "Small molecule"
     ],
     "url": "https://www.biorxiv.org/content/10.1101/2025.05.01.651643v2",

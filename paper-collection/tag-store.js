@@ -1,5 +1,5 @@
 // The private editor hosts the collection in a frame after GitHub authorization.
-// Only paper IDs and tag data cross the frame boundary. GitHub credentials stay on the Mac.
+// The frame exchanges collection data only. GitHub credentials stay on the Mac.
 const editorOrigin = 'http://127.0.0.1:41837';
 const autoEdit = 'jun.collection.autoEdit';
 
@@ -35,8 +35,8 @@ function request(action, change) {
       clearTimeout(timer);
       port1.close();
       if (data.error) reject(new Error(data.error));
-      else if (data.owner !== 19902238 || !data.tags) reject(new Error('owner'));
-      else resolve(data.tags);
+      else if (data.owner !== 19902238 || !data.tags || !data.entries) reject(new Error('owner'));
+      else resolve(data);
     };
     window.parent.postMessage({action, change}, editorOrigin, [port2]);
   });
@@ -44,12 +44,15 @@ function request(action, change) {
 
 export async function connectOwner() {
   if (window.parent === window || location.hash !== '#editor') return null;
-  const tags = await request('open');
+  const collection = await request('open');
   for (const link of document.querySelectorAll('header a')) link.target = '_top';
   return {
-    tags,
+    ...collection,
     save(paper, before, after) {
       return request('save', {id: paper.id, before, after});
+    },
+    remove(paper) {
+      return request('delete', {id: paper.id, title: paper.title});
     }
   };
 }

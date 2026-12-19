@@ -1,4 +1,5 @@
 const root = document.documentElement;
+const compareTags = new Intl.Collator('en', {sensitivity: 'base', numeric: true}).compare;
 
 try {
   if (localStorage.getItem('jun.theme') === 'dark') root.dataset.theme = 'dark';
