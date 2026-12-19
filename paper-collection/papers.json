@@ -1575,18 +1575,5 @@
     "links": [
       "https://www.nature.com/articles/s41551-025-01463-z"
     ]
-  },
-  {
-    "id": "15caed54662e",
-    "date": "2019-05-21",
-    "title": "PatcherBot",
-    "source": "Journal of Neural Engineering",
-    "tags": [
-      "Automation"
-    ],
-    "url": "https://iopscience.iop.org/article/10.1088/1741-2552/ab1834/pdf",
-    "links": [
-      "https://doi.org/10.1088/1741-2552/ab1834"
-    ]
   }
 ]
