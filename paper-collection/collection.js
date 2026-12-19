@@ -93,6 +93,13 @@ function tagsOf(paper) {
   return tags.filter(tag => typeof tag === 'string' && tag.trim());
 }
 
+function collectionTagOrder(a, b) {
+  if (a === b) return 0;
+  if (a === 'LLM') return -1;
+  if (b === 'LLM') return 1;
+  return compareTags(a, b);
+}
+
 function titleOf(paper) {
   return pending.get(paper)?.after?.title ?? paper.title;
 }
@@ -101,6 +108,10 @@ function metadata(time, paper) {
   time.dateTime = paper.date;
   time.textContent = paper.date.replaceAll('-', '/');
   time.title = text('Publication date', '发表日期');
+  if (paper.dateBasis === 'documented') {
+    time.textContent = text('By ', '见于 ') + time.textContent;
+    time.title = text('Documented by this date in the linked LatchBio post', '所链接的 LatchBio 官方文章已于此日提及该平台');
+  }
 }
 
 const coverObserver = new IntersectionObserver(entries => {
@@ -164,7 +175,7 @@ function refresh() {
     entry.keywords = ' ' + normalize(keywords.join(' '));
     more.hidden = true;
     more.setAttribute('aria-label', text('Show all tags for ', '查看全部标签 · ') + title);
-    card.querySelector('.tags').replaceChildren(...[...tags].sort(compareTags).map(filterButton), more);
+    card.querySelector('.tags').replaceChildren(...tags.sort(collectionTagOrder).map(filterButton), more);
     card.querySelector('.tags').classList.add('measure');
     card.querySelector('.source').title = text('Open source · ', '打开原文 · ') + paper.source;
     metadata(card.querySelector('time'), paper);
@@ -174,7 +185,7 @@ function refresh() {
     edit.title = failed ? text('Unsaved changes. Retry', '尚未保存，点击重试') : text('Edit paper', '编辑论文');
     edit.setAttribute('aria-label', edit.title + ' · ' + title);
   }
-  tagNames = [...activeTags].sort(compareTags);
+  tagNames = [...activeTags].sort(collectionTagOrder);
   for (const tag of selected) if (!activeTags.has(tag)) selected.delete(tag);
   choices.replaceChildren(...tagNames.map(filterButton));
   filter();
@@ -199,7 +210,8 @@ function filter() {
   $('#applied').hidden = !filtered;
   $('#count').textContent = filtered ? count + ' / ' + papers.length : papers.length;
   $('#count').setAttribute('aria-label', text(count + ' collection entries', count + ' 条收藏'));
-  $('#chosen').replaceChildren(...Array.from(selected, name => tagButton(name, selectTag, text('Remove filter ', '移除筛选 '))));
+  const filters = [...selected].sort(collectionTagOrder);
+  $('#chosen').replaceChildren(...filters.map(name => tagButton(name, selectTag, text('Remove filter ', '移除筛选 '))));
   for (const tag of choices.children) tag.setAttribute('aria-pressed', String(selected.has(tag.textContent)));
   year.parentElement.classList.toggle('active', Boolean(year.value));
   scheduleTagLayout();
@@ -432,7 +444,7 @@ function notify(message) {
 
 function renderTags() {
   const tags = $('#paper-tags');
-  const ordered = [...draft].sort(compareTags);
+  const ordered = [...draft].sort(collectionTagOrder);
   if (editor.hidden) {
     tags.replaceChildren(...ordered.map(filterButton));
     return;

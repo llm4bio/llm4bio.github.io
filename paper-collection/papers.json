@@ -33,7 +33,8 @@
       "https://conjectures.claude.com/genome-gazing/31",
       "https://conjectures.claude.com/genome-gazing/32",
       "https://conjectures.claude.com/genome-gazing/33",
-      "https://conjectures.claude.com/genome-gazing/34"
+      "https://conjectures.claude.com/genome-gazing/34",
+      "https://doi.org/10.64898/2026.12.17.774882"
     ]
   },
   {
@@ -49,6 +50,53 @@
     "url": "https://www.nature.com/articles/d41586-026-04072-1",
     "links": [
       "https://doi.org/10.1016/j.cell.2026.11.004"
+    ]
+  },
+  {
+    "id": "9d352fa07f91",
+    "date": "2026-12-17",
+    "title": "VIA-align, a fast structure aligner that finds shared domains in distant proteins",
+    "source": "Anthropic",
+    "tags": [
+      "Align",
+      "Claude",
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://conjectures.claude.com/methods/via-align",
+    "links": [
+      "https://github.com/anthropics/via-align"
+    ],
+    "cover": "typography",
+    "related": [
+      {
+        "id": "63b7273cbd9c"
+      }
+    ]
+  },
+  {
+    "id": "c55ac896ce09",
+    "date": "2026-12-17",
+    "title": "Introducing EmbeddingGemma for Biomedicine",
+    "source": "Google",
+    "tags": [
+      "Google",
+      "Health",
+      "Multi-modality",
+      "Single-cell"
+    ],
+    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "links": [
+      "https://huggingface.co/google/embeddinggemma-biomed",
+      "https://github.com/Google-Health/embeddinggemma-biomed"
+    ],
+    "related": [
+      {
+        "id": "29ccd17c3778"
+      },
+      {
+        "id": "a965922a8802"
+      }
     ]
   },
   {
@@ -94,6 +142,27 @@
     "links": [
       "https://github.com/Junjie-Zhu/IDPFold2",
       "https://doi.org/10.5281/zenodo.18239595"
+    ]
+  },
+  {
+    "id": "41a1d675ba26",
+    "date": "2026-12-16",
+    "title": "Teaching AI agents to be faithful scientific collaborators",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "LLM",
+      "Reasoning"
+    ],
+    "url": "https://phylo.bio/research/faithful-scientific-collaborators",
+    "links": [
+      "https://huggingface.co/datasets/phylobio/BiomniBench-DA"
+    ],
+    "related": [
+      {
+        "id": "e7ad7d63cc46"
+      }
     ]
   },
   {
@@ -412,6 +481,28 @@
     }
   },
   {
+    "id": "b6b1c7c0ea73",
+    "date": "2026-12-09",
+    "title": "ColabFold-CUDA: Structure prediction in C++ and CUDA",
+    "source": "ColabFold",
+    "tags": [
+      "Folding",
+      "Optimization",
+      "Protein"
+    ],
+    "url": "https://sokrypton.github.io/colabfold-cuda/",
+    "links": [
+      "https://github.com/sokrypton/colabfold-cuda",
+      "https://x.com/amirshanehsaz/status/2130790676673552870"
+    ],
+    "cover": "typography",
+    "related": [
+      {
+        "id": "dfa68ef98f78"
+      }
+    ]
+  },
+  {
     "id": "f2e517411280",
     "date": "2026-12-08",
     "title": "Zero-shot de novo design of covalent protein binders",
@@ -438,6 +529,28 @@
     "url": "https://github.com/scaleapi/ai4sci-benchmark-public#readme-ov-file",
     "links": [
       "https://github.com/scaleapi/ai4sci-benchmark-public"
+    ]
+  },
+  {
+    "id": "aaa142349536",
+    "date": "2026-12-08",
+    "title": "LLMs can learn PDB files and 3D geometry",
+    "source": "Phylo",
+    "tags": [
+      "Biomni",
+      "LLM",
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://phylo.bio/research/llm-protein-structure",
+    "links": [
+      "https://arxiv.org/abs/2612.05675",
+      "https://github.com/phylobio/llm-protein-structure"
+    ],
+    "related": [
+      {
+        "id": "ffa70e95fa0d"
+      }
     ]
   },
   {
@@ -618,6 +731,24 @@
     "url": "https://github.com/LG-FrontierAI/FrontierDrugBench/blob/main/docs/FrontierDrugBench.pdf",
     "links": [
       "https://github.com/LG-FrontierAI/FrontierDrugBench"
+    ]
+  },
+  {
+    "id": "ffa70e95fa0d",
+    "date": "2026-12-04",
+    "title": "Compressing the World",
+    "source": "Xinming Tu",
+    "tags": [
+      "LLM",
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://xinmingtu.cn/blog/2026/compressing-the-world/",
+    "links": [],
+    "related": [
+      {
+        "id": "aaa142349536"
+      }
     ]
   },
   {
@@ -837,7 +968,9 @@
     ],
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
     "links": [
-      "https://huggingface.co/google/cellgemma-e4b"
+      "https://huggingface.co/google/cellgemma-e4b",
+      "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "https://deepmind.google/models/gemma/cellgemma/"
     ]
   },
   {
@@ -905,7 +1038,8 @@
     ],
     "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v1.full.pdf",
     "links": [
-      "https://github.com/anthropics/uplifting-biomolecular-modeling"
+      "https://github.com/anthropics/uplifting-biomolecular-modeling",
+      "https://x.com/amirshanehsaz/status/2130790800930005183"
     ]
   },
   {
@@ -988,7 +1122,8 @@
     ],
     "url": "https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf",
     "links": [
-      "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+      "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "https://github.com/openai/protein_paper"
     ]
   },
   {
@@ -1015,6 +1150,25 @@
     "url": "https://www.goodfire.com/research/building-stronger-biological-reasoning-models/",
     "links": [
       "https://github.com/NVIDIA-BioNeMo/BioReason-Pro-2"
+    ]
+  },
+  {
+    "id": "9d70bbec7f4b",
+    "date": "2026-11-24",
+    "title": "Biomni Swarm: a team of agents for your most ambitious research questions",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "AI4Science",
+      "Biomni",
+      "LLM"
+    ],
+    "url": "https://phylo.bio/blog/biomni-agent-swarm",
+    "links": [],
+    "related": [
+      {
+        "id": "5349fba3fffa"
+      }
     ]
   },
   {
@@ -1053,7 +1207,9 @@
       "Benchmark"
     ],
     "url": "https://openai.com/index/introducing-medchembench/",
-    "links": []
+    "links": [
+      "https://cdn.openai.com/pdf/09c4ec60-a32e-4652-837b-1811368a3bb0/medchembench-paper.pdf"
+    ]
   },
   {
     "id": "85d2d9e09cf4",
@@ -1071,6 +1227,20 @@
     ]
   },
   {
+    "id": "ecb3052d74c1",
+    "date": "2026-11-19",
+    "title": "Decoding Neural Crest Grammar with AI Agents",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "DNA",
+      "Genomics"
+    ],
+    "url": "https://phylo.bio/blog/decoding-neural-crest-grammar",
+    "links": []
+  },
+  {
     "id": "c535fb7c843c",
     "date": "2026-11-17",
     "title": "AlphaGenome 2",
@@ -1082,7 +1252,24 @@
     ],
     "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765857",
     "links": [
-      "https://github.com/google-deepmind/alphagenome"
+      "https://github.com/google-deepmind/alphagenome",
+      "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"
+    ]
+  },
+  {
+    "id": "13980c5c63ff",
+    "date": "2026-11-16",
+    "title": "Claude was trained on protein sequences at scale",
+    "source": "Xinming Tu",
+    "tags": [
+      "Claude",
+      "LLM",
+      "PLM",
+      "Protein"
+    ],
+    "url": "https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/",
+    "links": [
+      "https://github.com/XinmingTu/LLM-bioseq-probe"
     ]
   },
   {
@@ -1112,6 +1299,25 @@
     ]
   },
   {
+    "id": "bf820e7c3198",
+    "date": "2026-11-15",
+    "title": "Unlocking small molecule discovery with chemistry capabilities",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Chemistry",
+      "Drug"
+    ],
+    "url": "https://phylo.bio/blog/biomni-for-chemistry",
+    "links": [],
+    "related": [
+      {
+        "id": "17dc5be6f1f4"
+      }
+    ]
+  },
+  {
     "id": "b160ccae3ea5",
     "date": "2026-11-11",
     "title": "Towards a best-in-class IgE disruptor for food allergy with Claude-enabled antibody design",
@@ -1122,6 +1328,21 @@
     "url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/11/2026.11.09.765431.full.pdf",
     "links": [
       "https://www.biorxiv.org/content/10.64898/2026.11.09.765431v1"
+    ]
+  },
+  {
+    "id": "85813e8414b0",
+    "date": "2026-11-11",
+    "title": "Finetuning Open Models' Scientific Behavior with Steering Vectors",
+    "source": "Phylo",
+    "tags": [
+      "Biomni",
+      "LLM",
+      "Reasoning"
+    ],
+    "url": "https://phylo.bio/research/steering-open-models",
+    "links": [
+      "https://huggingface.co/phylobio/DeepSeek-V4.1-Flash-epistemic-lora"
     ]
   },
   {
@@ -1153,6 +1374,106 @@
     ]
   },
   {
+    "id": "461494e6e59b",
+    "date": "2026-11-09",
+    "title": "Claude Mythos 5.2 predicts the structure of a therapy capsid",
+    "source": "Claude",
+    "tags": [
+      "Claude",
+      "Folding",
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://www.youtube.com/watch?v=FMbXUxn_nBw",
+    "links": [
+      "https://x.com/amirshanehsaz/status/2119874076768674089"
+    ]
+  },
+  {
+    "id": "d5764ee3d06a",
+    "date": "2026-11-06",
+    "title": "BioBasicsBench: Measuring how AI agents handle everyday wet-lab science",
+    "source": "OpenAI",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Biology",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+    "links": []
+  },
+  {
+    "id": "8a424d75a526",
+    "date": "2026-11-06",
+    "title": "Teaching AI to build scientific models",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science",
+      "Biology",
+      "Cell",
+      "Claude"
+    ],
+    "url": "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
+    "links": []
+  },
+  {
+    "id": "7951c5b8003d",
+    "date": "2026-11-05",
+    "title": "AI for scientific discovery: How researchers use Claude",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science",
+      "Biology",
+      "Claude",
+      "LLM"
+    ],
+    "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "links": [
+      "https://assets.claude.com/6e7c6446c0d8405dba73b91dabd36aac069dea2e.pdf",
+      "https://www.anthropic.com/research/working-papers/2026-05"
+    ],
+    "related": [
+      {
+        "id": "248bd032d0fe"
+      }
+    ]
+  },
+  {
+    "id": "2aa25301e961",
+    "date": "2026-11-05",
+    "title": "Introducing Biomni Lab API: Programmatic access to agentic science",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "AI4Science",
+      "Biomni"
+    ],
+    "url": "https://phylo.bio/blog/biomni-lab-api",
+    "links": [],
+    "related": [
+      {
+        "id": "5349fba3fffa"
+      }
+    ]
+  },
+  {
+    "id": "49b5a8702a50",
+    "date": "2026-11-04",
+    "title": "Investigating vault particles with Claude",
+    "source": "Anthropic",
+    "tags": [
+      "Biology",
+      "Claude",
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
+    "links": [
+      "https://doi.org/10.64898/2026.11.04.764334"
+    ]
+  },
+  {
     "id": "2ef1dcdf3c44",
     "date": "2026-10-27",
     "title": "Early progress on accelerating drug development with Claude",
@@ -1161,7 +1482,23 @@
       "AI4Science"
     ],
     "url": "https://www.anthropic.com/research/early-progress-drug-development",
-    "links": []
+    "links": [
+      "https://assets.claude.com/52e1f5d50c47ca3818f56704c27cf19e59b62e77.pdf"
+    ]
+  },
+  {
+    "id": "df5f7b5592b8",
+    "date": "2026-10-25",
+    "title": "Amir Shanehsazzadeh on AI, drug design and human biology",
+    "source": "Amir Shanehsazzadeh · X",
+    "tags": [
+      "AI",
+      "Biology",
+      "Drug"
+    ],
+    "url": "https://x.com/amirshanehsaz/status/2114458455419597002",
+    "links": [],
+    "cover": "typography"
   },
   {
     "id": "28a4933c5932",
@@ -1172,7 +1509,26 @@
       "AI4Science"
     ],
     "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
-    "links": []
+    "links": [
+      "https://x.com/amirshanehsaz/status/2113436881811836940"
+    ]
+  },
+  {
+    "id": "092e85540bcf",
+    "date": "2026-10-22",
+    "title": "Trion-1: Unifying Language, Protein Sequence, and Structure with Diffusion Language Models",
+    "source": "arXiv",
+    "tags": [
+      "Diffusion",
+      "LLM",
+      "PLM",
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://arxiv.org/abs/2610.31215",
+    "links": [
+      "https://arxiv.org/pdf/2610.31215"
+    ]
   },
   {
     "id": "6615e8f450d2",
@@ -1197,7 +1553,9 @@
     ],
     "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
     "links": [
-      "https://www.anthropic.com/news/life-sciences-verification-program"
+      "https://www.anthropic.com/news/life-sciences-verification-program",
+      "https://www.citriniresearch.com/p/citrini-therapeutics",
+      "https://x.com/amirshanehsaz/status/2112543436591018106"
     ]
   },
   {
@@ -1214,6 +1572,41 @@
     "url": "https://europepmc.org/api/getPdf?pmcid=PMC13738521",
     "links": [
       "https://github.com/RosettaCommons/chaperone"
+    ]
+  },
+  {
+    "id": "71f3b46c1bce",
+    "date": "2026-10-16",
+    "title": "Distributed AI agents enable comprehensive discovery of biological insights at scale",
+    "source": "bioRxiv · OpenAI",
+    "tags": [
+      "Agent",
+      "Biology",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://doi.org/10.64898/2026.10.15.759436",
+    "links": [
+      "https://openai.com/index/scaling-ai-research-for-complex-biological-data/"
+    ]
+  },
+  {
+    "id": "30cfe39b8242",
+    "date": "2026-10-15",
+    "title": "Bringing GPT-Rosalind to academic research labs",
+    "source": "OpenAI",
+    "tags": [
+      "Biology",
+      "LLM",
+      "News",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/introducing-the-rosalind-academic-plan/",
+    "links": [],
+    "related": [
+      {
+        "id": "362c37b35993"
+      }
     ]
   },
   {
@@ -1243,6 +1636,23 @@
     "links": []
   },
   {
+    "id": "d3c2e7a9cf33",
+    "date": "2026-10-11",
+    "title": "Autonomous AI agents discover reverse transcriptases with tandem repeat arrays",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Claude",
+      "Enzyme",
+      "Protein"
+    ],
+    "url": "https://doi.org/10.64898/2026.10.05.755809",
+    "links": [
+      "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system"
+    ]
+  },
+  {
     "id": "7a00d7b5fba0",
     "date": "2026-10-09",
     "title": "Prompteina",
@@ -1256,6 +1666,20 @@
     ]
   },
   {
+    "id": "0a1a9915f1bf",
+    "date": "2026-10-01",
+    "title": "Claude-shaped science",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science",
+      "Biology",
+      "Claude",
+      "LLM"
+    ],
+    "url": "https://www.anthropic.com/research/claude-shaped-science",
+    "links": []
+  },
+  {
     "id": "a812ca0be2d4",
     "date": "2026-09-28",
     "title": "Bigger than CRISPR? A guide to the latest genome editors",
@@ -1266,6 +1690,46 @@
       "News"
     ],
     "url": "https://www.nature.com/articles/d41586-026-02964-w",
+    "links": []
+  },
+  {
+    "id": "9d54fb219e9b",
+    "date": "2026-09-28",
+    "title": "Anthropic × Adaptyv Protein Design Competition",
+    "source": "Proteinbase",
+    "tags": [
+      "Benchmark",
+      "Binder",
+      "Claude",
+      "Design",
+      "Protein"
+    ],
+    "url": "https://proteinbase.com/competitions/anthropic-adaptyv-2026",
+    "links": [
+      "https://x.com/amirshanehsaz/status/2104716806904745985"
+    ],
+    "cover": "typography",
+    "related": [
+      {
+        "id": "5e6db9bce975"
+      },
+      {
+        "id": "6a1bd6b00a05"
+      }
+    ]
+  },
+  {
+    "id": "859b727fd4b5",
+    "date": "2026-09-27",
+    "title": "Target Atlas: One Evidence Layer Across Diseases",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Biomni",
+      "Drug"
+    ],
+    "url": "https://phylo.bio/blog/target-atlas-mjff",
     "links": []
   },
   {
@@ -1298,6 +1762,47 @@
     ]
   },
   {
+    "id": "286e0ad93167",
+    "date": "2026-09-23",
+    "title": "MedGemma is helping global healthcare providers deliver better care",
+    "source": "Google",
+    "tags": [
+      "Clinical",
+      "Google",
+      "Health",
+      "LLM"
+    ],
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-global-healthcare/",
+    "links": [],
+    "related": [
+      {
+        "id": "29ccd17c3778"
+      }
+    ]
+  },
+  {
+    "id": "69de87572534",
+    "date": "2026-09-21",
+    "title": "BindCraft2",
+    "source": "Pacesa Lab",
+    "tags": [
+      "Binder",
+      "Design",
+      "Protein"
+    ],
+    "url": "https://github.com/PacesaLab/BindCraft2",
+    "links": [
+      "https://doi.org/10.5281/zenodo.24438235",
+      "https://x.com/amirshanehsaz/status/2102056611946647757"
+    ],
+    "cover": "typography",
+    "related": [
+      {
+        "id": "458c3209d70a"
+      }
+    ]
+  },
+  {
     "id": "5e6db9bce975",
     "date": "2026-09-17",
     "title": "How Claude is uplifting biomolecular modeling",
@@ -1307,7 +1812,9 @@
     ],
     "url": "https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf",
     "links": [
-      "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling"
+      "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
+      "https://github.com/anthropics/uplifting-biomolecular-modeling",
+      "https://x.com/amirshanehsaz/status/2100737049003470959"
     ]
   },
   {
@@ -1320,6 +1827,76 @@
     ],
     "url": "https://www.anthropic.com/news/life-sciences-verification-program",
     "links": []
+  },
+  {
+    "id": "b1a751e45eb1",
+    "date": "2026-09-10",
+    "title": "How a researcher uses Codex and ChatGPT to search for new antimicrobial molecules",
+    "source": "OpenAI",
+    "tags": [
+      "Chemistry",
+      "Drug",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/using-codex-chatgpt-to-search-for-new-antimicrobials/",
+    "links": []
+  },
+  {
+    "id": "523177224480",
+    "date": "2026-09-10",
+    "title": "AutoScreen: AI Co-Scientist System for Target Discovery in Functional Genomics",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Drug",
+      "Genomics"
+    ],
+    "url": "https://doi.org/10.64898/2026.09.06.749678",
+    "links": [
+      "https://phylo.bio/papers/autoscreen.pdf",
+      "https://phylo.bio/blog/autoscreen"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "2ce01404d80f",
+    "date": "2026-09-08",
+    "title": "AlphaGenome Atlas: a high-resolution map of human DNA",
+    "source": "Google",
+    "tags": [
+      "DNA",
+      "Genomics",
+      "Google",
+      "Mutation"
+    ],
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/alphagenome-atlas/",
+    "links": [
+      "https://alphagenome.google/atlas"
+    ],
+    "related": [
+      {
+        "id": "c535fb7c843c"
+      },
+      {
+        "id": "b07e03a111ca"
+      }
+    ]
+  },
+  {
+    "id": "b8a52a903a4c",
+    "date": "2026-08-28",
+    "title": "The Second Life of Agent Evals",
+    "source": "Xinming Tu",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "LLM"
+    ],
+    "url": "https://xinmingtu.cn/blog/2026/the-second-life-of-agent-evals/",
+    "links": [],
+    "cover": "typography"
   },
   {
     "id": "87a05fb74ef1",
@@ -1344,7 +1921,31 @@
     ],
     "url": "https://www.science.org/doi/pdf/10.1126/science.adz4351",
     "links": [
-      "https://doi.org/10.1126/science.adz4351"
+      "https://doi.org/10.1126/science.adz4351",
+      "https://github.com/snap-stanford/Biomni",
+      "https://biomni.stanford.edu/",
+      "https://doi.org/10.1101/2025.05.30.656746"
+    ]
+  },
+  {
+    "id": "6a1bd6b00a05",
+    "date": "2026-08-20",
+    "title": "Case study: Benchmarking Claude’s protein designs in the wet lab",
+    "source": "Adaptyv Bio",
+    "tags": [
+      "Benchmark",
+      "Claude",
+      "Design",
+      "Protein"
+    ],
+    "url": "https://www.adaptyvbio.com/blog/anthropic-1",
+    "links": [
+      "https://x.com/amirshanehsaz/status/2090076216111874048"
+    ],
+    "related": [
+      {
+        "id": "8307744041f9"
+      }
     ]
   },
   {
@@ -1357,7 +1958,9 @@
     ],
     "url": "https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf",
     "links": [
-      "https://www.anthropic.com/research/Claude-accelerates-protein-design"
+      "https://www.anthropic.com/research/Claude-accelerates-protein-design",
+      "https://huggingface.co/datasets/Anthropic/claude-protein-binder-design",
+      "https://x.com/amirshanehsaz/status/2089914233022562346"
     ]
   },
   {
@@ -1383,6 +1986,45 @@
     ],
     "url": "https://www.nature.com/articles/s41592-026-03137-3",
     "links": []
+  },
+  {
+    "id": "f46063b2f94d",
+    "date": "2026-07-30",
+    "title": "DDDBench: Drug Discovery and Development Benchmark",
+    "source": "Insilico Medicine",
+    "tags": [
+      "Benchmark",
+      "Clinical",
+      "Drug",
+      "LLM"
+    ],
+    "url": "https://dddbench.insilico.com/",
+    "links": [
+      "https://insilico.com/news/hxjtp34a41-insilico-medicine-launches-the-industrys"
+    ]
+  },
+  {
+    "id": "56496cc93cb1",
+    "date": "2026-07-30",
+    "title": "Building state-of-the-art biology AI models autonomously",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "AIVC",
+      "Biomni",
+      "Cell"
+    ],
+    "url": "https://phylo.bio/blog/biomni-tuso",
+    "links": [
+      "https://github.com/phylobio/TusoPerturb",
+      "https://github.com/Alistair-Turcan/TusoAI",
+      "https://arxiv.org/abs/2509.23986"
+    ],
+    "related": [
+      {
+        "id": "7890fbd38fe6"
+      }
+    ]
   },
   {
     "id": "8a4eb4563bd4",
@@ -1413,6 +2055,28 @@
     "links": []
   },
   {
+    "id": "f789a87594cf",
+    "date": "2026-07-28",
+    "title": "PG-LLM: Benchmarking General-Purpose Language Models for Protein Variant Ranking",
+    "source": "bioRxiv",
+    "tags": [
+      "Benchmark",
+      "LLM",
+      "Mutation",
+      "Protein"
+    ],
+    "url": "https://doi.org/10.64898/2026.07.27.741045",
+    "links": [
+      "https://www.proteingymllm.com/",
+      "https://github.com/rohitarorayyc/proteingym-llm"
+    ],
+    "related": [
+      {
+        "id": "f3b7e7861fe4"
+      }
+    ]
+  },
+  {
     "id": "bac8f1fc35af",
     "date": "2026-07-22",
     "title": "AI-redesigned starting points and outcomes enhance protein evolution",
@@ -1425,6 +2089,80 @@
     "url": "https://www.nature.com/articles/s41586-026-10820-0",
     "links": [],
     "cover": "typography"
+  },
+  {
+    "id": "17dc5be6f1f4",
+    "date": "2026-06-30",
+    "title": "DrugDiscoveryBench: Can Coding Agents Assist Early-Stage Drug Discovery?",
+    "source": "Scale Labs × Phylo",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Biomni",
+      "Drug",
+      "LLM"
+    ],
+    "url": "https://static.scale.com/uploads/6691558a94899f2f65a87a75/DrugDiscoveryBench.pdf",
+    "links": [
+      "https://phylo.bio/blog/drugdiscoverybench",
+      "https://labs.scale.com/leaderboard/drugdiscoverybench",
+      "https://github.com/scaleapi/DrugDiscoveryBench",
+      "https://huggingface.co/datasets/ScaleAI/DrugDiscoveryBench"
+    ]
+  },
+  {
+    "id": "03962c1e40bf",
+    "date": "2026-06-30",
+    "title": "Introducing GeneBench-Pro",
+    "source": "OpenAI",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Genomics",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/introducing-genebench-pro/",
+    "links": [
+      "https://doi.org/10.64898/2026.06.29.735386",
+      "https://doi.org/10.64898/2026.04.22.720113"
+    ]
+  },
+  {
+    "id": "a577f205a73b",
+    "date": "2026-06-30",
+    "title": "Claude Science, an AI workbench for scientists",
+    "source": "Anthropic",
+    "tags": [
+      "Agent",
+      "AI4Science",
+      "Biology",
+      "Claude"
+    ],
+    "url": "https://www.anthropic.com/news/claude-science-ai-workbench",
+    "links": [],
+    "related": [
+      {
+        "id": "806689fb1cb8"
+      }
+    ]
+  },
+  {
+    "id": "a384df61a1af",
+    "date": "2026-06-25",
+    "title": "Announcing Biomni Everywhere",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Biomni"
+    ],
+    "url": "https://phylo.bio/blog/biomni-everywhere",
+    "links": [],
+    "related": [
+      {
+        "id": "5349fba3fffa"
+      }
+    ]
   },
   {
     "id": "254db4107b72",
@@ -1454,6 +2192,69 @@
     "links": []
   },
   {
+    "id": "ca678838dcb1",
+    "date": "2026-06-23",
+    "title": "Phylo Brings the NVIDIA BioNeMo Ecosystem into Biomni Lab",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Nvidia",
+      "Protein"
+    ],
+    "url": "https://phylo.bio/blog/bionemo",
+    "links": [
+      "https://github.com/nvidia-bionemo/bionemo-agent-toolkit"
+    ]
+  },
+  {
+    "id": "985eecf342c2",
+    "date": "2026-06-17",
+    "title": "Introducing LifeSciBench",
+    "source": "OpenAI",
+    "tags": [
+      "Benchmark",
+      "Biology",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/introducing-life-sci-bench/",
+    "links": [
+      "https://cdn.openai.com/pdf/b4299379-0a97-4ffa-8b9b-c3fbb299caa9/lifescibench_preprint.pdf"
+    ]
+  },
+  {
+    "id": "db6818ef161a",
+    "date": "2026-06-17",
+    "title": "A near-autonomous AI chemist improves a challenging reaction in medicinal chemistry",
+    "source": "OpenAI",
+    "tags": [
+      "Agent",
+      "Chemistry",
+      "Drug",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/ai-chemist-improves-reaction/",
+    "links": [
+      "https://cdn.openai.com/pdf/7136bb75-6d47-4834-8fff-c07c0e06708a/tempo-improves-generality-and-decreases-oxidative-deboronation.pdf"
+    ]
+  },
+  {
+    "id": "8f5f17508c83",
+    "date": "2026-06-16",
+    "title": "Phylo × Boltz: design and screen with Boltz, end-to-end from a prompt",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Design",
+      "Drug",
+      "Protein"
+    ],
+    "url": "https://phylo.bio/blog/boltz-partnership",
+    "links": []
+  },
+  {
     "id": "ec769ba64b8e",
     "date": "2026-06-09",
     "title": "Computational Chemistry Agent Skills",
@@ -1478,6 +2279,74 @@
     "links": []
   },
   {
+    "id": "6ba3044db5ab",
+    "date": "2026-06-08",
+    "title": "The What & When of Self-Evolving Agents",
+    "source": "Xinming Tu",
+    "tags": [
+      "Agent",
+      "LLM",
+      "Review"
+    ],
+    "url": "https://xinmingtu.cn/blog/2026/self-evolving-agents/",
+    "links": [
+      "https://arxiv.org/abs/2507.21046"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "a6e9531697ee",
+    "date": "2026-06-05",
+    "title": "Making Claude a chemist",
+    "source": "Anthropic",
+    "tags": [
+      "Agent",
+      "Chemistry",
+      "Claude",
+      "LLM"
+    ],
+    "url": "https://www.anthropic.com/research/making-claude-a-chemist",
+    "links": [
+      "https://assets.claude.com/07441e654ad3dfeb0cd090e9361511562825d012.pdf"
+    ]
+  },
+  {
+    "id": "93ad6127ac8b",
+    "date": "2026-06-03",
+    "title": "Introducing new capabilities to GPT-Rosalind",
+    "source": "OpenAI",
+    "tags": [
+      "Biology",
+      "Drug",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/introducing-new-capabilities-to-gpt-rosalind/",
+    "links": [
+      "https://github.com/openai/plugins/tree/main/plugins/life-science-research"
+    ],
+    "related": [
+      {
+        "id": "362c37b35993"
+      }
+    ]
+  },
+  {
+    "id": "3733d38605d5",
+    "date": "2026-05-27",
+    "title": "Phylo x Biohub: ESMC-6B and ESMFold2 are integrated in Biomni Lab!",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Folding",
+      "PLM",
+      "Protein"
+    ],
+    "url": "https://phylo.bio/blog/biohub-partnership",
+    "links": []
+  },
+  {
     "id": "3c2597b98ee8",
     "date": "2026-05-19",
     "title": "Google DeepMind Science Skills",
@@ -1499,8 +2368,249 @@
     ],
     "url": "https://www.nature.com/articles/s41586-026-10644-y.pdf",
     "links": [
-      "https://www.nature.com/articles/s41586-026-10644-y"
+      "https://www.nature.com/articles/s41586-026-10644-y",
+      "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
+      "https://arxiv.org/abs/2502.18864"
     ]
+  },
+  {
+    "id": "a7d7ffa87c3e",
+    "date": "2026-05-19",
+    "title": "Gemini for Science: AI experiments and tools for a new era of discovery",
+    "source": "Google",
+    "tags": [
+      "Agent",
+      "AI4Science",
+      "Google",
+      "LLM"
+    ],
+    "url": "https://blog.google/innovation-and-ai/technology/research/gemini-for-science-io-2026/",
+    "links": [],
+    "related": [
+      {
+        "id": "d2bd2897755f"
+      },
+      {
+        "id": "4fff5dc40ba0"
+      }
+    ]
+  },
+  {
+    "id": "f5132994aca5",
+    "date": "2026-05-19",
+    "title": "Accelerating discovery of liver disease mechanisms",
+    "source": "Google DeepMind",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Drug",
+      "Google"
+    ],
+    "url": "https://deepmind.google/blog/accelerating-discovery-of-liver-disease-mechanisms/",
+    "links": [],
+    "related": [
+      {
+        "id": "d2bd2897755f"
+      }
+    ]
+  },
+  {
+    "id": "f5a5b06be6d9",
+    "date": "2026-05-19",
+    "title": "Fast-tracking genetic leads to reverse cellular aging",
+    "source": "Google DeepMind",
+    "tags": [
+      "Agent",
+      "Cell",
+      "Genomics",
+      "Google"
+    ],
+    "url": "https://deepmind.google/blog/fast-tracking-genetic-leads-to-reverse-cellular-aging/",
+    "links": [],
+    "related": [
+      {
+        "id": "d2bd2897755f"
+      }
+    ]
+  },
+  {
+    "id": "6ce8ca3ce4aa",
+    "date": "2026-05-19",
+    "title": "Uniting biological toolkits for a new approach to ALS",
+    "source": "Google DeepMind",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Drug",
+      "Google"
+    ],
+    "url": "https://deepmind.google/blog/uniting-biological-toolkits-for-a-new-approach-to-als/",
+    "links": [],
+    "related": [
+      {
+        "id": "d2bd2897755f"
+      }
+    ]
+  },
+  {
+    "id": "e7ad7d63cc46",
+    "date": "2026-05-14",
+    "title": "BiomniBench: Process-level Evaluation of LLM Agents for Real-world Biomedical Research",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Biology",
+      "Biomni",
+      "LLM"
+    ],
+    "url": "https://doi.org/10.64898/2026.05.12.724604",
+    "links": [
+      "https://huggingface.co/datasets/phylobio/BiomniBench-DA"
+    ],
+    "cover": "typography",
+    "related": [
+      {
+        "id": "a318994dee92"
+      },
+      {
+        "id": "3f650f705dd9"
+      },
+      {
+        "id": "41a1d675ba26"
+      }
+    ]
+  },
+  {
+    "id": "21c4871b6ec3",
+    "date": "2026-05-06",
+    "title": "Turning UK Biobank’s 500,000-Person Cohort Into Therapeutic Hypotheses with an AI Agent",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Drug",
+      "Genomics"
+    ],
+    "url": "https://phylo.bio/blog/turning-uk-biobank-500000-person-cohort-into-therapeutic-hypotheses-with-an-ai-agent",
+    "links": []
+  },
+  {
+    "id": "bd644d086f0f",
+    "date": "2026-04-29",
+    "title": "Benchmarks.bio: AI agent benchmarks for biology",
+    "source": "LatchBio",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Biology"
+    ],
+    "url": "https://benchmarks.bio/",
+    "links": [
+      "https://benchmarks.bio/results/",
+      "https://blog.latch.bio/p/new-frontier-models-are-faster-not"
+    ],
+    "dateBasis": "documented",
+    "related": [
+      {
+        "id": "1cc20409df4c"
+      },
+      {
+        "id": "98a61d040aa2"
+      }
+    ]
+  },
+  {
+    "id": "6c5ade233b36",
+    "date": "2026-04-29",
+    "title": "Evaluating Claude’s bioinformatics research capabilities with BioMysteryBench",
+    "source": "Anthropic",
+    "tags": [
+      "Benchmark",
+      "Biology",
+      "Claude",
+      "LLM"
+    ],
+    "url": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+    "links": [
+      "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview"
+    ]
+  },
+  {
+    "id": "ae209b4ea0c0",
+    "date": "2026-04-23",
+    "title": "Biomni Lab x GeneCards: Grounded biomedical agentic queries powered by comprehensive integrated biomedical knowledge base",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Genomics"
+    ],
+    "url": "https://phylo.bio/blog/biomni-lab-x-genecards-grounded-biomedical-agentic-queries-powered-by-comprehensive-integrated-biomedical-knowledge-base",
+    "links": []
+  },
+  {
+    "id": "362c37b35993",
+    "date": "2026-04-16",
+    "title": "Introducing GPT-Rosalind for life sciences research",
+    "source": "OpenAI",
+    "tags": [
+      "Biology",
+      "LLM",
+      "OpenAI",
+      "Protein"
+    ],
+    "url": "https://openai.com/index/introducing-gpt-rosalind/",
+    "links": [
+      "https://github.com/openai/plugins/tree/main/plugins/life-science-research"
+    ]
+  },
+  {
+    "id": "7890fbd38fe6",
+    "date": "2026-04-16",
+    "title": "AI agents build AI biology models",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "AIVC",
+      "Biomni",
+      "Protein"
+    ],
+    "url": "https://phylo.bio/blog/ai-agents-build-ai-biology-models",
+    "links": [],
+    "related": [
+      {
+        "id": "56496cc93cb1"
+      }
+    ]
+  },
+  {
+    "id": "f118cc9ee947",
+    "date": "2026-03-25",
+    "title": "Cross-Species Validation of Mouse Model Findings Using Human Single-Cell Data",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Cell",
+      "Single-cell"
+    ],
+    "url": "https://phylo.bio/blog/cross-species-validation",
+    "links": []
+  },
+  {
+    "id": "f593dda20269",
+    "date": "2026-03-03",
+    "title": "How the Biomni agent uses high-performance computing for biology",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Folding",
+      "Protein"
+    ],
+    "url": "https://phylo.bio/blog/how-the-biomni-agent-uses-high-performance-computing-for-biology",
+    "links": []
   },
   {
     "id": "9d8f6fac560f",
@@ -1513,6 +2623,109 @@
     "url": "https://www.nature.com/articles/s41587-026-03035-1.pdf",
     "links": [
       "https://www.nature.com/articles/s41587-026-03035-1"
+    ]
+  },
+  {
+    "id": "ee47c2be38a0",
+    "date": "2026-02-22",
+    "title": "Scaling Agentic Clinical Trial Emulation Using Real-World EHR Data at Mount Sinai",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Clinical",
+      "Health"
+    ],
+    "url": "https://phylo.bio/blog/scaling-agentic-clinical",
+    "links": [],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "46e4b790569f",
+    "date": "2026-02-18",
+    "title": "The Redistribution of Human Intelligence / 人类智能的重分配",
+    "source": "Xinming Tu",
+    "tags": [
+      "AI",
+      "LLM"
+    ],
+    "url": "https://xinmingtu.cn/blog/2026/ai-redistribution-intelligence/",
+    "links": [
+      "https://arxiv.org/abs/2601.07421"
+    ]
+  },
+  {
+    "id": "3f650f705dd9",
+    "date": "2026-02-11",
+    "title": "Evaluating AI Agents in Biology",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Biology",
+      "Biomni"
+    ],
+    "url": "https://phylo.bio/blog/evaluating-ai-agents-in-biology",
+    "links": [
+      "https://huggingface.co/datasets/phylobio/BixBench-Verified-50"
+    ],
+    "related": [
+      {
+        "id": "e7ad7d63cc46"
+      }
+    ]
+  },
+  {
+    "id": "f9895935f189",
+    "date": "2026-02-10",
+    "title": "Structured Test-Time Scaling: From Multi-Agent Systems to General Inference Architectures",
+    "source": "Xinming Tu",
+    "tags": [
+      "Agent",
+      "LLM",
+      "Reasoning"
+    ],
+    "url": "https://xinmingtu.cn/blog/2026/hierarchical-mas-theory/",
+    "links": []
+  },
+  {
+    "id": "1b16673e09fd",
+    "date": "2026-02-05",
+    "title": "GPT-5 lowers the cost of cell-free protein synthesis",
+    "source": "OpenAI",
+    "tags": [
+      "Automation",
+      "OpenAI",
+      "Optimization",
+      "Protein"
+    ],
+    "url": "https://openai.com/index/gpt-5-lowers-protein-synthesis-cost/",
+    "links": [
+      "https://cdn.openai.com/pdf/5a12a3bc-96b7-4e07-9386-db6ee5bb2ed9/using-a-gpt-5-driven-autonomous-lab-to-optimize-the-cost-and-titer-of-cell-free-protein-synthesis.pdf"
+    ]
+  },
+  {
+    "id": "5349fba3fffa",
+    "date": "2026-02-03",
+    "title": "Announcing Phylo & Biomni Lab",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Biomni"
+    ],
+    "url": "https://phylo.bio/blog/company-fundraising-announcement",
+    "links": [
+      "https://biomni.phylo.bio/"
+    ],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
     ]
   },
   {
@@ -1531,6 +2744,20 @@
     "cover": "typography"
   },
   {
+    "id": "3210ad77b964",
+    "date": "2026-01-28",
+    "title": "Ginkgo × Biomni Lab: Biomni Democratizes Rapid Interpretation of Complex Transcriptomic and Cell Painting Data",
+    "source": "Phylo",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Cell",
+      "RNA"
+    ],
+    "url": "https://phylo.bio/blog/ginkgo-biomni-lab-biomni-democratizes-rapid-interpretation-of-complex-transcriptomic-and-cell-painting-data",
+    "links": []
+  },
+  {
     "id": "248bd032d0fe",
     "date": "2026-01-15",
     "title": "How scientists use Claude to accelerate research",
@@ -1540,6 +2767,23 @@
     ],
     "url": "https://www.anthropic.com/research/accelerating-scientific-research",
     "links": []
+  },
+  {
+    "id": "0a0f33deb903",
+    "date": "2026-01-14",
+    "title": "Origin-1: a generative AI platform for de novo antibody design against novel epitopes",
+    "source": "bioRxiv",
+    "tags": [
+      "AI",
+      "Antibody",
+      "De novo",
+      "Design"
+    ],
+    "url": "https://doi.org/10.64898/2026.01.14.699389",
+    "links": [
+      "https://x.com/amirshanehsaz/status/2011567274356863478"
+    ],
+    "cover": "typography"
   },
   {
     "id": "61001647b24f",
@@ -1553,6 +2797,89 @@
     "links": []
   },
   {
+    "id": "06d96d5a8504",
+    "date": "2025-12-16",
+    "title": "FrontierScience: Evaluating AI’s ability to perform scientific research tasks",
+    "source": "OpenAI",
+    "tags": [
+      "AI4Science",
+      "Benchmark",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/frontierscience/",
+    "links": [
+      "https://cdn.openai.com/pdf/2fcd284c-b468-4c21-8ee0-7a783933efcc/frontierscience-paper.pdf"
+    ]
+  },
+  {
+    "id": "6bebcf4502ed",
+    "date": "2025-12-16",
+    "title": "Measuring AI’s capability to accelerate biological research",
+    "source": "OpenAI",
+    "tags": [
+      "Benchmark",
+      "Biology",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/accelerating-biological-research-in-the-wet-lab/",
+    "links": []
+  },
+  {
+    "id": "1a91a7bf8c77",
+    "date": "2025-11-20",
+    "title": "Early experiments in accelerating science with GPT-5",
+    "source": "OpenAI",
+    "tags": [
+      "AI4Science",
+      "Biology",
+      "LLM",
+      "OpenAI"
+    ],
+    "url": "https://openai.com/index/accelerating-science-gpt-5/",
+    "links": [
+      "https://cdn.openai.com/pdf/4a25f921-e4e0-479a-9b38-5367b47e8fd0/early-science-acceleration-experiments-with-gpt-5.pdf"
+    ]
+  },
+  {
+    "id": "c1f59cf13971",
+    "date": "2025-11-05",
+    "title": "Capturing Tacit Expertise with the Biomni Know-How Library",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Skills"
+    ],
+    "url": "https://biomni.stanford.edu/blog/biomni-know-how-library",
+    "links": [],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "1788dc6f8f5e",
+    "date": "2025-10-30",
+    "title": "Building AI agents in healthcare and life sciences",
+    "source": "Anthropic",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Claude",
+      "Health"
+    ],
+    "url": "https://claude.com/resources/articles/building-ai-agents-in-healthcare-and-life-sciences",
+    "links": [],
+    "related": [
+      {
+        "id": "61001647b24f"
+      }
+    ]
+  },
+  {
     "id": "806689fb1cb8",
     "date": "2025-10-20",
     "title": "Claude for Life Sciences",
@@ -1561,6 +2888,77 @@
       "Biology"
     ],
     "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+    "links": []
+  },
+  {
+    "id": "30fe32383727",
+    "date": "2025-09-16",
+    "title": "Sage × Biomni: Unlocking Petabytes of Open Science Data for Accelerated Discovery",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Biomni"
+    ],
+    "url": "https://biomni.stanford.edu/blog/sage-biomni-partnership",
+    "links": [],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "3c0dfe8273a3",
+    "date": "2025-09-05",
+    "title": "Consensus × Biomni: Agentic Literature Research for Biomedical Discovery",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "LLM"
+    ],
+    "url": "https://biomni.stanford.edu/blog/consensus-biomni-partnership",
+    "links": [],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "ded168651b71",
+    "date": "2025-09-03",
+    "title": "Biomni-R0: Using RL to Hill-Climb Biomedical Reasoning Agents to Expert-Level",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "LLM",
+      "Reasoning"
+    ],
+    "url": "https://biomni.stanford.edu/blog/biomni-r0-technical-report",
+    "links": [
+      "https://huggingface.co/biomni/Biomni-R0-32B-Preview"
+    ],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "c7a9be1ac6dd",
+    "date": "2025-08-22",
+    "title": "Accelerating life sciences research with Retro Biosciences",
+    "source": "OpenAI",
+    "tags": [
+      "Cell",
+      "Design",
+      "OpenAI",
+      "Protein"
+    ],
+    "url": "https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences/",
     "links": []
   },
   {
@@ -1574,6 +2972,185 @@
     "url": "https://www.nature.com/articles/s41551-025-01463-z.pdf",
     "links": [
       "https://www.nature.com/articles/s41551-025-01463-z"
+    ]
+  },
+  {
+    "id": "99a9fc34f8ce",
+    "date": "2025-07-29",
+    "title": "scverse × Biomni: Democratizing Single-Cell Omics Analysis",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Cell",
+      "Single-cell"
+    ],
+    "url": "https://biomni.stanford.edu/blog/scverse-biomni-partnership",
+    "links": [],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "bfa1dd89919d",
+    "date": "2025-07-21",
+    "title": "Tamarind Bio X Biomni: Towards an AI Protein Designer",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biomni",
+      "Design",
+      "Protein"
+    ],
+    "url": "https://biomni.stanford.edu/blog/tamarind-bio-biomni-partnership",
+    "links": [],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "63fdf462d43d",
+    "date": "2025-07-02",
+    "title": "Anthropic X Biomni: Accelerating Biomedical Discoveries 100x Faster",
+    "source": "Stanford · Biomni",
+    "tags": [
+      "Agent",
+      "Biology",
+      "Biomni",
+      "Claude"
+    ],
+    "url": "https://biomni.stanford.edu/blog/biomni-anthropic-collaboration",
+    "links": [
+      "https://claude.com/customers/biomni"
+    ],
+    "related": [
+      {
+        "id": "a318994dee92"
+      }
+    ]
+  },
+  {
+    "id": "b07e03a111ca",
+    "date": "2025-06-25",
+    "title": "AlphaGenome: AI for better understanding the genome",
+    "source": "Google DeepMind",
+    "tags": [
+      "DNA",
+      "Genomics",
+      "Google",
+      "Mutation"
+    ],
+    "url": "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+    "links": [
+      "https://www.nature.com/articles/s41586-025-10014-0",
+      "https://storage.googleapis.com/deepmind-media/papers/alphagenome.pdf",
+      "https://github.com/google-deepmind/alphagenome_research"
+    ],
+    "related": [
+      {
+        "id": "c535fb7c843c"
+      }
+    ]
+  },
+  {
+    "id": "eba9bf382aac",
+    "date": "2023-12-09",
+    "title": "In vitro validated antibody design against multiple therapeutic antigens using generative inverse folding",
+    "source": "bioRxiv",
+    "tags": [
+      "Antibody",
+      "Design",
+      "Inverse Folding"
+    ],
+    "url": "https://doi.org/10.1101/2023.12.08.570889",
+    "links": [
+      "https://github.com/AbSciBio/igdesign",
+      "https://x.com/amirshanehsaz/status/1869404903678058525"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "258fb1f94d95",
+    "date": "2023-12-07",
+    "title": "Evaluating Zero-Shot Scoring for In Vitro Antibody Binding Prediction with Experimental Validation",
+    "source": "arXiv",
+    "tags": [
+      "Affinity",
+      "AI",
+      "Antibody",
+      "Benchmark"
+    ],
+    "url": "https://arxiv.org/abs/2312.05273",
+    "links": [
+      "https://arxiv.org/pdf/2312.05273",
+      "https://x.com/amirshanehsaz/status/1734410020622618790"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "8879fc0ea7a2",
+    "date": "2023-02-07",
+    "title": "AI for General Science - Large language models for scientific hypothesis/research ideas generation",
+    "source": "Xinming Tu",
+    "tags": [
+      "AI4Science",
+      "LLM",
+      "Reasoning"
+    ],
+    "url": "https://xinmingtu.cn/blog/2023/LLM_science/",
+    "links": [],
+    "cover": "typography"
+  },
+  {
+    "id": "1e935fffc2ae",
+    "date": "2023-01-09",
+    "title": "Unlocking de novo antibody design with generative artificial intelligence",
+    "source": "bioRxiv",
+    "tags": [
+      "AI",
+      "Antibody",
+      "De novo",
+      "Design"
+    ],
+    "url": "https://doi.org/10.1101/2023.01.08.523187",
+    "links": [
+      "https://github.com/AbSciBio/unlocking-de-novo-antibody-design",
+      "https://x.com/amirshanehsaz/status/1744769970850890118"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "20d72e0f181d",
+    "date": "2022-07-01",
+    "title": "A framework to understand regulatory genomics (To be finished)",
+    "source": "Xinming Tu",
+    "tags": [
+      "Biology",
+      "DNA",
+      "Genomics"
+    ],
+    "url": "https://xinmingtu.cn/blog/2022/seq2func/",
+    "links": [
+      "https://xinmingtu.cn/assets/img/seq2func/Framework.pdf"
+    ]
+  },
+  {
+    "id": "b1e838131197",
+    "date": "2022-02-05",
+    "title": "Seurat CCA? It's just a simple extension of PCA!",
+    "source": "Xinming Tu",
+    "tags": [
+      "Biology",
+      "Cell",
+      "Single-cell"
+    ],
+    "url": "https://xinmingtu.cn/blog/2022/CCA_dual_PCA/",
+    "links": [
+      "https://doi.org/10.1016/j.cell.2019.05.031"
     ]
   }
 ]
