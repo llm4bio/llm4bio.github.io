@@ -486,21 +486,6 @@
     ]
   },
   {
-    "id": "846ce5f794d6",
-    "date": "2026-12-08",
-    "title": "Aptamers without SELEX: De novo design from protein structure in hours",
-    "source": "Molecular Therapy Nucleic Acids",
-    "tags": [
-      "DNA",
-      "RNA",
-      "De novo",
-      "Design",
-      "Binder"
-    ],
-    "url": "https://doi.org/10.1016/j.omtn.2026.103133",
-    "links": []
-  },
-  {
     "id": "f2e517411280",
     "date": "2026-12-08",
     "title": "Zero-shot de novo design of covalent protein binders",
