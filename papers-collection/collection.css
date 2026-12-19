@@ -1,5 +1,4 @@
 :root {
-  --content-width: var(--site-width);
   --surface: var(--bg);
   --elevation: 0 8px 26px #1e385c10, 0 2px 4px #1e385c09;
   --error: #b32929;
