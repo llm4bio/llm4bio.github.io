@@ -165,7 +165,7 @@ dialog {
 dialog::backdrop { background: #0e16267d; }
 .close { min-width: 34px; top: 16px; right: 16px; }
 .reading { padding: 23px 28px 28px; }
-#detail.editing #cover, #detail.editing #credit, #detail.editing .resources { display: none; }
+#detail.editing #cover, #detail.editing #credit { display: none; }
 #detail.editing .meta { margin-right: 45px; }
 #paper-title, #paper-title:lang(zh) { margin: 10px 0 15px; font-size: 1.5rem; font-weight: 550; line-height: 1.28; overflow-wrap: anywhere; }
 #credit a { color: var(--accent); }

@@ -1,4 +1,4 @@
-import {connectOwner} from './tag-store.js?v=3';
+import {connectOwner, openEditor} from './tag-store.js?v=6';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
@@ -98,7 +98,7 @@ function makeCard(paper, index) {
   const source = card.querySelector('.source');
   source.href = paper.url;
   source.textContent = paper.source;
-  card.querySelector('.edit').addEventListener('click', () => showPaper(paper, true));
+  card.querySelector('.edit').addEventListener('click', () => showPaper(paper));
   cards.set(paper, {card});
   grid.append(card);
 }
@@ -208,12 +208,12 @@ function renderCredit(paper) {
   } else if (paper.cover === 'chart') credit.append(link(paper.url, paper.source));
 }
 
-function showPaper(paper, edit = false) {
+function showPaper(paper) {
   current = paper;
   draft = [...tagsOf(paper)];
   input.value = '';
   editMessage.textContent = '';
-  editor.hidden = !owner || !edit;
+  editor.hidden = !owner;
   detail.classList.toggle('editing', !editor.hidden);
   $('#cover').src = cards.get(paper).card.querySelector('img').src;
   $('#paper-title').textContent = paper.title;
@@ -367,6 +367,7 @@ setupAppearance(() => {
 });
 
 async function loadCollection() {
+  if (openEditor()) return;
   const [data, tags] = await Promise.all([fetch('papers.json'), fetch('tags.json', {cache: 'no-cache'})]);
   if (!data.ok || !tags.ok) throw new Error('collection');
   [papers, overrides] = await Promise.all([data.json(), tags.json()]);
@@ -380,6 +381,7 @@ async function loadCollection() {
     if (owner) {
       overrides = owner.tags;
       refresh();
+      if (detail.open) showPaper(current);
     }
   } catch (error) {
     notify(errorMessage(error));
