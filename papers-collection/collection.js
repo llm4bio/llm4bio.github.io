@@ -99,7 +99,7 @@ function makeCard(paper, index) {
   title.addEventListener('click', () => showPaper(paper));
   const source = card.querySelector('.source');
   source.href = paper.url;
-  source.querySelector('span').textContent = paper.source;
+  source.textContent = paper.source;
   card.querySelector('.edit').addEventListener('click', () => showPaper(paper));
   cards.set(paper, {card});
   grid.append(card);
@@ -201,9 +201,7 @@ function resource(url, primary) {
   else if (hostname === 'huggingface.co') label = 'Hugging Face';
   else if (hostname === 'doi.org') label = pathname.includes('zenodo.') ? 'Zenodo' : 'DOI';
   else if (pathname.startsWith('/genome-gazing/')) label = 'Genome Gazing #' + pathname.split('/').at(-1);
-  const anchor = link(url, label);
-  anchor.append($('.source svg').cloneNode(true));
-  return anchor;
+  return link(url, label);
 }
 
 function renderCredit(paper) {

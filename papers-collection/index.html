@@ -15,9 +15,9 @@
   <link rel="preload" href="../google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="papers.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="../style.css?v=collection">
-  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="collection.css?v=2">
   <script src="../appearance.js"></script>
-  <script type="module" src="collection.js"></script>
+  <script type="module" src="collection.js?v=2"></script>
 </head>
 <body id="top">
   <header>
@@ -99,10 +99,7 @@
         <h2><button class="open-paper" aria-haspopup="dialog"></button></h2>
         <div class="tags"></div>
         <div class="meta">
-          <a class="source" target="_blank" rel="noopener noreferrer">
-            <span></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-          </a>
+          <a class="source" target="_blank" rel="noopener noreferrer"></a>
           <time></time>
         </div>
         <button class="edit" hidden aria-haspopup="dialog">
@@ -140,7 +137,7 @@
     <h2 id="sign-in-title" data-zh="站主登录">Owner sign-in</h2>
     <p data-zh="使用 llm4protein 的 GitHub 细粒度访问令牌登录，编辑每篇论文的公开标签。">Use a fine-grained GitHub token for llm4protein to edit public tags.</p>
     <p data-zh="创建时选择 Only select repositories，只勾选 llm4protein.github.io，授予 Contents 读写权限。">Choose “Only select repositories”, select llm4protein.github.io and allow read and write access to Contents.</p>
-    <a href="https://github.com/settings/personal-access-tokens/new?name=Paper+Collection+Tags&amp;target_name=llm4protein&amp;contents=write&amp;expires_in=30" target="_blank" rel="noopener noreferrer" data-zh="在 GitHub 创建令牌 ↗">Create token on GitHub ↗</a>
+    <a href="https://github.com/settings/personal-access-tokens/new?name=Paper+Collection+Tags&amp;target_name=llm4protein&amp;contents=write&amp;expires_in=30" target="_blank" rel="noopener noreferrer" data-zh="在 GitHub 创建令牌">Create token on GitHub</a>
     <form id="credentials">
       <label for="token" data-zh="细粒度访问令牌">Fine-grained access token</label>
       <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required autofocus>
