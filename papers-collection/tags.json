@@ -97,6 +97,7 @@
     "Benchmark",
     "LLM",
     "Protein",
-    "Folding"
+    "Folding",
+    "Cryo-EM"
   ]
 }
