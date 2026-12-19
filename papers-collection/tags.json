@@ -110,5 +110,10 @@
     "Structure",
     "LLM",
     "OpenAI"
+  ],
+  "db322a52a3db": [
+    "Benchmark",
+    "SPR",
+    "VHH"
   ]
 }
