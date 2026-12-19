@@ -275,15 +275,10 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
 .edit-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 20px; }
 .edit-actions button { font-size: .93rem; white-space: nowrap; }
 #save-state { color: var(--muted); font-size: .86rem; }
-#cancel-delete, #retry-save { padding-inline: 16px; }
+#retry-save { padding-inline: 16px; }
 #retry-save { color: var(--accent); }
 #delete-paper { margin-inline: -12px auto; padding-inline: 12px; color: var(--error); }
 #delete-paper:enabled:hover { background: color-mix(in srgb, var(--error) 9%, transparent); }
-#delete-confirmation { width: min(440px, calc(100% - 30px)); padding: 24px; }
-#delete-question { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.015em; }
-#delete-title { margin-top: 12px; overflow-wrap: anywhere; }
-#confirm-delete { background: var(--error); color: var(--bg); }
-#confirm-delete:hover { background: color-mix(in srgb, var(--error) 82%, var(--ink)); }
 #editor-message:not(:empty) { margin-top: 12px; color: var(--error); font-size: .9rem; }
 #notice:not(:empty) {
   position: fixed;
@@ -354,7 +349,7 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   #suggestions:not(:empty) { max-height: min(180px, 26dvh); }
   #tag-input { flex: 1; }
   .edit-actions { gap: 6px; }
-  #retry-save, #cancel-delete, #done-edit, #confirm-delete { padding-inline: 12px; }
+  #retry-save, #done-edit { padding-inline: 12px; }
   #delete-paper { margin-inline-start: -8px; padding-inline: 8px; }
 }
 @media (max-width: 380px) {

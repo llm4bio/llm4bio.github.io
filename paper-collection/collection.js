@@ -1,4 +1,4 @@
-import {connectOwner, openEditor} from './tag-store.js?v=7';
+import {connectOwner, openEditor} from './tag-store.js?v=8';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
@@ -13,7 +13,6 @@ const titleInput = $('#title-input');
 const retry = $('#retry-save');
 const saveState = $('#save-state');
 const deletePaper = $('#delete-paper');
-const confirmation = $('#delete-confirmation');
 const linkWork = $('#link-work');
 const picker = $('#related-picker');
 const workQuery = $('#work-query');
@@ -31,8 +30,8 @@ let current;
 let draft;
 let related;
 let saving = false;
-let deleting = false;
 let saveTimer;
+let emptyTimer;
 let noticeTimer;
 
 // Match the colors of related subjects on the Publications page.
@@ -91,24 +90,38 @@ function link(url, label) {
 }
 
 function tagsOf(paper) {
-  return pending.get(paper)?.after.tags ?? overrides[paper.id] ?? paper.tags;
+  return pending.get(paper)?.after?.tags ?? overrides[paper.id] ?? paper.tags;
 }
 
 function titleOf(paper) {
-  return pending.get(paper)?.after.title ?? paper.title;
+  return pending.get(paper)?.after?.title ?? paper.title;
 }
 
 function metadata(time, paper) {
   time.dateTime = paper.date;
   time.textContent = paper.date.replaceAll('-', '/');
-  time.title = text('Collection date', '收藏日期');
+  time.title = text('Publication date', '发表日期');
 }
+
+const coverObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const image = entry.target;
+    image.src = image.dataset.src;
+    coverObserver.unobserve(image);
+  }
+}, {rootMargin: '260px 0px'});
 
 function makeCard(paper, index) {
   const card = $('#card-template').content.firstElementChild.cloneNode(true);
   const image = card.querySelector('img');
-  image.loading = index < 4 ? 'eager' : 'lazy';
-  image.src = 'covers/' + paper.id + '.webp';
+  image.dataset.src = 'covers/' + paper.id + '.webp';
+  if (index < (compact.matches ? 1 : 4)) {
+    image.fetchPriority = 'high';
+    image.src = image.dataset.src;
+  } else {
+    coverObserver.observe(image);
+  }
   const title = card.querySelector('.open-paper');
   title.addEventListener('click', () => showPaper(paper));
   const more = document.createElement('button');
@@ -130,21 +143,25 @@ function refresh() {
   for (const paper of papers) {
     const entry = cards.get(paper);
     const {card, more} = entry;
-    const tags = [...tagsOf(paper)].sort(compareTags);
+    const tags = tagsOf(paper);
     for (const tag of tags) frequency.set(tag, (frequency.get(tag) || 0) + 1);
     const title = titleOf(paper);
+    const failed = Boolean(pending.get(paper)?.error);
+    const version = JSON.stringify([title, tags, root.lang, Boolean(owner), failed]);
+    if (version === entry.version) continue;
+    entry.version = version;
     card.querySelector('.open-paper span').textContent = title;
     card.querySelector('.open-paper').title = title;
     const keywords = [title, paper.source, paper.date, paper.url, ...paper.links, ...tags];
     entry.keywords = ' ' + normalize(keywords.join(' '));
     more.hidden = true;
     more.setAttribute('aria-label', text('Show all tags for ', '查看全部标签 · ') + title);
-    card.querySelector('.tags').replaceChildren(...tags.map(filterButton), more);
+    card.querySelector('.tags').replaceChildren(...[...tags].sort(compareTags).map(filterButton), more);
+    card.querySelector('.tags').classList.add('measure');
     card.querySelector('.source').title = text('Open source · ', '打开原文 · ') + paper.source;
     metadata(card.querySelector('time'), paper);
     const edit = card.querySelector('.edit');
     edit.hidden = !owner;
-    const failed = Boolean(pending.get(paper)?.error);
     edit.classList.toggle('unsaved', failed);
     edit.title = failed ? text('Unsaved changes. Retry', '尚未保存，点击重试') : text('Edit paper', '编辑论文');
     edit.setAttribute('aria-label', edit.title + ' · ' + title);
@@ -160,9 +177,13 @@ function filter() {
   const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
   let count = 0;
   for (const [paper, {card, keywords}] of cards) {
+    if (pending.get(paper)?.remove) {
+      card.hidden = true;
+      continue;
+    }
     const visible = paper.date.startsWith(year.value) && [...selected].every(tag => tagsOf(paper).includes(tag))
       && terms.every(term => keywords.includes(term));
-    card.hidden = !visible;
+    if (card.hidden === visible) card.hidden = !visible;
     if (visible) count++;
   }
   const filtered = Boolean(query || year.value || selected.size);
@@ -184,7 +205,7 @@ function scheduleTagLayout() {
   if (layoutFrame) return;
   layoutFrame = requestAnimationFrame(() => {
     layoutFrame = null;
-    const groups = grid.querySelectorAll('.card:not([hidden]) .tags');
+    const groups = grid.querySelectorAll('.card:not([hidden]) .tags.measure');
     for (const group of groups) {
       for (const button of group.querySelectorAll('[hidden]')) button.hidden = false;
     }
@@ -205,10 +226,15 @@ function scheduleTagLayout() {
       }
     }
     for (const button of hidden) button.hidden = true;
+    for (const group of groups) group.classList.remove('measure');
   });
 }
-window.addEventListener('resize', scheduleTagLayout);
-document.fonts.ready.then(scheduleTagLayout);
+function measureAllTags() {
+  for (const group of grid.querySelectorAll('.card .tags')) group.classList.add('measure');
+  scheduleTagLayout();
+}
+window.addEventListener('resize', measureAllTags);
+document.fonts.ready.then(measureAllTags);
 
 function selectTag(name) {
   if (selected.has(name)) selected.delete(name);
@@ -253,11 +279,13 @@ function resource(url, primary) {
   const {hostname, pathname} = new URL(url);
   let label = primary ? text('View original', '查看原文') : hostname.replace(/^www\./, '');
   if (/\.pdf$|\/pdf\b|\/getPdf$/i.test(pathname)) label = 'PDF';
-  else if (hostname === 'github.com') label = primary ? 'GitHub' : 'GitHub · ' + pathname.split('/')[2];
+  else if (hostname === 'github.com') label = 'GitHub';
   else if (hostname === 'huggingface.co') label = 'Hugging Face';
   else if (hostname === 'doi.org') label = pathname.includes('zenodo.') ? 'Zenodo' : 'DOI';
   else if (pathname.startsWith('/genome-gazing/')) label = 'Genome Gazing #' + pathname.split('/').at(-1);
-  return link(url, label);
+  const anchor = link(url, label);
+  if (label === 'GitHub') anchor.title = pathname.split('/').slice(1, 3).join('/');
+  return anchor;
 }
 
 function renderCredit(paper) {
@@ -272,15 +300,23 @@ function renderCredit(paper) {
 
 function renderResources() {
   const resources = $('.resources');
-  resources.replaceChildren(resource(current.url, true));
-  for (const url of current.links) resources.append(resource(url, false));
+  resources.replaceChildren();
+  const repositories = new Set();
+  for (const url of [current.url, ...current.links]) {
+    const anchor = resource(url, url === current.url);
+    if (anchor.textContent === 'GitHub') {
+      if (repositories.has(anchor.title)) continue;
+      repositories.add(anchor.title);
+    }
+    resources.append(anchor);
+  }
   for (const item of related) {
     const target = item.id ? papers.find(paper => paper.id === item.id) : item;
     if (!target) continue;
     const name = item.id ? titleOf(target) : item.label;
     const pill = document.createElement('span');
     pill.className = 'related-link';
-    const anchor = link(target.url, name);
+    const anchor = new URL(target.url).hostname === 'github.com' ? resource(target.url, false) : link(target.url, name);
     anchor.title = name;
     pill.append(anchor);
     if (owner) {
@@ -360,9 +396,10 @@ workForm.addEventListener('submit', event => {
 });
 
 function showPaper(paper) {
+  clearTimeout(emptyTimer);
   current = paper;
   draft = [...tagsOf(paper)];
-  related = pending.get(paper)?.after.related ?? paper.related ?? [];
+  related = pending.get(paper)?.after?.related ?? paper.related ?? [];
   input.value = '';
   editMessage.textContent = '';
   saveState.textContent = '';
@@ -370,15 +407,15 @@ function showPaper(paper) {
   $('#title-editor').hidden = !owner;
   $('#paper-title').hidden = Boolean(owner);
   detail.classList.toggle('editing', !editor.hidden);
-  $('#cover').src = cards.get(paper).card.querySelector('img').src;
+  $('#cover').src = cards.get(paper).card.querySelector('img').dataset.src;
   $('#paper-title').textContent = titleInput.value = titleOf(paper);
   $('#source').textContent = paper.source;
   metadata($('#detail time'), paper);
   renderCredit(paper);
   renderResources();
   renderTags();
-  if (owner) renderSaveState();
   detail.showModal();
+  if (owner) renderSaveState();
   detail.scrollTop = 0;
   if (!editor.hidden && !compact.matches) input.focus({preventScroll: true});
 }
@@ -401,7 +438,6 @@ function renderTags() {
 }
 
 function removeTag(name) {
-  if (deleting) return;
   draft = draft.filter(tag => tag !== name);
   queueSave();
   renderTags();
@@ -411,11 +447,10 @@ function renderSuggestions() {
   const query = normalize(input.value);
   const available = tagNames.filter(name => !draft.includes(name) && normalize(name).includes(query));
   $('#suggestions').replaceChildren(...available.map(name => tagButton(name, addTags, text('Add ', '添加标签 '))));
-  $('#add-tag').disabled = deleting || !input.value.trim();
+  $('#add-tag').disabled = !input.value.trim();
 }
 
 function addTags(value) {
-  if (deleting) return false;
   const added = value.split(/[,，;；、\r\n\t]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
   const next = [...draft];
   for (const name of added) {
@@ -446,7 +481,10 @@ titleInput.addEventListener('keydown', event => {
   input.focus();
   flushSaves();
 });
-input.addEventListener('input', renderSuggestions);
+input.addEventListener('input', () => {
+  renderSuggestions();
+  scheduleEmptyRemoval();
+});
 input.addEventListener('keydown', event => {
   if (event.isComposing || !/^[,，;；、]$/.test(event.key)) return;
   event.preventDefault();
@@ -490,12 +528,27 @@ function renderSaveState() {
   if (edit) saveState.textContent = edit.error ? '' : text('Saving…', '保存中…');
   if (edit?.error) editMessage.textContent = errorMessage(edit.error);
   if (invalidTitle) editMessage.textContent = text('Enter a title.', '请输入标题。');
-  deletePaper.disabled = deleting || saving || Boolean(edit) || invalidTitle;
-  $('#done-edit').disabled = deleting || invalidTitle;
+  $('#done-edit').disabled = invalidTitle && draft.length > 0;
+  scheduleEmptyRemoval();
 }
 
+function scheduleEmptyRemoval() {
+  clearTimeout(emptyTimer);
+  if (draft.length || !owner || !detail.open || !pending.has(current)) return;
+  if (input.value.trim() || picker.open) {
+    saveState.textContent = text('Add a tag', '请添加标签');
+    return;
+  }
+  saveState.textContent = text('Deleting in 3s', '3 秒后删除');
+  const paper = current;
+  emptyTimer = setTimeout(() => {
+    if (current === paper && !draft.length && !input.value.trim() && !picker.open) removeCurrent(true);
+  }, 3000);
+}
+picker.addEventListener('close', scheduleEmptyRemoval);
+
 function queueSave() {
-  if (!owner || deleting) return;
+  if (!owner) return;
   const previous = pending.get(current);
   const tagsChanged = JSON.stringify(tagsOf(current)) !== JSON.stringify(draft);
   const before = previous?.before ?? {title: current.title, tags: tagsOf(current), related: current.related ?? []};
@@ -511,22 +564,27 @@ function queueSave() {
   renderSaveState();
 }
 
-// Serialize GitHub writes. A newer edit may arrive while a previous one is in flight.
+// Zero-tag drafts use the removal path so a transient empty list is never published.
 async function flushSaves() {
   clearTimeout(saveTimer);
   saveTimer = null;
-  if (saving || deleting) return;
-  const next = [...pending].find(([, edit]) => !edit.error);
+  if (saving) return;
+  const next = [...pending].find(([, edit]) => !edit.error && (edit.remove || edit.after.tags.length));
   if (!next) return;
   const [paper, edit] = next;
   saving = true;
-  renderSaveState();
+  if (detail.open) renderSaveState();
   try {
-    const result = await owner.save(paper, edit.before, edit.after);
+    const result = edit.remove
+      ? await owner.remove(paper, edit.expectedTags)
+      : await owner.save(paper, edit.before, edit.after);
     const latest = pending.get(paper);
     if (latest === edit) pending.delete(paper);
-    else latest.before = edit.after;
+    else if (latest.remove) {
+      if (latest.expectedTags) latest.expectedTags = edit.after.tags;
+    } else latest.before = edit.after;
     syncCollection(result);
+    if (edit.remove) notify(text('Paper deleted.', '论文已删除。'));
     if (current === paper && detail.open && latest === edit) {
       if (titleInput.value.trim() && document.activeElement !== titleInput) titleInput.value = paper.title;
       draft = [...tagsOf(paper)];
@@ -536,9 +594,15 @@ async function flushSaves() {
       saveState.textContent = text('Saved', '已保存');
     }
   } catch (error) {
-    edit.error = error;
-    refresh();
-    if (current !== paper || !detail.open) notify(text('Save failed. Reopen the marked card to retry.', '保存失败，请重新打开红色标记的卡片重试。'));
+    if (edit.remove) {
+      pending.delete(paper);
+      refreshCollection();
+      notify(text('Deletion failed. Paper restored. Try again.', '删除失败，已恢复原卡片，请重试。'));
+    } else if (pending.get(paper) === edit) {
+      edit.error = error;
+      refresh();
+      if (current !== paper || !detail.open) notify(text('Save failed. Reopen the marked card to retry.', '保存失败，请重新打开红色标记的卡片重试。'));
+    }
   } finally {
     saving = false;
     if (detail.open) renderSaveState();
@@ -551,41 +615,26 @@ retry.addEventListener('click', () => {
   flushSaves();
 });
 window.addEventListener('beforeunload', event => {
-  if (pending.size || deleting) event.preventDefault();
+  if (pending.size) event.preventDefault();
 });
 
-function setDeleting(busy) {
-  deleting = busy;
-  deletePaper.textContent = busy ? text('Deleting…', '删除中…') : text('Delete paper', '删除论文');
-  titleInput.disabled = input.disabled = busy;
-  $('#detail .close').disabled = busy;
-  $('#add-tag').disabled = busy || !input.value.trim();
-  for (const button of detail.querySelectorAll('.tag, .resources button')) button.disabled = busy;
-  renderSaveState();
+function removeCurrent(automatic) {
+  if (!owner || !detail.open || !cards.has(current)) return;
+  clearTimeout(emptyTimer);
+  const expectedTags = automatic ? pending.get(current)?.before.tags ?? tagsOf(current) : undefined;
+  pending.set(current, {remove: true, expectedTags});
+  detail.close();
+  refreshCollection();
+  notify(text('Removed. Syncing…', '已移除，正在同步…'));
+  flushSaves();
 }
-
-deletePaper.addEventListener('click', () => {
-  if (!owner || deletePaper.disabled || !detail.open) return;
-  $('#delete-title').textContent = current.title;
-  confirmation.showModal();
-});
-$('#cancel-delete').addEventListener('click', () => confirmation.close());
-$('#confirm-delete').addEventListener('click', async () => {
-  if (!confirmation.open || deletePaper.disabled) return;
-  confirmation.close();
-  setDeleting(true);
-  try {
-    syncCollection(await owner.remove(current));
-    notify(text('Paper deleted. Publishing changes…', '论文已删除，网站正在更新。'));
-  } catch (error) {
-    editMessage.textContent = errorMessage(error);
-  } finally {
-    setDeleting(false);
-  }
-});
+deletePaper.addEventListener('click', () => removeCurrent(false));
 
 function closeDetail() {
-  if (deleting) return;
+  if (owner && !draft.length && pending.has(current)) {
+    if (!input.value.trim()) return removeCurrent(true);
+    if (!addTags(input.value)) return;
+  }
   detail.close();
   if (pending.size) {
     refresh();
@@ -617,7 +666,7 @@ function setPlaceholder() {
 compact.addEventListener('change', setPlaceholder);
 setupAppearance(() => {
   setPlaceholder();
-  year.setAttribute('aria-label', text('Collection year', '收藏年份'));
+  year.setAttribute('aria-label', text('Publication year', '发表年份'));
   workQuery.placeholder = text('Search papers or paste a URL', '搜索收藏或粘贴网址');
   workLabel.placeholder = text('Link name (optional)', '链接名称（可选）');
   workQuery.setAttribute('aria-label', workQuery.placeholder);
@@ -635,6 +684,13 @@ function updateYears() {
   $('#no-papers').hidden = papers.length > 0;
 }
 
+// Keep hidden cards in insertion order until GitHub acknowledges the deletion.
+function refreshCollection() {
+  papers = [...cards.keys()].filter(paper => !pending.get(paper)?.remove);
+  updateYears();
+  refresh();
+}
+
 // The owner can reopen the editor before GitHub Pages publishes a deletion.
 function syncCollection({entries, tags}) {
   overrides = tags;
@@ -645,32 +701,36 @@ function syncCollection({entries, tags}) {
       continue;
     }
     pending.delete(paper);
+    coverObserver.unobserve(card.querySelector('img'));
     card.remove();
     cards.delete(paper);
   }
   if (detail.open && !cards.has(current)) detail.close();
-  papers = [...cards.keys()];
-  updateYears();
-  refresh();
+  refreshCollection();
 }
 
 async function loadCollection() {
-  if (openEditor()) return;
+  const verification = connectOwner().catch(error => {
+    notify(errorMessage(error));
+    return null;
+  });
   const [data, tags] = await Promise.all([fetch('papers.json', {cache: 'no-cache'}), fetch('tags.json', {cache: 'no-cache'})]);
   if (!data.ok || !tags.ok) throw new Error('collection');
   [papers, overrides] = await Promise.all([data.json(), tags.json()]);
+  papers = papers.filter(paper => tagsOf(paper).length > 0);
   updateYears();
   papers.forEach(makeCard);
   refresh();
   $('#status').hidden = true;
-  try {
-    owner = await connectOwner();
-    if (owner) {
-      syncCollection(owner);
-      if (detail.open) showPaper(current);
-    }
-  } catch (error) {
-    notify(errorMessage(error));
+  // Render the public list before any navigation to GitHub for a paired browser.
+  if (window.top === window) {
+    requestAnimationFrame(() => requestAnimationFrame(openEditor));
+    return;
+  }
+  owner = await verification;
+  if (owner) {
+    syncCollection(owner);
+    if (detail.open) showPaper(current);
   }
 }
 loadCollection().catch(() => {

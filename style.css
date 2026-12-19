@@ -133,6 +133,8 @@ h1 { font-size: 3.65rem; line-height: 1.1; letter-spacing: -.035em; font-variati
 .links .scholar { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .links .scholar:hover { background: var(--body); border-color: var(--body); }
 .github { fill: currentColor; stroke: none; width: 18px; height: 18px; }
+.links .x-profile { width: 41px; padding: 0; justify-content: center; }
+.x-profile svg { width: 17px; height: 17px; fill: currentColor; stroke: none; }
 
 /* Publications */
 .section-bar { justify-content: space-between; margin-bottom: 18px; }
@@ -264,6 +266,11 @@ footer a { gap: 5px; }
   h2, h2:lang(zh) { font-size: 1.35rem; }
   .views button { padding-inline: 7px; }
   .tools button { min-width: 32px; }
+}
+@media (max-width: 390px) {
+  .links { gap: 6px; }
+  .links a { padding-inline: 8px; }
+  .links .scholar svg, .links .github { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }

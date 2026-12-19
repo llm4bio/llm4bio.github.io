@@ -51,8 +51,8 @@ export async function connectOwner() {
     save(paper, before, after) {
       return request('save', {id: paper.id, before, after});
     },
-    remove(paper) {
-      return request('delete', {id: paper.id, title: paper.title});
+    remove(paper, expectedTags) {
+      return request('delete', {id: paper.id, title: paper.title, expectedTags});
     }
   };
 }
