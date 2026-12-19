@@ -504,5 +504,12 @@
     "Protein",
     "Design",
     "ProteinMPNN"
+  ],
+  "254db4107b72": [
+    "Protein",
+    "Design",
+    "Binder",
+    "De novo",
+    "Ligand"
   ]
 }
