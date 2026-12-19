@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "392576e9a95f",
-    "date": "2025-02-12",
-    "title": "SpikeAgent",
-    "source": "bioRxiv",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://www.biorxiv.org/content/10.1101/2025.02.11.637754v1.full.pdf",
-    "links": [
-      "https://doi.org/10.1101/2025.02.11.637754"
-    ]
-  },
-  {
     "id": "3d0fab492999",
     "date": "2025-01-24",
     "title": "MedAgentBench",
