@@ -1,11 +1,10 @@
-import {connectOwner, openEditor} from './tag-store.js?v=8';
+import {connectOwner, openEditor} from './tag-store.js?v=9';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
 const search = $('#query');
 const year = $('#year');
-const menu = $('#tag-menu');
-const toggle = $('#toggle-tags');
+const choices = $('#choices');
 const detail = $('#detail');
 const editor = $('#editor');
 const input = $('#tag-input');
@@ -72,7 +71,7 @@ function tagButton(name, action, description) {
   button.textContent = name;
   button.title = description + name;
   button.setAttribute('aria-label', button.title);
-  button.addEventListener('click', () => action(name));
+  button.addEventListener('click', () => action(name, button));
   return button;
 }
 
@@ -90,7 +89,8 @@ function link(url, label) {
 }
 
 function tagsOf(paper) {
-  return pending.get(paper)?.after?.tags ?? overrides[paper.id] ?? paper.tags;
+  const tags = pending.get(paper)?.after?.tags ?? overrides[paper.id] ?? paper.tags ?? [];
+  return tags.filter(tag => typeof tag === 'string' && tag.trim());
 }
 
 function titleOf(paper) {
@@ -133,25 +133,33 @@ function makeCard(paper, index) {
   const source = card.querySelector('.source');
   source.href = paper.url;
   source.textContent = paper.source;
+  source.addEventListener('click', () => markRead(paper));
+  source.addEventListener('auxclick', event => {
+    if (event.button === 1) markRead(paper);
+  });
   card.querySelector('.edit').addEventListener('click', () => showPaper(paper));
   cards.set(paper, {card, more});
   grid.append(card);
 }
 
 function refresh() {
-  const frequency = new Map();
+  const activeTags = new Set();
   for (const paper of papers) {
     const entry = cards.get(paper);
     const {card, more} = entry;
     const tags = tagsOf(paper);
-    for (const tag of tags) frequency.set(tag, (frequency.get(tag) || 0) + 1);
+    for (const tag of tags) activeTags.add(tag);
     const title = titleOf(paper);
     const failed = Boolean(pending.get(paper)?.error);
-    const version = JSON.stringify([title, tags, root.lang, Boolean(owner), failed]);
+    const unread = owner?.unread.has(paper.id) ?? false;
+    const version = JSON.stringify([title, tags, root.lang, Boolean(owner), failed, unread]);
     if (version === entry.version) continue;
     entry.version = version;
+    card.classList.toggle('unread', unread);
     card.querySelector('.open-paper span').textContent = title;
-    card.querySelector('.open-paper').title = title;
+    const label = unread ? text('New · ', '新加入 · ') + title : title;
+    card.querySelector('.open-paper').title = label;
+    card.querySelector('.open-paper').setAttribute('aria-label', label);
     const keywords = [title, paper.source, paper.date, paper.url, ...paper.links, ...tags];
     entry.keywords = ' ' + normalize(keywords.join(' '));
     more.hidden = true;
@@ -166,9 +174,9 @@ function refresh() {
     edit.title = failed ? text('Unsaved changes. Retry', '尚未保存，点击重试') : text('Edit paper', '编辑论文');
     edit.setAttribute('aria-label', edit.title + ' · ' + title);
   }
-  tagNames = [...frequency.keys()].sort((a, b) => frequency.get(b) - frequency.get(a) || a.localeCompare(b));
-  for (const tag of selected) if (!frequency.has(tag)) selected.delete(tag);
-  $('#choices').replaceChildren(...tagNames.map(filterButton));
+  tagNames = [...activeTags].sort(compareTags);
+  for (const tag of selected) if (!activeTags.has(tag)) selected.delete(tag);
+  choices.replaceChildren(...tagNames.map(filterButton));
   filter();
 }
 
@@ -192,9 +200,7 @@ function filter() {
   $('#count').textContent = filtered ? count + ' / ' + papers.length : papers.length;
   $('#count').setAttribute('aria-label', text(count + ' collection entries', count + ' 条收藏'));
   $('#chosen').replaceChildren(...Array.from(selected, name => tagButton(name, selectTag, text('Remove filter ', '移除筛选 '))));
-  $('#clear-tags').disabled = !selected.size;
-  for (const tag of $('#choices').children) tag.setAttribute('aria-pressed', String(selected.has(tag.textContent)));
-  toggle.classList.toggle('active', selected.size > 0);
+  for (const tag of choices.children) tag.setAttribute('aria-pressed', String(selected.has(tag.textContent)));
   year.parentElement.classList.toggle('active', Boolean(year.value));
   scheduleTagLayout();
 }
@@ -236,12 +242,13 @@ function measureAllTags() {
 window.addEventListener('resize', measureAllTags);
 document.fonts.ready.then(measureAllTags);
 
-function selectTag(name) {
+function selectTag(name, button) {
   if (selected.has(name)) selected.delete(name);
   else selected.add(name);
   if (detail.open) detail.close();
   filter();
-  window.scrollTo({top: 0, behavior: 'instant'});
+  if (!choices.contains(button)) choices.scrollIntoView({block: 'start', behavior: 'instant'});
+  else if (compact.matches && selected.size) $('#applied').scrollIntoView({block: 'start', behavior: 'instant'});
 }
 
 function reset() {
@@ -251,35 +258,18 @@ function reset() {
   filter();
 }
 
-function showMenu(open) {
-  menu.hidden = !open;
-  toggle.setAttribute('aria-expanded', String(open));
-}
-
-toggle.addEventListener('click', () => showMenu(menu.hidden));
-$('#clear-tags').addEventListener('click', () => {
-  selected.clear();
-  filter();
-});
 search.addEventListener('input', filter);
 year.addEventListener('change', filter);
 $('#reset').addEventListener('click', reset);
 $('#show-all').addEventListener('click', reset);
-document.addEventListener('click', event => {
-  if (!event.target.closest('#tag-filter')) showMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !menu.hidden) {
-    showMenu(false);
-    toggle.focus();
-  }
-});
 
 function resource(url, primary) {
   const {hostname, pathname} = new URL(url);
   let label = primary ? text('View original', '查看原文') : hostname.replace(/^www\./, '');
   if (/\.pdf$|\/pdf\b|\/getPdf$/i.test(pathname)) label = 'PDF';
   else if (hostname === 'github.com') label = 'GitHub';
+  else if (hostname === 'x.com') label = 'X';
+  else if (hostname === 'arxiv.org') label = 'arXiv';
   else if (hostname === 'huggingface.co') label = 'Hugging Face';
   else if (hostname === 'doi.org') label = pathname.includes('zenodo.') ? 'Zenodo' : 'DOI';
   else if (pathname.startsWith('/genome-gazing/')) label = 'Genome Gazing #' + pathname.split('/').at(-1);
@@ -318,6 +308,7 @@ function renderResources() {
     pill.className = 'related-link';
     const anchor = new URL(target.url).hostname === 'github.com' ? resource(target.url, false) : link(target.url, name);
     anchor.title = name;
+    if (item.id) anchor.addEventListener('click', () => markRead(target));
     pill.append(anchor);
     if (owner) {
       const remove = document.createElement('button');
@@ -395,6 +386,18 @@ workForm.addEventListener('submit', event => {
   if (url && !workForm.hidden) addWork({url: url.href, label: workLabel.value.trim() || url.hostname});
 });
 
+async function markRead(paper) {
+  if (!owner?.unread.delete(paper.id)) return;
+  refresh();
+  try {
+    await owner.markRead(paper.id);
+  } catch {
+    owner.unread.add(paper.id);
+    refresh();
+    notify(text('Could not save reading status. Reopen to retry.', '已读状态保存失败，请重新打开这篇文章。'));
+  }
+}
+
 function showPaper(paper) {
   clearTimeout(emptyTimer);
   current = paper;
@@ -415,6 +418,7 @@ function showPaper(paper) {
   renderResources();
   renderTags();
   detail.showModal();
+  markRead(paper);
   if (owner) renderSaveState();
   detail.scrollTop = 0;
   if (!editor.hidden && !compact.matches) input.focus({preventScroll: true});
@@ -666,6 +670,7 @@ function setPlaceholder() {
 compact.addEventListener('change', setPlaceholder);
 setupAppearance(() => {
   setPlaceholder();
+  choices.setAttribute('aria-label', text('Filter by all selected tags', '筛选同时包含所选标签的论文'));
   year.setAttribute('aria-label', text('Publication year', '发表年份'));
   workQuery.placeholder = text('Search papers or paste a URL', '搜索收藏或粘贴网址');
   workLabel.placeholder = text('Link name (optional)', '链接名称（可选）');

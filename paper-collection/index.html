@@ -15,11 +15,11 @@
   <link rel="preload" href="../google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="papers.json" as="fetch" crossorigin>
   <link rel="preload" href="tags.json" as="fetch" crossorigin>
-  <link rel="modulepreload" href="tag-store.js?v=8">
+  <link rel="modulepreload" href="tag-store.js?v=9">
   <link rel="stylesheet" href="../style.css?v=8">
-  <link rel="stylesheet" href="collection.css?v=8">
+  <link rel="stylesheet" href="collection.css?v=9">
   <script src="../appearance.js?v=7" defer></script>
-  <script type="module" src="collection.js?v=8"></script>
+  <script type="module" src="collection.js?v=9"></script>
 </head>
 <body id="top">
   <header>
@@ -54,29 +54,25 @@
           <select id="year"><option value="" data-zh="全部年份">All years</option></select>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
-        <div id="tag-filter">
-          <button id="toggle-tags" aria-expanded="false" aria-controls="tag-menu">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9Z"/><circle cx="8.2" cy="8.2" r="1.25"/></svg>
-            <span data-zh="标签">Tags</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <section id="tag-menu" hidden aria-labelledby="tag-instructions">
-            <div class="filter-intro">
-              <p id="tag-instructions" data-zh="同时包含所选标签">Match all selected tags</p>
-              <button id="clear-tags" data-zh="清除">Clear</button>
-            </div>
-            <div class="tags" id="choices"></div>
-          </section>
-        </div>
       </div>
     </div>
+    <div class="tags" id="choices" role="group"></div>
     <div id="applied" hidden>
       <div class="tags" id="chosen"></div>
       <button id="reset" data-zh="清空筛选">Reset filters</button>
     </div>
     <p id="status" role="status" data-zh="正在加载收藏…">Loading collection…</p>
     <noscript>Enable JavaScript to browse the collection. <a href="papers.json">Paper data</a></noscript>
-    <div id="grid"></div>
+    <div id="grid">
+      <a class="card community" href="https://my.feishu.cn/share/base/form/shrcneR6NvNe1gB3AKNJmbBIJIh" target="_blank" rel="noopener noreferrer">
+        <img src="covers/community.webp" width="800" height="450" fetchpriority="high" alt="">
+        <div class="card-body">
+          <h2 data-zh="加入 LLM4Protein 社区">Join LLM4Protein community</h2>
+          <span class="invitation" data-zh="和研究者一起交流蛋白质语言模型的论文与想法。">Share papers and ideas with researchers working on protein language models.</span>
+          <span class="form-link" data-zh="填写飞书问卷">Fill out the questionnaire</span>
+        </div>
+      </a>
+    </div>
     <div id="empty" hidden>
       <p data-zh="没有找到匹配的收藏。">No matching papers.</p>
       <button class="primary" id="show-all" data-zh="查看全部收藏">Show all papers</button>

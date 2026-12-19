@@ -11,15 +11,15 @@
 }
 button:disabled { cursor: default; opacity: .58; }
 main { min-height: calc(100vh - 202px); }
-.heading, .heading-title, .toolbar, .query, .year-select, .filter-intro, #applied,
+.heading, .heading-title, .toolbar, .query, .year-select, #applied,
 .meta, .resources, .resources a, .edit-line { display: flex; align-items: center; }
-.heading { gap: 20px; justify-content: space-between; padding-block: 46px 30px; }
+.heading { gap: 20px; justify-content: space-between; padding-block: 40px 22px; }
 .heading-title { gap: 13px; align-items: baseline; }
 h1 { font-size: clamp(2rem, 3.1vw, 2.75rem); font-weight: 530; letter-spacing: -.035em; }
 h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
 #count { color: var(--muted); font-size: 1.08rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toolbar { min-width: 0; gap: 10px; font-size: .94rem; color: var(--body); }
-.query, .year-select, #toggle-tags {
+.query, .year-select {
   height: 41px;
   border-radius: 24px;
   border: 1px solid var(--line);
@@ -30,7 +30,7 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
   padding-inline: 14px;
   gap: 9px;
 }
-.query svg, #toggle-tags svg { width: 18px; height: 18px; }
+.query svg { width: 18px; height: 18px; }
 .query input { width: 100%; min-width: 0; color: var(--ink); outline: none; }
 .query input::placeholder, dialog input::placeholder { color: var(--muted); opacity: 1; }
 .query:focus-within, .year-select:focus-within, dialog input:focus, #title-input:focus {
@@ -51,35 +51,19 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
 }
 #year option { color: var(--body); background: var(--surface); }
 .year-select svg { pointer-events: none; position: absolute; right: 12px; }
-.year-select svg, #toggle-tags svg:last-child { width: 16px; height: 16px; }
-#toggle-tags { gap: 7px; padding-inline: 15px 12px; }
-.year-select:hover, #toggle-tags:hover { background: var(--subtle); }
-.year-select.active, #toggle-tags[aria-expanded="true"], #toggle-tags.active {
+.year-select svg { width: 16px; height: 16px; }
+.year-select:hover { background: var(--subtle); }
+.year-select.active {
   background: var(--accent-soft);
   color: var(--accent);
   border-color: var(--accent-soft);
 }
-#tag-filter { position: relative; }
-#tag-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  z-index: 1;
-  padding: 15px 20px 21px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--elevation);
-  width: 484px;
-  max-height: min(62dvh, 560px);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.filter-intro { justify-content: space-between; margin-bottom: 12px; font-weight: 500; }
-#clear-tags, #reset, #add-tag { height: 30px; font-size: .9rem; color: var(--accent); padding: 0 11px; }
-#clear-tags:hover, #reset:hover, #add-tag:hover { background: var(--accent-soft); }
-#choices { gap: 9px 7px; }
-#choices .tag, #applied .tag, #paper-tags .tag, #suggestions .tag { font-size: .87rem; padding: 5px 10px; }
+#reset, #add-tag { height: 30px; font-size: .9rem; color: var(--accent); padding: 0 11px; }
+#reset:hover, #add-tag:hover { background: var(--accent-soft); }
+#choices { gap: 7px; margin-bottom: 24px; }
+#choices:empty { display: none; }
+#choices .tag { font-size: .82rem; padding: 4px 10px; min-height: 27px; }
+#applied .tag, #paper-tags .tag, #suggestions .tag { font-size: .87rem; padding: 5px 10px; }
 #applied { gap: 10px; flex-wrap: wrap; margin: -7px 0 24px; }
 #reset { margin-left: -5px; flex-shrink: 0; }
 #status, #empty, #no-papers { padding: 64px 0; text-align: center; font-size: 1.05rem; color: var(--muted); }
@@ -100,6 +84,33 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
   transition: box-shadow .18s, border-color .18s;
 }
 .card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--muted) 28%, var(--line)); box-shadow: var(--elevation); }
+.community { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); }
+.community .invitation { font-size: .89rem; line-height: 1.45; color: var(--body); margin: 8px 0 14px; }
+.community .form-link {
+  margin-top: auto;
+  align-self: flex-start;
+  border-radius: 20px;
+  padding: 7px 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .87rem;
+  font-weight: 540;
+}
+.community:is(:hover, :focus-visible) .form-link { background: var(--accent); color: var(--bg); }
+.card.unread {
+  border-color: color-mix(in srgb, var(--accent) 49%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 57%, var(--surface));
+}
+.unread .open-paper { color: var(--accent); }
+.unread .open-paper span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 7px 2px 0;
+  background: currentColor;
+  border-radius: 50%;
+}
 .card img, #cover {
   display: block;
   width: 100%;
@@ -111,6 +122,7 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
 }
 .card-body { display: flex; flex-direction: column; flex: 1; padding: 15px 16px 14px; }
 .card h2, .card h2:lang(zh) { height: 2lh; font-size: 1.07rem; font-weight: 560; line-height: 1.34; letter-spacing: -.012em; }
+.card.community h2 { height: auto; }
 .open-paper { display: block; width: 100%; letter-spacing: inherit; overflow-wrap: anywhere; }
 .open-paper span {
   display: -webkit-box;
@@ -158,7 +170,7 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
   text-align: left;
 }
 .tags .tag[aria-pressed="true"], .tags .tag:hover { box-shadow: inset 0 0 0 1px currentColor; }
-#choices [aria-pressed="true"]::before { content: "✓"; margin-right: 5px; }
+#choices [aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
 #chosen .tag::after, #detail.editing #paper-tags .tag::after { content: "×"; margin-left: 7px; font-size: 1.25em; line-height: 1; }
 .meta { gap: 12px; color: var(--muted); line-height: 1.35; justify-content: space-between; }
 .meta, .meta time { font-size: .82rem; font-weight: 450; }
@@ -312,7 +324,6 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   .card-body { padding: 16px; }
 }
 @media (max-width: 700px) {
-  #tag-menu { width: min(460px, calc(100vw - 36px)); }
   .query input, dialog input { font-size: 1rem; }
   .card-body { padding: 13px; }
   .card .tags { font-size: .76rem; }
@@ -324,17 +335,16 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   #grid { grid-template-columns: 1fr; }
   .heading { gap: 16px; padding-block: 24px 18px; }
   .toolbar { gap: 8px; font-size: .87rem; }
-  .query, .year-select, #toggle-tags, .primary, #add-tag, dialog input, .edit-actions button, #link-work { height: 44px; }
+  .query, .year-select, .primary, #add-tag, dialog input, .edit-actions button, #link-work { height: 44px; }
   #related-picker { padding: 20px 16px; }
   .resources a { min-height: 42px; }
   .related-link a { line-height: 42px; }
   .query { padding-inline: 10px; min-width: 60px; gap: 6px; }
   #year { padding-inline: 11px 26px; }
   .year-select svg { right: 7px; }
-  #toggle-tags { gap: 4px; padding-inline: 11px 8px; }
-  #toggle-tags svg:first-child { display: none; }
-  #tag-menu { width: calc(100vw - 32px); max-height: 52dvh; padding-inline: 15px; }
-  #choices .tag, #applied .tag, #paper-tags .tag, #suggestions .tag { padding: 8px 11px; }
+  #choices { gap: 6px; margin-bottom: 18px; }
+  #choices .tag { padding: 5px 8px; font-size: .8rem; }
+  #applied .tag, #paper-tags .tag, #suggestions .tag { padding: 8px 11px; }
   .edit, .close { width: 42px; height: 42px; }
   .edit svg { width: 18px; height: 18px; }
   .card-body { padding: 16px 17px; }
@@ -353,10 +363,6 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   #delete-paper { margin-inline-start: -8px; padding-inline: 8px; }
 }
 @media (max-width: 380px) {
-  .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
-  .query { grid-column: 1 / -1; }
-  #toggle-tags, #year { width: 100%; }
-  #year { text-align: center; }
   #editor .edit-actions { gap: 4px; }
   #editor .edit-actions button { font-size: .88rem; padding-inline: 9px; }
 }

@@ -35,7 +35,8 @@ function request(action, change) {
       clearTimeout(timer);
       port1.close();
       if (data.error) reject(new Error(data.error));
-      else if (data.owner !== 19902238 || !data.tags || !data.entries) reject(new Error('owner'));
+      else if (data.owner !== 19902238) reject(new Error('owner'));
+      else if (action === 'read' ? data.read !== change.id : !data.tags || !data.entries) reject(new Error('response'));
       else resolve(data);
     };
     window.parent.postMessage({action, change}, editorOrigin, [port2]);
@@ -48,6 +49,10 @@ export async function connectOwner() {
   for (const link of document.querySelectorAll('header a')) link.target = '_top';
   return {
     ...collection,
+    unread: new Set(collection.unread),
+    markRead(id) {
+      return request('read', {id});
+    },
     save(paper, before, after) {
       return request('save', {id: paper.id, before, after});
     },
