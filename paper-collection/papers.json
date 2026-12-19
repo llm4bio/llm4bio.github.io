@@ -1243,20 +1243,6 @@
     "links": []
   },
   {
-    "id": "26ff920e319a",
-    "date": "2026-10-14",
-    "title": "De novo design of cysteine proteases",
-    "source": "Nature",
-    "tags": [
-      "Protein",
-      "Design"
-    ],
-    "url": "https://www.nature.com/articles/s41586-026-11143-w.pdf",
-    "links": [
-      "https://github.com/hojaec/Cysteine-protease-data-analysis"
-    ]
-  },
-  {
     "id": "7a00d7b5fba0",
     "date": "2026-10-09",
     "title": "Prompteina",
