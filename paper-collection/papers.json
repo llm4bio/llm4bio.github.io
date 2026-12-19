@@ -608,21 +608,6 @@
     ]
   },
   {
-    "id": "be2c0f505e22",
-    "date": "2026-12-05",
-    "title": "AI agent-based discovery of antimicrobial peptides against multidrug-resistant gram-negative bacterial infection",
-    "source": "European Journal of Medicinal Chemistry",
-    "tags": [
-      "Peptide",
-      "Design",
-      "AI",
-      "De novo",
-      "Health"
-    ],
-    "url": "https://doi.org/10.1016/j.ejmech.2026.119279",
-    "links": []
-  },
-  {
     "id": "da97e85b4c9d",
     "date": "2026-12-05",
     "title": "SimpleFold2",
