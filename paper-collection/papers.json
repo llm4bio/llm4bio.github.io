@@ -1577,21 +1577,6 @@
     ]
   },
   {
-    "id": "1c5d1d42ab21",
-    "date": "2025-05-02",
-    "title": "OpenComplex2",
-    "source": "bioRxiv",
-    "tags": [
-      "Protein",
-      "Folding",
-      "Small molecule"
-    ],
-    "url": "https://www.biorxiv.org/content/10.1101/2025.05.01.651643v2",
-    "links": [
-      "https://github.com/ocx-lab/OpenComplex2"
-    ]
-  },
-  {
     "id": "36bbf028b8fc",
     "date": "2025-04-03",
     "title": "xTrimoPGLM",
