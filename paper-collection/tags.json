@@ -271,6 +271,7 @@
     "Protein",
     "Folding",
     "Design",
-    "Affinity"
+    "Affinity",
+    "Antibody"
   ]
 }
