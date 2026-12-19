@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "d1c08c981ceb",
-    "date": "2024-05-27",
-    "title": "BioDiscoveryAgent",
-    "source": "ICLR",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://arxiv.org/pdf/2405.17631",
-    "links": [
-      "https://arxiv.org/abs/2405.17631"
-    ]
-  },
-  {
     "id": "1b6e4c6a7b87",
     "date": "2024-05-15",
     "title": "CellAgent",
