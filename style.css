@@ -168,7 +168,27 @@ article b { font-weight: 600; color: var(--heading); white-space: nowrap; }
 article button { display: inline; height: auto; min-width: 0; text-align: left; border-radius: 4px; }
 article button:hover { color: var(--body); background: transparent; }
 article button:hover .ellipsis { color: var(--accent); }
+.paper-meta, .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.paper-meta { column-gap: 16px; margin-top: 8px; }
 cite { font-size: .92rem; font-style: normal; color: var(--accent); font-weight: 480; }
+.tags span {
+  color: oklch(44% .11 var(--hue));
+  background: oklch(95% .029 var(--hue));
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+[data-theme="dark"] .tags span {
+  color: oklch(83% .092 var(--hue));
+  background: oklch(30% .055 var(--hue));
+}
 #more { gap: 7px; color: var(--accent); font-weight: 500; margin: 10px auto 0; padding-inline: 16px; }
 #more:hover { background: var(--accent-soft); }
 #more svg, footer svg { width: 17px; height: 17px; }
@@ -212,6 +232,7 @@ footer a { gap: 5px; }
   time { font-size: .92rem; display: block; margin-bottom: 5px; }
   h3 { font-size: 1.13rem; }
   article p { margin-right: 0; font-size: .92rem; }
+  .tags span { font-size: .76rem; padding-inline: 7px; }
   footer { margin-top: 38px; }
 }
 @media (max-width: 500px) {

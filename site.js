@@ -57,7 +57,8 @@ function normalize(value) {
 
 const papers = Array.from(document.querySelectorAll('#papers li'), row => {
   const link = row.querySelector('h3 a');
-  const index = normalize(`${row.textContent} ${link.href} ${row.dataset.keywords}`);
+  const chineseTags = Array.from(row.querySelectorAll('.tags span'), tag => tag.dataset.zh);
+  const index = normalize([row.textContent, link.href, row.dataset.keywords, ...chineseTags].join(' '));
   link.target = '_blank';
   link.rel = 'noopener';
   compactByline(row.querySelector('p'));
@@ -98,13 +99,16 @@ function showPapers(onlySelected) {
 }
 
 function updateLanguage() {
-  translated.forEach(el => { el.textContent = text(el.dataset.en, el.dataset.zh); });
+  translated.forEach(el => {
+    el.lang = root.lang;
+    el.textContent = text(el.dataset.en, el.dataset.zh);
+  });
   language.textContent = text('中文', 'English');
   language.lang = text('zh-CN', 'en');
   theme.setAttribute('aria-label', text('Dark mode', '深色模式'));
   find.setAttribute('aria-label', text('Search publications', '搜索论文'));
   closeSearch.setAttribute('aria-label', text('Close search', '关闭搜索'));
-  input.placeholder = text('Search by title, author, venue or year', '搜索论文标题、作者、期刊或年份');
+  input.placeholder = text('Search by title, author, tag, venue or year', '搜索论文标题、作者、标签、期刊或年份');
   input.setAttribute('aria-label', input.placeholder);
   document.querySelectorAll('article button').forEach(button => {
     button.title = text('Show or hide the full author list', '展开或收起完整作者名单');
