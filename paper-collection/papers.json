@@ -1322,19 +1322,6 @@
     "links": []
   },
   {
-    "id": "0b865f90efd8",
-    "date": "2026-09-17",
-    "title": "MicroClaw",
-    "source": "bioRxiv",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://www.biorxiv.org/content/10.64898/2026.09.15.751723v1.full.pdf",
-    "links": [
-      "https://doi.org/10.64898/2026.09.15.751723"
-    ]
-  },
-  {
     "id": "87a05fb74ef1",
     "date": "2026-08-26",
     "title": "BixBench3",
