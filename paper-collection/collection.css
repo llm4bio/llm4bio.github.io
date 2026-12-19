@@ -11,6 +11,8 @@
 }
 button:disabled { cursor: default; opacity: .58; }
 main { min-height: calc(100vh - 202px); }
+html:not(:has(header)) { scroll-padding-top: 20px; }
+footer .tools { margin-left: 0; }
 .heading, .heading-title, .toolbar, .query, .year-select, #applied,
 .meta, .resources, .resources a, .edit-line { display: flex; align-items: center; }
 .heading { gap: 20px; justify-content: space-between; padding-block: 40px 22px; }

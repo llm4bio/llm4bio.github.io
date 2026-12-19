@@ -1,4 +1,4 @@
-import {connectOwner, openEditor} from './tag-store.js?v=9';
+import {connectOwner, openEditor} from './tag-store.js?v=13';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
@@ -125,7 +125,7 @@ const coverObserver = new IntersectionObserver(entries => {
 function makeCard(paper, index) {
   const card = $('#card-template').content.firstElementChild.cloneNode(true);
   const image = card.querySelector('img');
-  image.dataset.src = 'covers/' + paper.id + '.webp';
+  image.dataset.src = new URL('covers/' + paper.id + '.webp', import.meta.url).href;
   if (index < (compact.matches ? 1 : 4)) {
     image.fetchPriority = 'high';
     image.src = image.dataset.src;
@@ -738,7 +738,9 @@ async function loadCollection() {
     notify(errorMessage(error));
     return null;
   });
-  const [data, tags] = await Promise.all([fetch('papers.json?v=12', {cache: 'no-cache'}), fetch('tags.json?v=12', {cache: 'no-cache'})]);
+  const [data, tags] = await Promise.all(['papers.json?v=12', 'tags.json?v=12'].map(file =>
+    fetch(new URL(file, import.meta.url), {cache: 'no-cache'})
+  ));
   if (!data.ok || !tags.ok) throw new Error('collection');
   const [records, labels] = await Promise.all([data.json(), tags.json()]);
   displayCollection(records, labels);

@@ -20,7 +20,8 @@ export function openEditor() {
   } catch {
     if (!paired) return false;
   }
-  location.replace(editorOrigin + (paired ? '/ready' : '/collection'));
+  const navigation = document.querySelector('header nav') ? '?nav=1' : '';
+  location.replace(editorOrigin + (paired ? '/ready' : '/collection') + navigation);
   return true;
 }
 

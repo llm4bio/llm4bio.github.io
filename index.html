@@ -3,360 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jun Li</title>
-  <meta name="description" content="Jun Li at Shanghai Jiao Tong University. Protein language models and AI for protein, peptide, and antibody design, with additional work in enzyme engineering.">
-  <meta property="og:title" content="Jun Li · Shanghai Jiao Tong University">
-  <meta property="og:type" content="profile">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Paper Collection</title>
+  <meta name="description" content="A collection of papers and research projects in AI, protein science and drug discovery.">
+  <meta property="og:title" content="Paper Collection">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://llm4protein.github.io/paper-collection/covers/community.webp">
   <meta property="og:url" content="https://llm4protein.github.io/">
-  <meta property="og:image" content="https://llm4protein.github.io/jun-li.png">
-  <meta property="og:image:alt" content="Jun Li">
   <link rel="canonical" href="https://llm4protein.github.io/">
   <link rel="icon" type="image/x-icon" sizes="32x32" href="favicon.ico?v=2">
   <link rel="preload" href="google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="paper-collection/papers.json?v=12" as="fetch" crossorigin>
+  <link rel="preload" href="paper-collection/tags.json?v=12" as="fetch" crossorigin>
+  <link rel="modulepreload" href="paper-collection/tag-store.js?v=13">
   <link rel="stylesheet" href="style.css?v=8">
-  <script src="appearance.js?v=7"></script>
-  <script src="site.js?v=7" defer></script>
+  <link rel="stylesheet" href="paper-collection/collection.css?v=13">
+  <script src="appearance.js?v=7" defer></script>
+  <script type="module" src="paper-collection/collection.js?v=13"></script>
 </head>
-<body id="about">
-  <header>
-    <div class="bar">
-      <a class="brand" href="#about">Jun Li</a>
-      <nav>
-        <a href="#about" aria-current="location" data-zh="个人简介">About</a>
-        <a href="#publications" data-zh="学术论文">Publications</a>
-        <a href="./paper-collection/" data-zh="论文收藏">Collection</a>
-      </nav>
-      <div class="tools">
-        <button id="language" type="button" lang="zh-CN">中文</button>
-        <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 8.65 8.65 0 1 0 20.5 14Z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
+<body id="top">
   <main>
-    <section class="profile" aria-labelledby="name">
-      <div class="identity">
-        <h1 id="name">Jun Li</h1>
-        <p class="affiliation">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20L12 3 2 9Zm3 3v6m4.5-6v6m5-6v6m4.5-6v6M2 21h20"/></svg>
-          <span data-zh="上海交通大学">Shanghai Jiao Tong University</span>
-        </p>
+    <div class="heading">
+      <div class="heading-title">
+        <h1 data-zh="论文收藏">Paper Collection</h1>
+        <output id="count" aria-live="polite"></output>
       </div>
-      <div class="portrait">
-        <img src="jun-li.png" alt="Jun Li" width="1254" height="1254" fetchpriority="high">
-      </div>
-      <p class="bio" data-zh="我专注于大语言模型（LLM）在蛋白质科学中的应用，利用蛋白质语言模型和生成式 AI 设计蛋白质、多肽和抗体。近期的工作包括环肽序列与三维结构的联合设计，以及大语言模型在药物研发中的能力评测。我也关注 AI 在酶工程中的应用。">My research focuses on large language models (LLMs) for protein science. I use protein language models and generative AI to design proteins, peptides, and antibodies. My recent work includes co-designing the sequences and 3D structures of cyclic peptides and benchmarking LLMs for drug discovery and development. I also explore the use of AI in enzyme engineering.</p>
-      <div class="links">
-        <a class="scholar" href="https://scholar.google.com/citations?user=dfQfkMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1.5 9 10.5-5L22.5 9 12 14 1.5 9Zm4.2 2v5.8a10.6 10.6 0 0 0 12.6 0V11m4.2-2v6"/></svg>
-          Google Scholar
-        </a>
-        <a href="https://github.com/llm4protein" target="_blank" rel="noopener">
-          <svg class="github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.24.7-3.93-1.37-3.93-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.19 1.79 1.19 1.04 1.78 2.73 1.27 3.4.97.11-.76.4-1.27.74-1.56-2.59-.29-5.31-1.3-5.31-5.78 0-1.28.46-2.32 1.2-3.14-.12-.3-.52-1.48.11-3.1 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.82 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.62.24 2.8.12 3.1a4.5 4.5 0 0 1 1.2 3.14c0 4.49-2.73 5.48-5.32 5.77.42.36.79 1.08.79 2.18v3.16c0 .31.2.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-          GitHub
-        </a>
-        <a class="x-profile" href="https://x.com/Jun0oQ" target="_blank" rel="noopener" aria-label="X" title="X · @Jun0oQ">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.25L23.3 22h-6.65l-5.2-7.13L5.22 22H2.1l7.91-9.05L1.85 2h6.8l4.7 6.44L18.9 2Zm-1.3 18h1.84L7.67 3.89H5.7L17.6 20Z"/></svg>
-        </a>
-        <a href="https://500px.com.cn/p/jun6" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h3L9 3.5h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
-          500px
-        </a>
-      </div>
-    </section>
-
-    <section id="publications" aria-labelledby="papers-title">
-      <div class="section-bar">
-        <h2 id="papers-title" data-zh="学术论文">Publications</h2>
-        <div class="filters" hidden>
-          <div class="views">
-            <button id="selected" aria-pressed="true" data-zh="代表作">Selected</button>
-            <button id="all" aria-pressed="false"><span data-zh="全部">All</span> <span id="total"></span></button>
-          </div>
-          <button id="find" aria-expanded="false" aria-controls="search" aria-label="Search publications">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.1"/><path d="m15.5 15.5 5.8 5.8"/></svg>
-          </button>
+      <div class="toolbar">
+        <label class="query">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="query" type="search" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="year-select">
+          <select id="year"><option value="" data-zh="全部年份">All years</option></select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
-      <div id="search" role="search" hidden>
-        <input type="search" autocomplete="off" spellcheck="false" aria-controls="papers">
-        <button id="close" aria-label="Close search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <p id="results" role="status" hidden></p>
-      <ul id="papers" lang="en">
-        <li data-selected data-keywords="环肽设计 多肽 流匹配">
-          <time>2026</time>
-          <article>
-            <h3><a href="https://openreview.net/forum?id=SVOoK5w27h">CPFlow: Full-Atom Cyclic Peptide Design via Masked Autoregressive Flow Matching with Test-Time Scaling</a></h3>
-            <p>Yunpeng Wang, Zhonghui Gu, Runze Ma, Jie Yang, Zhanpeng Shi, Xiaoliang Shi, Zhijian Wei, <b>Jun Li</b>, Shuangjia Zheng</p>
-            <div class="paper-meta">
-              <cite>NeurIPS</cite>
-              <div class="tags">
-                <span style="--hue: 168" data-zh="环肽">Cyclic peptides</span>
-                <span style="--hue: 298" data-zh="流匹配">Flow matching</span>
-                <span style="--hue: 258" data-zh="全原子设计">All-atom design</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-selected data-keywords="药物研发 药物发现 大语言模型 评测 基准">
-          <time>2026</time>
-          <article>
-            <h3><a href="https://arxiv.org/abs/2612.06918">FrontierDrugBench: Benchmarking Intrinsic LLM Capabilities Across Drug Discovery and Development</a></h3>
-            <p>Duo An, Lei Bai, Mingchen Chen, Yongxing Dai, Guoping Fan, Qiang Gao, Jiayu Gu, Yaowei Jin, Zenghui Lao, Wenbin Liang, <b>Jun Li</b>, Shuya Li, Xiangyu Li, Peicong Lin, Qi Lin, Dong Liu, Xiaodong Liu, Yuehua Liu, Qian Shi, Qingya Shi, Zhen Song, Siqi Sun, Miao Tao, Luyi Tian, Dingyan Wang, Haojie Wang, Ke Wang, Penglei Wang, Junqi Wu, Cuicui Xie, Junda Xie, Tian Xu, Chuhua Yang, Yi You, Yeqing Yu, Bo Yuan, Jian Zhang, Zhiqing Zhang, Ziqiao Zhang, Shuangjia Zheng, Kaixiong Zhou</p>
-            <div class="paper-meta">
-              <cite>arXiv:2612.06918</cite>
-              <div class="tags">
-                <span style="--hue: 289" data-zh="大语言模型">LLMs</span>
-                <span style="--hue: 245" data-zh="药物发现">Drug discovery</span>
-                <span style="--hue: 157" data-zh="基准评测">Benchmarking</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="生物分子动力学 世界模型 蛋白质">
-          <time>2026</time>
-          <article>
-            <h3><a href="https://arxiv.org/abs/2611.11958">OriDynamics: Towards a World Model for Biomolecular Dynamics</a></h3>
-            <p>Jiahao Yang, Dong Liu, Hongliang Li, Ji Chen, Yuehua Liu, Daoyun Ding, Duo An, <b>Jun Li</b>, Jiahua Rao, Ziqiao Zhang, Peicong Lin, Shuangjia Zheng</p>
-            <div class="paper-meta">
-              <cite>arXiv:2611.11958</cite>
-              <div class="tags">
-                <span style="--hue: 354" data-zh="生物分子动力学">Biomolecular dynamics</span>
-                <span style="--hue: 309" data-zh="世界模型">World models</span>
-                <span style="--hue: 188" data-zh="构象系综">Conformational ensembles</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-selected data-keywords="生物分子相互作用设计 世界模型">
-          <time>2025</time>
-          <article>
-            <h3><a href="https://arxiv.org/abs/2510.22304">ODesign: A World Model for Biomolecular Interaction Design</a></h3>
-            <p>Odin Zhang, Xujun Zhang, Haitao Lin, Cheng Tan, Qinghan Wang, Yuanle Mo, Qiantai Feng, Gang Du, Yuntao Yu, Zichang Jin, Ziyi You, Peicong Lin, Yijie Zhang, Yuyang Tao, Shicheng Chen, Jack Xiaoyu Chen, Chenqing Hua, Weibo Zhao, Runze Ma, Yunpeng Xia, Kejun Ying, <b>Jun Li</b>, Yundian Zeng, Lijun Lang, Peichen Pan, Hanqun Cao, Zihao Song, Bo Qiang, Jiaqi Wang, Pengfei Ji, Lei Bai, Jian Zhang, Chang-yu Hsieh, Pheng Ann Heng, Siqi Sun, Tingjun Hou, Shuangjia Zheng</p>
-            <div class="paper-meta">
-              <cite>arXiv:2510.22304</cite>
-              <div class="tags">
-                <span style="--hue: 235" data-zh="相互作用设计">Interaction design</span>
-                <span style="--hue: 309" data-zh="世界模型">World models</span>
-                <span style="--hue: 180" data-zh="结合界面">Binding interfaces</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-selected data-keywords="GPCR G蛋白偶联受体 多肽设计">
-          <time>2025</time>
-          <article>
-            <h3><a href="https://doi.org/10.1021/acs.jcim.5c00884">State-Specific Peptide Design Targeting G Protein-Coupled Receptors</a></h3>
-            <p>Yang Xue, Hong Wang, <b>Jun Li</b>, Jianguo Hu, Zhiyuan Chen, Zhi Zheng, Lihang Liu, Kunrui Zhu, Jingzhou He, Huanzhang Gong, Xiangqun Li, Xiaonan Zhang, Xiaomin Fang</p>
-            <div class="paper-meta">
-              <cite>Journal of Chemical Information and Modeling</cite>
-              <div class="tags">
-                <span style="--hue: 147" data-zh="G 蛋白偶联受体">GPCRs</span>
-                <span style="--hue: 263" data-zh="多肽设计">Peptide design</span>
-                <span style="--hue: 4" data-zh="受体构象">Receptor states</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="靶点发现 药物研发 虚拟生物学家">
-          <time>2025</time>
-          <article>
-            <h3><a href="https://www.biorxiv.org/content/10.1101/2025.06.03.657658.abstract">OriGene: A Self-Evolving Virtual Disease Biologist Automating Therapeutic Target Discovery</a></h3>
-            <p>Zhongyue Zhang, Zijie Qiu, Yingcheng Wu, Shuya Li, Dingyan Wang, Yong Liu, Zhuomin Zhou, Yusong Hu, Yuhan Chen, Duo An, Yongbo Wang, Yu Li, Zhenyi Zhong, Chubin Ou, Zichen Wang, Feng Tang, Jack Xiaoyu Chen, Runmin Ma, <b>Jun Li</b>, Xinyu Wang, Wei Lu, HaoMing Xue, Wenxin Zhang, Zhijian Wei, Runze Ma, Zhanpeng Shi, Ke Wang, Qingwu Liu, Bo Dong, Yuexi He, Tinghai Liu, Jiayu Gu, Shuotong Song, Qiantai Feng, Jian Zhang, Bo Zhang, Luyi Tian, Lei Bai, Qiang Gao, Siqi Sun, Shuangjia Zheng</p>
-            <div class="paper-meta">
-              <cite>bioRxiv · 10.1101/2025.06.03.657658</cite>
-              <div class="tags">
-                <span style="--hue: 227" data-zh="靶点发现">Target discovery</span>
-                <span style="--hue: 317" data-zh="多智能体">Multi-agent AI</span>
-                <span style="--hue: 197" data-zh="疾病生物学">Disease biology</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="蛋白质设计 结合蛋白">
-          <time>2025</time>
-          <article>
-            <h3><a href="https://arxiv.org/abs/2505.21873">HelixDesign-Binder: A Scalable Production-Grade Platform for Binder Design Built on HelixFold3</a></h3>
-            <p>Jie Gao, <b>Jun Li</b>, Jing Hu, Shanzhuo Zhang, Kunrui Zhu, Yueyang Huang, Xiaonan Zhang, Xiaomin Fang</p>
-            <div class="paper-meta">
-              <cite>arXiv:2505.21873</cite>
-              <div class="tags">
-                <span style="--hue: 252" data-zh="结合蛋白设计">Binder design</span>
-      <span style="--hue: 294" data-zh="折叠">Folding</span>
-                <span style="--hue: 175" data-zh="高通量">High throughput</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-selected data-keywords="核糖开关 结构动力学 合成酶">
-          <time>2025</time>
-          <article>
-            <h3><a href="https://doi.org/10.1126/sciadv.adt8165">Structural dynamics-guided engineering of a riboswitch RNA for evolving c-di-AMP synthases</a></h3>
-            <p>Dian Chen, <b>Jun Li</b>, You Wu, Liang Hong, Yu Liu</p>
-            <div class="paper-meta">
-              <cite>Science Advances</cite>
-              <div class="tags">
-                <span style="--hue: 163" data-zh="核糖开关">Riboswitches</span>
-                <span style="--hue: 238" data-zh="RNA 生物传感器">RNA biosensors</span>
-                <span style="--hue: 283" data-zh="酶进化">Enzyme evolution</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="药物筛选 人工智能 二聚化">
-          <time>2024</time>
-          <article>
-            <h3><a href="https://doi.org/10.1016/j.ejmech.2024.116945">Discovery of pyrazolo[1,5-a]pyrimidine derivatives targeting TLR4−TLR4∗ homodimerization via AI-powered next-generation screening</a></h3>
-            <p>Yao-Yao Jiang, Shuai-Ting Yan, Shan-Zhuo Zhang, Meng Wang, Wei-Ming Diao, <b>Jun Li</b>, Xiao-Min Fang, Hang Yin</p>
-            <div class="paper-meta">
-              <cite>European Journal of Medicinal Chemistry</cite>
-              <div class="tags">
-                <span style="--hue: 192" data-zh="TLR4">TLR4</span>
-                <span style="--hue: 302" data-zh="虚拟筛选">Virtual screening</span>
-                <span style="--hue: 220" data-zh="小分子">Small molecules</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-selected data-keywords="RNA 核糖开关 单分子 转录">
-          <time>2023</time>
-          <article>
-            <h3><a href="https://doi.org/10.1038/s41467-023-38042-2">Observation of structural switch in nascent SAM-VI riboswitch during transcription at single-nucleotide and single-molecule resolution</a></h3>
-            <p>Yanyan Xue, <b>Jun Li</b>, Dian Chen, Xizhu Zhao, Liang Hong, Yu Liu</p>
-            <div class="paper-meta">
-              <cite>Nature Communications</cite>
-              <div class="tags">
-                <span style="--hue: 163" data-zh="核糖开关">Riboswitches</span>
-                <span style="--hue: 322" data-zh="单分子 FRET">smFRET</span>
-                <span style="--hue: 349" data-zh="共转录折叠">Cotranscriptional folding</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="核糖开关 折叠 熵">
-          <time>2022</time>
-          <article>
-            <h3><a href="https://doi.org/10.1021/acs.jpcb.2c03688">Entropy Driving the Mg²⁺-Induced Folding of TPP Riboswitch RNA</a></h3>
-            <p><b>Jun Li</b>, Xiaoyu Zhang, Liang Hong, Yu Liu</p>
-            <div class="paper-meta">
-              <cite>The Journal of Physical Chemistry B</cite>
-              <div class="tags">
-                <span style="--hue: 163" data-zh="核糖开关">Riboswitches</span>
-                <span style="--hue: 248" data-zh="RNA 折叠">RNA folding</span>
-                <span style="--hue: 338" data-zh="熵">Entropy</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-selected data-keywords="蛋白质动力学 非遍历性">
-          <time>2022</time>
-          <article>
-            <h3><a href="https://doi.org/10.1039/d2sc03069a">Non-ergodicity of a globular protein extending beyond its functional timescale</a></h3>
-            <p><b>Jun Li</b>, JingFei Xie, Aljaž Godec, Keith R. Weninger, Cong Liu, Jeremy C. Smith, Liang Hong</p>
-            <div class="paper-meta">
-              <cite>Chemical Science</cite>
-              <div class="tags">
-                <span style="--hue: 152" data-zh="蛋白质动力学">Protein dynamics</span>
-                <span style="--hue: 322" data-zh="单分子 FRET">smFRET</span>
-                <span style="--hue: 16" data-zh="非遍历性">Non-ergodicity</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="生物分子动力学 遍历性 老化 亚扩散">
-          <time>2022</time>
-          <article>
-            <h3><a href="https://doi.org/10.1039/d2cp01161a">Role of ergodicity, aging, and Gaussianity in resolving the origins of biomolecule subdiffusion</a></h3>
-            <p><b>Jun Li</b></p>
-            <div class="paper-meta">
-              <cite>Physical Chemistry Chemical Physics</cite>
-              <div class="tags">
-                <span style="--hue: 270" data-zh="亚扩散">Subdiffusion</span>
-                <span style="--hue: 312" data-zh="分子动力学模拟">MD simulations</span>
-                <span style="--hue: 333" data-zh="遍历性">Ergodicity</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="蛋白质 水合水 亚扩散 多体效应">
-          <time>2022</time>
-          <article>
-            <h3><a href="https://doi.org/10.1103/PhysRevResearch.4.L022003">Many-body effect renders universal subdiffusion to water on different proteins</a></h3>
-            <p>Song Li, Pan Tan, <b>Jun Li</b>, Min Tang, Liang Hong</p>
-            <div class="paper-meta">
-              <cite>Physical Review Research</cite>
-              <div class="tags">
-                <span style="--hue: 200" data-zh="水合水">Hydration water</span>
-                <span style="--hue: 270" data-zh="亚扩散">Subdiffusion</span>
-                <span style="--hue: 10" data-zh="多体效应">Many-body effects</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="蛋白质动力学 老化">
-          <time>2021</time>
-          <article>
-            <h3><a href="https://doi.org/10.1038/s41567-021-01270-8">Reply to: Insufficient evidence for ageing in protein dynamics</a></h3>
-            <p><b>Jun Li</b>, Xiaohu Hu, Thomas Neusius, Xiaolin Cheng, Micholas Dean Smith, Aljaž Godec, Liang Hong, Ralf Metzler, Jeremy C. Smith</p>
-            <div class="paper-meta">
-              <cite>Nature Physics</cite>
-              <div class="tags">
-                <span style="--hue: 152" data-zh="蛋白质动力学">Protein dynamics</span>
-                <span style="--hue: 342" data-zh="老化">Aging</span>
-                <span style="--hue: 231" data-zh="自相似性">Self-similarity</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="蛋白质 水合水 扩散">
-          <time>2019</time>
-          <article>
-            <h3><a href="https://doi.org/10.1016/j.physb.2019.01.004">Statistical properties for diffusive motion of hydration water on protein surface</a></h3>
-            <p>Pan Tan, <b>Jun Li</b>, Liang Hong</p>
-            <div class="paper-meta">
-              <cite>Physica B: Condensed Matter</cite>
-              <div class="tags">
-                <span style="--hue: 200" data-zh="水合水">Hydration water</span>
-                <span style="--hue: 242" data-zh="蛋白质表面">Protein surfaces</span>
-                <span style="--hue: 359" data-zh="扩散">Diffusion</span>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li data-keywords="蛋白质动力学 非谐性">
-          <time>2018</time>
-          <article>
-            <h3><a href="https://doi.org/10.1021/acs.jpcb.8b09355">Direct Experimental Characterization of Contributions from Self-Motion of Hydrogen and from Interatomic Motion of Heavy Atoms to Protein Anharmonicity</a></h3>
-            <p>Zhuo Liu, Chenxing Yang, Juan Huang, Gaia Ciampalini, <b>Jun Li</b>, Victoria García Sakai, Madhusudan Tyagi, Hugh O’Neill, Qiu Zhang, Simone Capaccioli, K. L. Ngai, Liang Hong</p>
-            <div class="paper-meta">
-              <cite>The Journal of Physical Chemistry B</cite>
-              <div class="tags">
-                <span style="--hue: 152" data-zh="蛋白质动力学">Protein dynamics</span>
-                <span style="--hue: 288" data-zh="中子散射">Neutron scattering</span>
-                <span style="--hue: 20" data-zh="非谐性">Anharmonicity</span>
-              </div>
-            </div>
-          </article>
-        </li>
-      </ul>
-      <button id="more" hidden>
-        <span data-zh="查看全部论文">View all publications</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-    </section>
+    </div>
+    <div class="tags" id="choices" role="group"></div>
+    <div id="applied" hidden>
+      <div class="tags" id="chosen"></div>
+      <button id="reset" data-zh="清空筛选">Reset filters</button>
+    </div>
+    <p id="status" role="status" data-zh="正在加载收藏…">Loading collection…</p>
+    <noscript>Enable JavaScript to browse the collection. <a href="paper-collection/papers.json">Paper data</a></noscript>
+    <div id="grid">
+      <a class="card community" href="https://my.feishu.cn/share/base/form/shrcneR6NvNe1gB3AKNJmbBIJIh" target="_blank" rel="noopener noreferrer">
+        <img src="paper-collection/covers/community.webp" width="800" height="450" fetchpriority="high" alt="">
+        <div class="card-body">
+          <h2 data-zh="加入 LLM4Protein 社区">Join LLM4Protein community</h2>
+          <span class="invitation" data-zh="和研究者一起交流蛋白质语言模型的论文与想法。">Share papers and ideas with researchers working on protein language models.</span>
+          <span class="form-link" data-zh="填写飞书问卷">Fill out the questionnaire</span>
+        </div>
+      </a>
+    </div>
+    <div id="empty" hidden>
+      <p data-zh="没有找到匹配的收藏。">No matching papers.</p>
+      <button class="primary" id="show-all" data-zh="查看全部收藏">Show all papers</button>
+    </div>
+    <p id="no-papers" hidden data-zh="暂无收藏。">No papers in this collection.</p>
   </main>
   <footer>
-    <span>© 2026 Jun Li</span>
-    <a href="#about">
+    <div class="tools">
+      <button id="language" type="button" lang="zh-CN">中文</button>
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 8.65 8.65 0 1 0 20.5 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+      </button>
+    </div>
+    <a href="#top">
       <span data-zh="回到顶部">Back to top</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
     </a>
   </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <img width="800" height="450" alt="" decoding="async">
+      <div class="card-body">
+        <h2><button class="open-paper" aria-haspopup="dialog"><span></span></button></h2>
+        <div class="tags"></div>
+        <div class="meta">
+          <a class="source" target="_blank" rel="noopener noreferrer"></a>
+          <time></time>
+        </div>
+        <button class="edit" hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M4 16 16.5 3.5a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>
+        </button>
+      </div>
+    </article>
+  </template>
+  <dialog id="detail" aria-labelledby="paper-title">
+    <button class="close" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+    <img id="cover" width="800" height="450" alt="">
+    <div class="reading">
+      <div class="meta"><span id="source"></span><time></time></div>
+      <h2 id="paper-title"></h2>
+      <div id="title-editor" hidden>
+        <label for="title-input" data-zh="标题">Title</label>
+        <textarea id="title-input" rows="2" required maxlength="500"></textarea>
+      </div>
+      <div class="tags" id="paper-tags"></div>
+      <form id="editor" hidden>
+        <div class="edit-line">
+          <input id="tag-input" type="text" autocomplete="off" maxlength="1000">
+          <button type="submit" id="add-tag" data-zh="添加">Add</button>
+        </div>
+        <div class="tags" id="suggestions"></div>
+        <p id="editor-message" role="alert"></p>
+        <div class="edit-actions">
+          <button type="button" id="delete-paper" data-zh="删除论文">Delete paper</button>
+          <span id="save-state" role="status"></span>
+          <button type="button" id="retry-save" hidden data-zh="重试">Retry</button>
+          <button type="button" class="primary" id="done-edit" data-zh="完成">Done</button>
+        </div>
+      </form>
+      <div class="resources">
+        <button type="button" id="link-work" aria-haspopup="dialog" data-zh="＋ 关联工作" hidden>+ Related work</button>
+      </div>
+      <p id="credit"></p>
+    </div>
+  </dialog>
+  <dialog id="related-picker" aria-labelledby="related-heading">
+    <button type="button" class="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+    <h2 id="related-heading" data-zh="关联工作">Link related work</h2>
+    <input id="work-query" type="search" autocomplete="off" autofocus>
+    <div id="work-results"></div>
+    <p id="work-message" role="status"></p>
+    <form id="work-link-form" class="edit-line" hidden>
+      <input id="work-label" type="text" maxlength="500" autocomplete="off">
+      <button class="primary" data-zh="添加链接">Add link</button>
+    </form>
+  </dialog>
+  <div id="notice" role="status"></div>
 </body>
 </html>
