@@ -251,5 +251,10 @@
     "Benchmark",
     "AI4Science",
     "LLM"
+  ],
+  "7a119505e225": [
+    "Protein",
+    "Sequence generation",
+    "Generative model"
   ]
 }
