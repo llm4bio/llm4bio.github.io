@@ -1516,21 +1516,6 @@
     ]
   },
   {
-    "id": "3af1bbd607c0",
-    "date": "2026-02-10",
-    "title": "STRAND",
-    "source": "NeurIPS 2026",
-    "tags": [
-      "Cell",
-      "DNA",
-      "AIVC"
-    ],
-    "url": "https://arxiv.org/pdf/2602.10156",
-    "links": [
-      "https://github.com/mims-harvard/STRAND"
-    ]
-  },
-  {
     "id": "4642722c7ede",
     "date": "2026-01-28",
     "title": "Artificial Intelligence in Medicine II",
