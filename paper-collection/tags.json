@@ -561,6 +561,7 @@
   "9d352fa07f91": [
     "Claude",
     "LLM",
-    "Tool"
+    "Tool",
+    "Structure"
   ]
 }
