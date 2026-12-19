@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "5b918923b57f",
-    "date": "2025-07-29",
-    "title": "Virtual Lab",
-    "source": "Nature",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://www.nature.com/articles/s41586-025-09442-9.pdf",
-    "links": [
-      "https://www.nature.com/articles/s41586-025-09442-9"
-    ]
-  },
-  {
     "id": "6b2e7343b27d",
     "date": "2025-06-06",
     "title": "Development and validation of an autonomous artificial intelligence agent for clinical decision-making in oncology",
