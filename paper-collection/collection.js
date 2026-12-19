@@ -725,18 +725,23 @@ function syncCollection({entries, tags}) {
   refreshCollection();
 }
 
+function displayCollection(records, tags) {
+  overrides = tags;
+  papers = records.filter(paper => tagsOf(paper).length > 0);
+  updateYears();
+  papers.forEach(makeCard);
+  refresh();
+}
+
 async function loadCollection() {
   const verification = connectOwner().catch(error => {
     notify(errorMessage(error));
     return null;
   });
-  const [data, tags] = await Promise.all([fetch('papers.json', {cache: 'no-cache'}), fetch('tags.json', {cache: 'no-cache'})]);
+  const [data, tags] = await Promise.all([fetch('papers.json?v=12', {cache: 'no-cache'}), fetch('tags.json?v=12', {cache: 'no-cache'})]);
   if (!data.ok || !tags.ok) throw new Error('collection');
-  [papers, overrides] = await Promise.all([data.json(), tags.json()]);
-  papers = papers.filter(paper => tagsOf(paper).length > 0);
-  updateYears();
-  papers.forEach(makeCard);
-  refresh();
+  const [records, labels] = await Promise.all([data.json(), tags.json()]);
+  displayCollection(records, labels);
   $('#status').hidden = true;
   // Render the public list before any navigation to GitHub for a paired browser.
   if (window.top === window) {
@@ -745,7 +750,18 @@ async function loadCollection() {
   }
   owner = await verification;
   if (owner) {
-    syncCollection(owner);
+    // GitHub Pages may still serve the previous release while the repository has new papers.
+    if (owner.papers && JSON.stringify(owner.papers) !== JSON.stringify(records)) {
+      const opened = current?.id;
+      coverObserver.disconnect();
+      for (const {card} of cards.values()) card.remove();
+      cards.clear();
+      displayCollection(owner.papers, owner.tags);
+      current = papers.find(paper => paper.id === opened);
+      if (detail.open && !current) detail.close();
+    } else {
+      syncCollection(owner);
+    }
     if (detail.open) showPaper(current);
   }
 }
