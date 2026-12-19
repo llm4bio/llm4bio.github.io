@@ -1,5 +1,5 @@
 :root {
-  --width: min(1260px, 100% - clamp(48px, 10vw, 160px));
+  --content-width: var(--site-width);
   --surface: var(--bg);
   --elevation: 0 8px 26px #1e385c10, 0 2px 4px #1e385c09;
   --error: #b32929;
@@ -212,11 +212,9 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
 }
 
 @media (max-width: 1120px) {
-  :root { --width: calc(100% - 72px); }
   #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 940px) {
-  :root { --width: calc(100% - 48px); }
   .heading { flex-wrap: wrap; padding-block: 34px 24px; }
   .toolbar { flex-grow: 1; }
   .query { flex: 1; min-width: 230px; }
@@ -229,7 +227,6 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   .card-body { padding: 16px; }
 }
 @media (max-width: 700px) {
-  :root { --width: calc(100% - 36px); }
   #tag-menu { width: min(460px, calc(100vw - 36px)); }
   .query input, dialog input { font-size: 1rem; }
   .card-body { padding: 13px; }
@@ -238,7 +235,6 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   .meta, .meta time { font-size: .79rem; }
 }
 @media (max-width: 550px) {
-  :root { --width: calc(100% - 32px); }
   #grid { grid-template-columns: 1fr; }
   .heading { gap: 18px; padding-block: 30px 20px; }
   .toolbar { gap: 8px; font-size: .87rem; }
@@ -256,14 +252,11 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   #save-tags { flex: 1; }
 }
 @media (max-width: 420px) {
-  nav { gap: 10px; margin-left: 12px; font-size: .82rem; }
-  #language { padding-inline: 4px; font-size: .82rem; }
   .heading-title { gap: 10px; }
   h1 { font-size: 1.85rem; }
   #count { font-size: .95rem; }
 }
 @media (max-width: 375px) {
-  nav a[aria-current] { display: none; }
   .heading-title { flex-wrap: wrap; }
   .query { padding-inline: 7px; }
 }
