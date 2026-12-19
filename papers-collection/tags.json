@@ -115,5 +115,12 @@
     "Benchmark",
     "SPR",
     "VHH"
+  ],
+  "9bbed3232a80": [
+    "Protein",
+    "Structure",
+    "Kinase",
+    "AIVC",
+    "Google"
   ]
 }
