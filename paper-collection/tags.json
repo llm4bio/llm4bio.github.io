@@ -562,6 +562,7 @@
     "Claude",
     "LLM",
     "Tool",
-    "Structure"
+    "Structure",
+    "Align"
   ]
 }
