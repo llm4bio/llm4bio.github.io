@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "6c51e9e86c3f",
-    "date": "2024-06-10",
-    "title": "Omega",
-    "source": "Nature Methods",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://www.nature.com/articles/s41592-024-02310-w.pdf",
-    "links": [
-      "https://github.com/royerlab/napari-chatgpt"
-    ]
-  },
-  {
     "id": "d1c08c981ceb",
     "date": "2024-05-27",
     "title": "BioDiscoveryAgent",
