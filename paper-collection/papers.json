@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "3d0fab492999",
-    "date": "2025-01-24",
-    "title": "MedAgentBench",
-    "source": "arXiv",
-    "tags": [
-      "Benchmark"
-    ],
-    "url": "https://arxiv.org/pdf/2501.14654",
-    "links": [
-      "https://github.com/stanfordmlgroup/MedAgentBench"
-    ]
-  },
-  {
     "id": "88a284501196",
     "date": "2024-11-18",
     "title": "TrialGPT",
