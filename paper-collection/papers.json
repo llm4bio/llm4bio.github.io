@@ -1503,19 +1503,6 @@
     ]
   },
   {
-    "id": "6e12ab6eb4c9",
-    "date": "2026-03-27",
-    "title": "Can AI Scientist Agents Learn from Lab-in-the-Loop Feedback? Evidence from Iterative Perturbation Discovery",
-    "source": "arXiv",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://arxiv.org/pdf/2603.26177",
-    "links": [
-      "https://arxiv.org/abs/2603.26177"
-    ]
-  },
-  {
     "id": "0946058fb963",
     "date": "2026-03-17",
     "title": "CellVoyager",
