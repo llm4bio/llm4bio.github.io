@@ -88,6 +88,10 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
   transition: box-shadow .18s, border-color .18s;
 }
 .card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--muted) 28%, var(--line)); box-shadow: var(--elevation); }
+article.card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--card-height, 352px);
+}
 .community .invitation { font-size: .89rem; line-height: 1.45; color: var(--body); margin: 8px 0 14px; }
 .community .form-link {
   margin-top: auto;

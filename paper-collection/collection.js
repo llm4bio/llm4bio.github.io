@@ -3,9 +3,12 @@ import {connectOwner, isRefs, openEditor} from './tag-store.js?v=17';
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
 const community = grid.querySelector('.community');
+const cardTemplate = $('#card-template').content.firstElementChild;
 const search = $('#query');
 const year = $('#year');
 const choices = $('#choices');
+const chosen = $('#chosen');
+const suggestions = $('#suggestions');
 const detail = $('#detail');
 const editor = $('#editor');
 const input = $('#tag-input');
@@ -132,27 +135,42 @@ function metadata(time, paper) {
   }
 }
 
-const coverObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    const image = entry.target;
-    image.src = image.dataset.src;
-    coverObserver.unobserve(image);
+function loadPreview(image) {
+  if (image.hasAttribute('src')) return;
+  const cover = new URL(image.dataset.src);
+  if (!cover.search) {
+    // New imports can be published before a smaller preview is available.
+    image.addEventListener('error', () => { image.src = image.dataset.src; }, {once: true});
+    cover.pathname = cover.pathname.replace('/covers/', '/thumbs/');
   }
-}, {rootMargin: '260px 0px'});
+  image.src = cover.href;
+}
 
-function makeCard(paper, index) {
-  const card = $('#card-template').content.firstElementChild.cloneNode(true);
+// Only measure tags and start decoding covers close to the viewport.
+const nearCards = new Set();
+const cardObserver = new IntersectionObserver(entries => {
+  for (const {target: card, isIntersecting} of entries) {
+    if (!isIntersecting || !card.isConnected) {
+      nearCards.delete(card);
+      continue;
+    }
+    nearCards.add(card);
+    loadPreview(card.firstElementChild);
+  }
+  scheduleTagLayout();
+}, {rootMargin: '460px 0px'});
+
+function makeCard(paper, index, parent = grid) {
+  const card = cardTemplate.cloneNode(true);
   const image = card.querySelector('img');
   const cover = new URL('covers/' + paper.id + '.webp', import.meta.url);
   if (paper.coverVersion) cover.searchParams.set('v', paper.coverVersion);
   image.dataset.src = cover.href;
   if (index < (compact.matches ? 1 : 4)) {
     image.fetchPriority = 'high';
-    image.src = image.dataset.src;
-  } else {
-    coverObserver.observe(image);
+    loadPreview(image);
   }
+  cardObserver.observe(card);
   const title = card.querySelector('.open-paper');
   title.addEventListener('click', () => showPaper(paper));
   const more = document.createElement('button');
@@ -169,35 +187,48 @@ function makeCard(paper, index) {
     if (event.button === 1) markRead(paper);
   });
   card.querySelector('.edit').addEventListener('click', () => showPaper(paper));
-  cards.set(paper, {card, more});
-  grid.append(card);
+  cards.set(paper, {card, more, title, group: card.querySelector('.tags')});
+  parent.append(card);
+}
+
+function setReadState(paper) {
+  const {card, title} = cards.get(paper);
+  const unread = owner?.unread.has(paper.id) ?? false;
+  card.classList.toggle('unread', unread);
+  const label = (unread ? text('New · ', '新加入 · ') : '') + titleOf(paper);
+  title.title = label;
+  title.setAttribute('aria-label', label);
+}
+
+const buttonVersions = new WeakMap();
+function updateButtons(container, names, makeButton) {
+  const version = JSON.stringify([root.lang, names]);
+  if (buttonVersions.get(container) === version) return;
+  buttonVersions.set(container, version);
+  container.replaceChildren(...names.map(makeButton));
 }
 
 function refresh() {
   const activeTags = new Set();
   for (const paper of papers) {
     const entry = cards.get(paper);
-    const {card, more} = entry;
+    const {card, more, group} = entry;
     const tags = tagsOf(paper);
     if (needsReview(paper)) tags.push(reviewTag);
     entry.tags = tags;
     for (const tag of tags) activeTags.add(tag);
     const title = titleOf(paper);
     const failed = Boolean(pending.get(paper)?.error);
-    const unread = owner?.unread.has(paper.id) ?? false;
-    const version = JSON.stringify([title, tags, root.lang, Boolean(owner), failed, unread]);
+    const version = JSON.stringify([title, tags, root.lang, Boolean(owner), failed]);
     if (version === entry.version) continue;
     entry.version = version;
-    card.classList.toggle('unread', unread);
-    card.querySelector('.open-paper span').textContent = title;
-    const label = unread ? text('New · ', '新加入 · ') + title : title;
-    card.querySelector('.open-paper').title = label;
-    card.querySelector('.open-paper').setAttribute('aria-label', label);
+    entry.title.firstElementChild.textContent = title;
+    setReadState(paper);
     entry.keywords = keywordsOf(paper, tags);
     more.hidden = true;
     more.setAttribute('aria-label', text('Show all tags for ', '查看全部标签 · ') + title);
-    card.querySelector('.tags').replaceChildren(...tags.sort(collectionTagOrder).map(filterButton), more);
-    card.querySelector('.tags').classList.add('measure');
+    group.replaceChildren(...tags.sort(collectionTagOrder).map(filterButton), more);
+    group.classList.toggle('measure', tags.length > 2);
     card.querySelector('.source').title = text('Open source · ', '打开原文 · ') + paper.source;
     metadata(card.querySelector('time'), paper);
     const edit = card.querySelector('.edit');
@@ -207,7 +238,7 @@ function refresh() {
     edit.setAttribute('aria-label', edit.title + ' · ' + title);
   }
   for (const tag of selected) if (!activeTags.has(tag)) selected.delete(tag);
-  choices.replaceChildren(...[...activeTags].sort(collectionTagOrder).map(filterButton));
+  updateButtons(choices, [...activeTags].sort(collectionTagOrder), filterButton);
   if (owner) {
     // Suggest existing topics even for the very first paper moved to Refs.
     const topics = new Set();
@@ -221,34 +252,49 @@ function refresh() {
 }
 
 function filter() {
-  if (community) {
-    const matchesYear = !year.value || year.value === community.dataset.year;
-    community.hidden = selected.size > 0 || !matchesYear;
-  }
   const query = normalize(search.value);
-  const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
+  const terms = query ? query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term) : [];
+  const filters = [...selected].sort(collectionTagOrder);
+  const filtered = Boolean(query || year.value || filters.length);
+  if (community) community.hidden = filtered;
   let count = 0;
+  let firstVisible;
   for (const [paper, {card, keywords, tags}] of cards) {
     if (leavingCollection(paper)) {
       card.hidden = true;
       continue;
     }
-    const visible = paper.date.startsWith(year.value) && [...selected].every(tag => tags.includes(tag))
-      && terms.every(term => keywords.includes(term));
+    const visible = !filtered || (paper.date.startsWith(year.value) && filters.every(tag => tags.includes(tag))
+      && terms.every(term => keywords.includes(term)));
     if (card.hidden === visible) card.hidden = !visible;
-    if (visible) count++;
+    if (visible) {
+      firstVisible ??= card;
+      count++;
+    }
   }
-  const filtered = Boolean(query || year.value || selected.size);
+  if (firstVisible !== measuredCard) {
+    cardSize.disconnect();
+    measuredCard = firstVisible;
+    if (measuredCard) cardSize.observe(measuredCard);
+  }
   $('#empty').hidden = !papers.length || count > 0;
   $('#applied').hidden = !filtered;
   $('#count').textContent = filtered ? count + ' / ' + papers.length : papers.length;
   $('#count').setAttribute('aria-label', text(count + ' collection entries', count + ' 条收藏'));
-  const filters = [...selected].sort(collectionTagOrder);
-  $('#chosen').replaceChildren(...filters.map(name => tagButton(name, selectTag, text('Remove filter ', '移除筛选 '))));
-  for (const tag of choices.children) tag.setAttribute('aria-pressed', String(selected.has(tag.textContent)));
+  updateButtons(chosen, filters, name => tagButton(name, selectTag, text('Remove filter ', '移除筛选 ')));
+  for (const tag of choices.children) {
+    const pressed = String(selected.has(tag.textContent));
+    if (tag.getAttribute('aria-pressed') !== pressed) tag.setAttribute('aria-pressed', pressed);
+  }
   year.parentElement.classList.toggle('active', Boolean(year.value));
   scheduleTagLayout();
 }
+
+// Reserve the actual row height while offscreen cards skip layout and painting.
+let measuredCard;
+const cardSize = new ResizeObserver(([entry]) => {
+  if (entry.contentRect.height) grid.style.setProperty('--card-height', entry.contentRect.height + 'px');
+});
 
 // Measure the wrapped chips together, then hide whole chips to make room for the ellipsis.
 let layoutFrame;
@@ -256,7 +302,12 @@ function scheduleTagLayout() {
   if (layoutFrame) return;
   layoutFrame = requestAnimationFrame(() => {
     layoutFrame = null;
-    const groups = grid.querySelectorAll('.card:not([hidden]) .tags.measure');
+    const groups = [];
+    for (const card of nearCards) {
+      if (card.hidden) continue;
+      const group = card.querySelector('.tags.measure');
+      if (group) groups.push(group);
+    }
     for (const group of groups) {
       for (const button of group.querySelectorAll('[hidden]')) button.hidden = false;
     }
@@ -281,10 +332,17 @@ function scheduleTagLayout() {
   });
 }
 function measureAllTags() {
-  for (const group of grid.querySelectorAll('.card .tags')) group.classList.add('measure');
+  for (const {group, tags} of cards.values()) {
+    if (tags?.length > 2) group.classList.add('measure');
+  }
   scheduleTagLayout();
 }
-window.addEventListener('resize', measureAllTags);
+let layoutWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === layoutWidth) return;
+  layoutWidth = window.innerWidth;
+  measureAllTags();
+});
 document.fonts.ready.then(measureAllTags);
 
 function selectTag(name, button) {
@@ -434,12 +492,12 @@ workForm.addEventListener('submit', event => {
 
 async function markRead(paper) {
   if (!owner?.unread.delete(paper.id)) return;
-  refresh();
+  if (cards.has(paper)) setReadState(paper);
   try {
     await owner.markRead(paper.id);
   } catch {
     owner.unread.add(paper.id);
-    refresh();
+    if (cards.has(paper)) setReadState(paper);
     notify(text('Could not save reading status. Reopen to retry.', '已读状态保存失败，请重新打开这篇文章。'));
   }
 }
@@ -456,7 +514,7 @@ function showPaper(paper) {
   $('#title-editor').hidden = !owner;
   $('#paper-title').hidden = Boolean(owner);
   detail.classList.toggle('editing', !editor.hidden);
-  $('#cover').src = cards.get(paper).card.querySelector('img').dataset.src;
+  if (!owner) $('#cover').src = cards.get(paper).card.querySelector('img').dataset.src;
   $('#paper-title').textContent = titleInput.value = titleOf(paper);
   $('#source').textContent = paper.source;
   metadata($('#detail time'), paper);
@@ -503,7 +561,7 @@ function removeTag(name) {
 function renderSuggestions() {
   const query = normalize(input.value);
   const available = tagNames.filter(name => !draft.includes(name) && normalize(name).includes(query));
-  $('#suggestions').replaceChildren(...available.map(name => tagButton(name, addTags, text('Add ', '添加标签 '))));
+  updateButtons(suggestions, available, name => tagButton(name, addTags, text('Add ', '添加标签 ')));
   $('#add-tag').disabled = !input.value.trim();
 }
 
@@ -625,7 +683,7 @@ function queueSave(moveTo) {
     pending.set(current, {before, after, moveTo});
     if (tagsChanged) refresh();
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(flushSaves, 800);
+    saveTimer = setTimeout(flushSaves, tagsChanged ? 300 : 600);
   }
   renderSaveState();
 }
@@ -768,7 +826,6 @@ function updateYears() {
   const previous = year.value;
   year.replaceChildren(year.options[0]);
   const years = new Set(papers.map(paper => paper.date.slice(0, 4)));
-  if (community) years.add(community.dataset.year);
   for (const value of [...years].sort().reverse()) year.add(new Option(value, value));
   if (years.has(previous)) year.value = previous;
   $('#no-papers').hidden = papers.length > 0;
@@ -809,7 +866,8 @@ function syncCollection({entries, tags}) {
     }
     const card = cards.get(paper)?.card;
     if (card) {
-      coverObserver.unobserve(card.querySelector('img'));
+      cardObserver.unobserve(card);
+      nearCards.delete(card);
       card.remove();
       cards.delete(paper);
     }
@@ -827,11 +885,14 @@ function displayCollection(records, tags) {
   }
   papers = [...catalog.values()].filter(belongsHere);
   updateYears();
-  papers.forEach(makeCard);
+  const fragment = document.createDocumentFragment();
+  papers.forEach((paper, index) => makeCard(paper, index, fragment));
   refresh();
+  grid.append(fragment);
 }
 
 async function loadCollection() {
+  if (openEditor()) return;
   const verification = connectOwner().catch(error => {
     notify(errorMessage(error));
     return null;
@@ -843,11 +904,7 @@ async function loadCollection() {
   const [records, labels] = await Promise.all([data.json(), tags.json()]);
   displayCollection(records, labels);
   $('#status').hidden = true;
-  // Render the public list before any navigation to GitHub for a paired browser.
-  if (window.top === window) {
-    requestAnimationFrame(() => requestAnimationFrame(openEditor));
-    return;
-  }
+  if (window.top === window) return;
   owner = await verification;
   if (owner) {
     otherCollection.href = owner.otherCollection;
@@ -855,7 +912,8 @@ async function loadCollection() {
     // GitHub Pages may still serve the previous release while the repository has new papers.
     if (owner.papers && JSON.stringify(owner.papers) !== JSON.stringify(records)) {
       const opened = current?.id;
-      coverObserver.disconnect();
+      cardObserver.disconnect();
+      nearCards.clear();
       for (const {card} of cards.values()) card.remove();
       cards.clear();
       displayCollection(owner.papers, owner.tags);
