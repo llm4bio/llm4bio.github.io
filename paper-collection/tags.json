@@ -352,5 +352,10 @@
   "b4eddb3b6b80": [
     "Protein",
     "LLM"
+  ],
+  "6be04dda8749": [
+    "Benchmark",
+    "Protein",
+    "Inverse Folding"
   ]
 }
