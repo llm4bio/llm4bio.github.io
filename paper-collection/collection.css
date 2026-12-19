@@ -65,7 +65,7 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
 #choices { gap: 7px; margin-bottom: 24px; }
 #choices:empty { display: none; }
 #choices .tag { font-size: .82rem; padding: 4px 10px; min-height: 27px; }
-#applied .tag, #paper-tags .tag, #suggestions .tag { font-size: .87rem; padding: 5px 10px; }
+#applied .tag, #paper-tags :is(.tag, span), #suggestions .tag { font-size: .87rem; padding: 5px 10px; }
 #applied { gap: 10px; flex-wrap: wrap; margin: -7px 0 24px; }
 #reset { margin-left: -5px; flex-shrink: 0; }
 #status, #empty, #no-papers { padding: 64px 0; text-align: center; font-size: 1.05rem; color: var(--muted); }
@@ -345,7 +345,7 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   .year-select svg { right: 7px; }
   #choices { gap: 6px; margin-bottom: 18px; }
   #choices .tag { padding: 5px 8px; font-size: .8rem; }
-  #applied .tag, #paper-tags .tag, #suggestions .tag { padding: 8px 11px; }
+  #applied .tag, #paper-tags :is(.tag, span), #suggestions .tag { padding: 8px 11px; }
   .edit, .close { width: 42px; height: 42px; }
   .edit svg { width: 18px; height: 18px; }
   .card-body { padding: 16px 17px; }

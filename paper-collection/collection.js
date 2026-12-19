@@ -22,6 +22,8 @@ const editMessage = $('#editor-message');
 const selected = new Set();
 const cards = new Map();
 const pending = new Map();
+const sourceTags = new Set(['Amir', 'Xinming Tu']);
+const reviewTag = 'Unread';
 let papers = [];
 let overrides = {};
 let tagNames = [];
@@ -36,6 +38,7 @@ let noticeTimer;
 
 // Match the colors of related subjects on the Publications page.
 const hues = new Map(Object.entries({
+  Unread: 28, Amir: 155, 'Xinming Tu': 305,
   Protein: 245, Agent: 317, Design: 263, Benchmark: 157, AI: 289,
   Cell: 188, AI4Science: 252, Optimization: 20, DNA: 342, RNA: 248,
   'De novo': 147, Folding: 294, AIVC: 309, Binder: 252, LLM: 289,
@@ -94,7 +97,14 @@ function tagsOf(paper) {
   return tags.filter(tag => typeof tag === 'string' && tag.trim());
 }
 
-const tagPriority = new Map([['LLM', 0], ['Protein', 1]]);
+// Opening a paper clears its new-item highlight. Review ends with a saved topic tag.
+// Keep the review label out of public metadata and the editable tag arrays.
+function needsReview(paper) {
+  const tags = overrides[paper.id] ?? paper.tags ?? [];
+  return owner && tags.every(tag => sourceTags.has(tag));
+}
+
+const tagPriority = new Map([['LLM', 0], ['Protein', 1], [reviewTag, 3]]);
 function collectionTagOrder(a, b) {
   const priority = (tagPriority.get(a) ?? 2) - (tagPriority.get(b) ?? 2);
   return priority || compareTags(a, b);
@@ -126,7 +136,9 @@ const coverObserver = new IntersectionObserver(entries => {
 function makeCard(paper, index) {
   const card = $('#card-template').content.firstElementChild.cloneNode(true);
   const image = card.querySelector('img');
-  image.dataset.src = new URL('covers/' + paper.id + '.webp', import.meta.url).href;
+  const cover = new URL('covers/' + paper.id + '.webp', import.meta.url);
+  if (paper.coverVersion) cover.searchParams.set('v', paper.coverVersion);
+  image.dataset.src = cover.href;
   if (index < (compact.matches ? 1 : 4)) {
     image.fetchPriority = 'high';
     image.src = image.dataset.src;
@@ -159,6 +171,8 @@ function refresh() {
     const entry = cards.get(paper);
     const {card, more} = entry;
     const tags = tagsOf(paper);
+    if (needsReview(paper)) tags.push(reviewTag);
+    entry.tags = tags;
     for (const tag of tags) activeTags.add(tag);
     const title = titleOf(paper);
     const failed = Boolean(pending.get(paper)?.error);
@@ -196,12 +210,12 @@ function filter() {
   const query = normalize(search.value);
   const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
   let count = 0;
-  for (const [paper, {card, keywords}] of cards) {
+  for (const [paper, {card, keywords, tags}] of cards) {
     if (pending.get(paper)?.remove) {
       card.hidden = true;
       continue;
     }
-    const visible = paper.date.startsWith(year.value) && [...selected].every(tag => tagsOf(paper).includes(tag))
+    const visible = paper.date.startsWith(year.value) && [...selected].every(tag => tags.includes(tag))
       && terms.every(term => keywords.includes(term));
     if (card.hidden === visible) card.hidden = !visible;
     if (visible) count++;
@@ -451,6 +465,13 @@ function renderTags() {
     return;
   }
   tags.replaceChildren(...ordered.map(name => tagButton(name, removeTag, text('Remove ', '移除标签 '))));
+  if (needsReview(current)) {
+    const status = document.createElement('span');
+    status.textContent = reviewTag;
+    status.style.setProperty('--hue', hue(reviewTag));
+    status.title = text('Add a topic tag to finish reviewing', '添加主题标签后自动完成审阅');
+    tags.append(status);
+  }
   renderSuggestions();
 }
 
@@ -462,7 +483,7 @@ function removeTag(name) {
 
 function renderSuggestions() {
   const query = normalize(input.value);
-  const available = tagNames.filter(name => !draft.includes(name) && normalize(name).includes(query));
+  const available = tagNames.filter(name => name !== reviewTag && !draft.includes(name) && normalize(name).includes(query));
   $('#suggestions').replaceChildren(...available.map(name => tagButton(name, addTags, text('Add ', '添加标签 '))));
   $('#add-tag').disabled = !input.value.trim();
 }
@@ -471,6 +492,7 @@ function addTags(value) {
   const added = value.split(/[,，;；、\r\n\t]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
   const next = [...draft];
   for (const name of added) {
+    if (name.toLowerCase() === reviewTag.toLowerCase()) continue;
     const matches = tag => tag.toLowerCase() === name.toLowerCase();
     if (!next.some(matches)) next.push(tagNames.find(matches) || name);
   }
@@ -545,13 +567,18 @@ function renderSaveState() {
   if (edit) saveState.textContent = edit.error ? '' : text('Saving…', '保存中…');
   if (edit?.error) editMessage.textContent = errorMessage(edit.error);
   if (invalidTitle) editMessage.textContent = text('Enter a title.', '请输入标题。');
-  $('#done-edit').disabled = invalidTitle && draft.length > 0;
+  $('#done-edit').disabled = invalidTitle && !removedLastTag();
   scheduleEmptyRemoval();
+}
+
+// An imported paper can start without topics. Only removing the last saved tag deletes it.
+function removedLastTag() {
+  return !draft.length && pending.get(current)?.before?.tags.length > 0;
 }
 
 function scheduleEmptyRemoval() {
   clearTimeout(emptyTimer);
-  if (draft.length || !owner || !detail.open || !pending.has(current)) return;
+  if (!owner || !detail.open || !removedLastTag()) return;
   if (input.value.trim() || picker.open) {
     saveState.textContent = text('Add a tag', '请添加标签');
     return;
@@ -581,12 +608,12 @@ function queueSave() {
   renderSaveState();
 }
 
-// Zero-tag drafts use the removal path so a transient empty list is never published.
+// Wait for the last-tag removal timer, but allow title and link edits on new imports.
 async function flushSaves() {
   clearTimeout(saveTimer);
   saveTimer = null;
   if (saving) return;
-  const next = [...pending].find(([, edit]) => !edit.error && (edit.remove || edit.after.tags.length));
+  const next = [...pending].find(([, edit]) => !edit.error && (edit.remove || edit.after.tags.length || !edit.before.tags.length));
   if (!next) return;
   const [paper, edit] = next;
   saving = true;
@@ -599,6 +626,9 @@ async function flushSaves() {
     if (latest === edit) pending.delete(paper);
     else if (latest.remove) {
       if (latest.expectedTags) latest.expectedTags = edit.after.tags;
+    } else if (edit.after.tags.length && !latest.after.tags.length && (current !== paper || !detail.open)) {
+      // The first tag was saved after the editor closed with that tag removed.
+      pending.set(paper, {remove: true, expectedTags: edit.after.tags});
     } else latest.before = edit.after;
     syncCollection(result);
     if (edit.remove) notify(text('Paper deleted.', '论文已删除。'));
@@ -648,7 +678,7 @@ function removeCurrent(automatic) {
 deletePaper.addEventListener('click', () => removeCurrent(false));
 
 function closeDetail() {
-  if (owner && !draft.length && pending.has(current)) {
+  if (owner && removedLastTag()) {
     if (!input.value.trim()) return removeCurrent(true);
     if (!addTags(input.value)) return;
   }
@@ -730,7 +760,8 @@ function syncCollection({entries, tags}) {
 
 function displayCollection(records, tags) {
   overrides = tags;
-  papers = records.filter(paper => tagsOf(paper).length > 0);
+  papers = records.filter(paper => tagsOf(paper).length ||
+    (paper.tags?.length === 0 && !Object.hasOwn(tags, paper.id)));
   updateYears();
   papers.forEach(makeCard);
   refresh();
@@ -741,7 +772,7 @@ async function loadCollection() {
     notify(errorMessage(error));
     return null;
   });
-  const [data, tags] = await Promise.all(['papers.json?v=15', 'tags.json?v=12'].map(file =>
+  const [data, tags] = await Promise.all(['papers.json?v=16', 'tags.json?v=16'].map(file =>
     fetch(new URL(file, import.meta.url), {cache: 'no-cache'})
   ));
   if (!data.ok || !tags.ok) throw new Error('collection');
