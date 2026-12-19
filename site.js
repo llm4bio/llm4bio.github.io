@@ -1,5 +1,3 @@
-const language = document.querySelector('#language');
-const theme = document.querySelector('#theme');
 const publications = document.querySelector('#publications');
 const selected = document.querySelector('#selected');
 const all = document.querySelector('#all');
@@ -9,13 +7,8 @@ const search = document.querySelector('#search');
 const input = search.querySelector('input');
 const closeSearch = document.querySelector('#close');
 const results = document.querySelector('#results');
-const translated = document.querySelectorAll('[data-zh]');
 const scholar = document.querySelector('.scholar');
 let selectedOnly = true;
-
-function text(en, zh) {
-  return root.lang === 'zh-CN' ? zh : en;
-}
 
 // Keep the full byline in the document and the search index, including on long papers.
 function compactByline(line) {
@@ -49,10 +42,6 @@ function compactByline(line) {
   }
   expand(false);
   button.addEventListener('click', () => expand(full.hidden));
-}
-
-function normalize(value) {
-  return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 const papers = Array.from(document.querySelectorAll('#papers li'), row => {
@@ -99,13 +88,6 @@ function showPapers(onlySelected) {
 }
 
 function updateLanguage() {
-  translated.forEach(el => {
-    el.lang = root.lang;
-    el.textContent = text(el.dataset.en, el.dataset.zh);
-  });
-  language.textContent = text('中文', 'English');
-  language.lang = text('zh-CN', 'en');
-  theme.setAttribute('aria-label', text('Dark mode', '深色模式'));
   find.setAttribute('aria-label', text('Search publications', '搜索论文'));
   closeSearch.setAttribute('aria-label', text('Close search', '关闭搜索'));
   input.placeholder = text('Search by title, author, tag, venue or year', '搜索论文标题、作者、标签、期刊或年份');
@@ -119,24 +101,9 @@ function updateLanguage() {
   filterPapers();
 }
 
-translated.forEach(el => { el.dataset.en = el.textContent; });
 document.querySelector('#total').textContent = papers.length;
 document.querySelector('.filters').hidden = false;
-theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-updateLanguage();
-
-language.addEventListener('click', () => {
-  root.lang = text('zh-CN', 'en');
-  updateLanguage();
-});
-theme.addEventListener('click', () => {
-  const dark = root.dataset.theme !== 'dark';
-  root.dataset.theme = dark ? 'dark' : 'light';
-  theme.setAttribute('aria-pressed', String(dark));
-  try {
-    localStorage.setItem('jun.theme', root.dataset.theme);
-  } catch { /* Keep the theme for this page view. */ }
-});
+setupAppearance(updateLanguage);
 selected.addEventListener('click', () => showPapers(true));
 all.addEventListener('click', () => showPapers(false));
 more.addEventListener('click', () => {

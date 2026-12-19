@@ -13,14 +13,9 @@
   <link rel="canonical" href="https://llm4protein.github.io/">
   <link rel="icon" type="image/x-icon" sizes="32x32" href="favicon.ico?v=2">
   <link rel="preload" href="google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script>
-    const root = document.documentElement;
-    try {
-      root.dataset.theme = localStorage.getItem('jun.theme') || 'light';
-    } catch { /* The page also works without persistent storage. */ }
-  </script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=collection">
+  <script src="appearance.js"></script>
+  <script src="site.js?v=collection" defer></script>
 </head>
 <body id="about">
   <header>
@@ -29,6 +24,7 @@
       <nav>
         <a href="#about" aria-current="location" data-zh="个人简介">About</a>
         <a href="#publications" data-zh="学术论文">Publications</a>
+        <a href="./papers-collection/" data-zh="论文收藏">Collection</a>
       </nav>
       <div class="tools">
         <button id="language" type="button" lang="zh-CN">中文</button>

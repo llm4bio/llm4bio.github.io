@@ -1,0 +1,2059 @@
+[
+  {
+    "id": "63b7273cbd9c",
+    "date": "2026-12-17",
+    "title": "Claude Conjectures",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science",
+      "Agent",
+      "Biology",
+      "News"
+    ],
+    "url": "https://www.anthropic.com/conjectures",
+    "links": [
+      "https://conjectures.claude.com/"
+    ]
+  },
+  {
+    "id": "33a77c672720",
+    "date": "2026-12-17",
+    "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science",
+      "Agent",
+      "Protein",
+      "DNA",
+      "RNA"
+    ],
+    "url": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+    "links": [
+      "https://conjectures.claude.com/search?tag=Supported+findings",
+      "https://conjectures.claude.com/genome-gazing/31",
+      "https://conjectures.claude.com/genome-gazing/32",
+      "https://conjectures.claude.com/genome-gazing/33",
+      "https://conjectures.claude.com/genome-gazing/34"
+    ]
+  },
+  {
+    "id": "63bff4e1ea79",
+    "date": "2026-12-17",
+    "title": "Peptide cuts weight and appetite — without side effects of GLP-1 drugs",
+    "source": "Nature",
+    "tags": [
+      "Peptide",
+      "Health",
+      "News"
+    ],
+    "url": "https://www.nature.com/articles/d41586-026-04072-1",
+    "links": [
+      "https://doi.org/10.1016/j.cell.2026.11.004"
+    ]
+  },
+  {
+    "id": "a2ed79bf1588",
+    "date": "2026-12-16",
+    "title": "OCDDE",
+    "source": "OCX Labs",
+    "tags": [
+      "Protein",
+      "Design",
+      "Small molecule",
+      "Structure prediction",
+      "Drug discovery"
+    ],
+    "url": "https://github.com/ocx-lab/ocdde",
+    "links": []
+  },
+  {
+    "id": "82b2b87c0aba",
+    "date": "2026-12-16",
+    "title": "Computational design of a zero-radius proximity labelling enzyme",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Design",
+      "Cell"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11398-3",
+    "links": []
+  },
+  {
+    "id": "75caef0d54a5",
+    "date": "2026-12-16",
+    "title": "IDPFold2 — Conformational ensemble prediction for multidomain proteins and complexes",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Structure prediction",
+      "Dynamics",
+      "Generative model"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11440-4",
+    "links": [
+      "https://github.com/Junjie-Zhu/IDPFold2",
+      "https://doi.org/10.5281/zenodo.18239595"
+    ]
+  },
+  {
+    "id": "4fff5dc40ba0",
+    "date": "2026-12-15",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "source": "Google DeepMind",
+    "tags": [
+      "AI4Science",
+      "Agent",
+      "News"
+    ],
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "links": []
+  },
+  {
+    "id": "37a12b306f90",
+    "date": "2026-12-15",
+    "title": "Accelerating science's simulation engines with Gemini 4",
+    "source": "Google DeepMind",
+    "tags": [
+      "AI4Science",
+      "Optimization",
+      "Dynamics"
+    ],
+    "url": "https://antigravity.google/blog/accelerating-simulation-engines-with-gemini/",
+    "links": []
+  },
+  {
+    "id": "24b0a304354b",
+    "date": "2026-12-15",
+    "title": "Gemini extends the reach of protein structure prediction",
+    "source": "Google DeepMind",
+    "tags": [
+      "Protein",
+      "Structure prediction",
+      "MSA",
+      "Agent"
+    ],
+    "url": "https://antigravity.google/blog/gemini-extends-protein-structure-prediction/",
+    "links": []
+  },
+  {
+    "id": "055e372aee54",
+    "date": "2026-12-15",
+    "title": "Exploring enzyme sequence-structure space with Gemini 4",
+    "source": "Google DeepMind",
+    "tags": [
+      "Protein",
+      "Design",
+      "De novo",
+      "Optimization"
+    ],
+    "url": "https://antigravity.google/blog/exploring-enzyme-sequence-structure-space-with-gemini/",
+    "links": []
+  },
+  {
+    "id": "98a61d040aa2",
+    "date": "2026-12-15",
+    "title": "TxBench-Peptide-Discovery",
+    "source": "Benchmarks.bio",
+    "tags": [
+      "Benchmark",
+      "Agent",
+      "Peptide",
+      "Drug discovery"
+    ],
+    "url": "https://benchmarks.bio/peptide-discovery",
+    "links": [
+      "https://github.com/latchbio/peptide-discovery-txbench",
+      "https://benchmarks.bio/papers/peptide-discovery.pdf"
+    ]
+  },
+  {
+    "id": "17708061324d",
+    "date": "2026-12-15",
+    "title": "Continual Learning for Virtual Cell Models",
+    "source": "Xaira",
+    "tags": [
+      "AIVC",
+      "Cell",
+      "AI"
+    ],
+    "url": "https://www.xaira.com/news/continual-learning-for-virtual-cell-models",
+    "links": []
+  },
+  {
+    "id": "458c3209d70a",
+    "date": "2026-12-14",
+    "title": "The Fastest Open BindCraft and BindCraft2: Meet FreeBindCraft-Turbo and TurboCraft2",
+    "source": "Ariax Bio",
+    "tags": [
+      "Protein",
+      "Design",
+      "Binder",
+      "Antibody",
+      "Optimization"
+    ],
+    "url": "https://www.ariax.bio/resources/faster-bindcraft-and-bindcraft2",
+    "links": [
+      "https://github.com/cytokineking/FreeBindCraft",
+      "https://github.com/cytokineking/TurboCraft2"
+    ]
+  },
+  {
+    "id": "5722f50788a0",
+    "date": "2026-12-14",
+    "title": "Benchmarking large language models for antibody binding prediction with BaGround",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark",
+      "Antibody",
+      "LLM",
+      "Binder"
+    ],
+    "url": "https://arxiv.org/pdf/2612.21346",
+    "links": [
+      "https://github.com/SpiriteinTech/BaGround"
+    ]
+  },
+  {
+    "id": "33a6b3869f78",
+    "date": "2026-12-14",
+    "title": "Zero-shot design of potent and selective MC4R agonists with biased signaling and in vivo activity",
+    "source": "David Baker, bioRxiv",
+    "tags": [
+      "Protein",
+      "Design",
+      "De novo",
+      "Cryo-EM",
+      "David Baker"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.10.771778v1",
+    "links": [],
+    "cover": "typography"
+  },
+  {
+    "id": "01e4ffc750b4",
+    "date": "2026-12-13",
+    "title": "Ligo Biosciences Leaderboards",
+    "source": "Ligo Biosciences",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://ligo.bio/leaderboards/",
+    "links": []
+  },
+  {
+    "id": "ab383d0900e3",
+    "date": "2026-12-13",
+    "title": "NS-Copilot",
+    "source": "EMNLP",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://aclanthology.org/2026.findings-emnlp.751.pdf",
+    "links": [
+      "https://aclanthology.org/2026.findings-emnlp.751/"
+    ]
+  },
+  {
+    "id": "09fdcaf3fca2",
+    "date": "2026-12-13",
+    "title": "Devo: A spatiotemporal world model of cell state across development and disease",
+    "source": "bioRxiv",
+    "tags": [
+      "AIVC",
+      "Cell",
+      "Generative model"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.13.773672v1.full.pdf",
+    "links": [
+      "https://github.com/siyuh/Devo",
+      "https://www.biorxiv.org/content/10.64898/2026.12.13.773672v1",
+      "https://github.com/zhoujt1994/devo_paper"
+    ]
+  },
+  {
+    "id": "b5bb61831c2b",
+    "date": "2026-12-11",
+    "title": "PDBench — Benchmarking Agentic Protein Design across Model Development and Candidate Screening",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark",
+      "Agent",
+      "Protein",
+      "Design"
+    ],
+    "url": "https://arxiv.org/pdf/2612.18048v1",
+    "links": [
+      "https://huggingface.co/datasets/PDBench/pdbench_tasks"
+    ]
+  },
+  {
+    "id": "9345d27792ac",
+    "date": "2026-12-10",
+    "title": "Latent-X3",
+    "source": "Latent Labs",
+    "tags": [
+      "Antibody",
+      "Design"
+    ],
+    "url": "https://www.latentlabs.com/wp-content/uploads/2026/12/Latent-X3-Technical-Report.pdf",
+    "links": [
+      "https://www.latentlabs.com/latent-x3/"
+    ]
+  },
+  {
+    "id": "3d67fe57b78e",
+    "date": "2026-12-10",
+    "title": "CryoAnalysisBench",
+    "source": "OpenAI",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Cryo-EM",
+      "Structure"
+    ],
+    "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+    "links": [
+      "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+    ]
+  },
+  {
+    "id": "db322a52a3db",
+    "date": "2026-12-10",
+    "title": "BenchBench-NanobodyDesign",
+    "source": "Divergence Labs, Benchling",
+    "tags": [
+      "Antibody",
+      "Nanobody",
+      "Design",
+      "Benchmark",
+      "SPR"
+    ],
+    "url": "https://divergencelabs.com/publications/vhh-benchmark.pdf",
+    "links": [
+      "https://github.com/Benchling-Labs/benchbench-nanobodydesign"
+    ]
+  },
+  {
+    "id": "9bbed3232a80",
+    "date": "2026-12-10",
+    "title": "AlphaFold Kinome",
+    "source": "Google DeepMind",
+    "tags": [
+      "Protein",
+      "Structure",
+      "Kinase",
+      "Phosphorylation"
+    ],
+    "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf",
+    "links": [
+      "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    ]
+  },
+  {
+    "id": "72fceabcb3fd",
+    "date": "2026-12-10",
+    "title": "A tumor-to-brainstem circuit drives sympathetic outflow and myelopoiesis in BAP1-deficient cancers",
+    "source": "Science",
+    "tags": [
+      "Cancer"
+    ],
+    "url": "https://www.science.org/doi/pdf/10.1126/science.aed1271",
+    "links": [
+      "https://www.science.org/doi/10.1126/science.aed1271"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "f146e6913871",
+    "date": "2026-12-10",
+    "title": "Learning patient similarity from tumor genomics for precision oncology",
+    "source": "Cell",
+    "tags": [
+      "Cancer",
+      "AI"
+    ],
+    "url": "https://doi.org/10.1016/j.cell.2026.11.017",
+    "links": [
+      "https://github.com/vanallenlab/PatientGenomicSimilarityCode"
+    ]
+  },
+  {
+    "id": "027084d0baf3",
+    "date": "2026-12-10",
+    "title": "IL-1β-neutralizing antibody canakinumab for lung precancer interception: phase 2 Can-Prevent-Lung trial interim results",
+    "source": "Nature Medicine",
+    "tags": [
+      "Antibody",
+      "Cancer",
+      "Immunology"
+    ],
+    "url": "https://www.nature.com/articles/s41591-026-04780-1",
+    "links": []
+  },
+  {
+    "id": "9c250fe2d31c",
+    "date": "2026-12-09",
+    "title": "Designed Binders for Therapeutic Modulation of Tau",
+    "source": "David Baker, bioRxiv",
+    "tags": [
+      "Protein",
+      "Design",
+      "Binder",
+      "David Baker"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.05.771650v1.full.pdf",
+    "links": [
+      "https://www.biorxiv.org/content/10.64898/2026.12.05.771650v1"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "8f3ff2d17f02",
+    "date": "2026-12-09",
+    "title": "2026: research in review",
+    "source": "Nature Biotechnology",
+    "tags": [
+      "Review"
+    ],
+    "url": "https://www.nature.com/articles/s41587-026-03424-6.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41587-026-03424-6"
+    ]
+  },
+  {
+    "id": "56f2a7d45543",
+    "date": "2026-12-09",
+    "title": "China is the global leader in clinical trials — and it’s changing what drugs get made",
+    "source": "Nature",
+    "tags": [
+      "News",
+      "Health"
+    ],
+    "url": "https://www.nature.com/articles/d41586-026-03918-y.pdf",
+    "links": [
+      "https://www.nature.com/articles/d41586-026-03918-y"
+    ]
+  },
+  {
+    "id": "94ddb5de4834",
+    "date": "2026-12-09",
+    "title": "Closing the Loop: Enabling Cyclization in AlphaFold 3 for Protein-Cyclic Peptide Complex Modeling",
+    "source": "bioRxiv",
+    "tags": [
+      "Peptide",
+      "Structure"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.771887v1.full.pdf",
+    "links": [
+      "https://github.com/JingHuangLab/cp40"
+    ],
+    "credit": {
+      "PDBe · 7B4T": "https://www.ebi.ac.uk/pdbe/entry/pdb/7b4t"
+    }
+  },
+  {
+    "id": "6a3a504f76be",
+    "date": "2026-12-09",
+    "title": "Gene therapy improves phenotypes in a SHANK3 marmoset model of autism",
+    "source": "Nature",
+    "tags": [
+      "Gene therapy"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11397-4.pdf",
+    "links": [
+      "https://github.com/williammenegas/Shank3_Gene_Therapy_2026"
+    ]
+  },
+  {
+    "id": "ec169b084a00",
+    "date": "2026-12-09",
+    "title": "Phosphatidylethanolamine lipids secreted by CD8+ T cells mediate cytotoxic immunity",
+    "source": "Nature",
+    "tags": [
+      "Immunology"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11400-y.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41586-026-11400-y"
+    ]
+  },
+  {
+    "id": "846ce5f794d6",
+    "date": "2026-12-08",
+    "title": "Aptamers without SELEX: De novo design from protein structure in hours",
+    "source": "Molecular Therapy Nucleic Acids",
+    "tags": [
+      "DNA",
+      "RNA",
+      "De novo",
+      "Design",
+      "Binder"
+    ],
+    "url": "https://doi.org/10.1016/j.omtn.2026.103133",
+    "links": []
+  },
+  {
+    "id": "f2e517411280",
+    "date": "2026-12-08",
+    "title": "Zero-shot de novo design of covalent protein binders",
+    "source": "bioRxiv",
+    "tags": [
+      "Binder",
+      "Design"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.03.771211v1.full.pdf",
+    "links": [
+      "https://www.biorxiv.org/content/10.64898/2026.12.03.771211v1"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "20329768ba89",
+    "date": "2026-12-07",
+    "title": "Benchmarking MSA pairing for protein–protein complex structure prediction reveals a depth-over-pairing principle for AlphaFold3",
+    "source": "Jianyi Yang, Nature Structural & Molecular Biology",
+    "tags": [
+      "Protein",
+      "Structure",
+      "Benchmark",
+      "MSA"
+    ],
+    "url": "https://www.nature.com/articles/s41594-026-01951-z.pdf",
+    "links": [
+      "https://yanglab.qd.sdu.edu.cn/MSApair/"
+    ]
+  },
+  {
+    "id": "1132a687f33e",
+    "date": "2026-12-07",
+    "title": "RFDpoly",
+    "source": "David Baker, Nature Methods",
+    "tags": [
+      "RNA",
+      "Protein",
+      "Design",
+      "De novo",
+      "David Baker"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03340-2.pdf",
+    "links": [
+      "https://github.com/RosettaCommons/RFDpoly"
+    ]
+  },
+  {
+    "id": "bae65b08ba4e",
+    "date": "2026-12-07",
+    "title": "NA-MPNN",
+    "source": "David Baker, Nature Methods",
+    "tags": [
+      "RNA",
+      "DNA",
+      "Design",
+      "David Baker"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03313-5.pdf",
+    "links": [
+      "https://github.com/baker-laboratory/NA-MPNN"
+    ]
+  },
+  {
+    "id": "34bbf2cec63b",
+    "date": "2026-12-07",
+    "title": "Computational biology for plant immunity: from structure prediction and protein-protein interactions to bioengineered disease resistance",
+    "source": "New Phytologist",
+    "tags": [
+      "Protein",
+      "Design",
+      "AI",
+      "Review"
+    ],
+    "url": "https://doi.org/10.1111/nph.71772",
+    "links": [],
+    "cover": "typography"
+  },
+  {
+    "id": "df2f590483fc",
+    "date": "2026-12-07",
+    "title": "AI agents for biology",
+    "source": "Nature Methods",
+    "tags": [
+      "Agent",
+      "AI"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03418-x.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41592-026-03418-x"
+    ]
+  },
+  {
+    "id": "3f27c8a423b0",
+    "date": "2026-12-07",
+    "title": "0p",
+    "source": "bioRxiv",
+    "tags": [
+      "Protein",
+      "Structure"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.03.771265v1.full.pdf",
+    "links": [
+      "https://github.com/ronboger/zerop"
+    ]
+  },
+  {
+    "id": "9c53ec6b10a5",
+    "date": "2026-12-06",
+    "title": "Powering next-generation synthetic biology by de novo protein design",
+    "source": "Nature Communications",
+    "tags": [
+      "Review",
+      "Synthetic biology",
+      "Protein",
+      "Design"
+    ],
+    "url": "https://www.nature.com/articles/s41467-026-80023-8.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41467-026-80023-8"
+    ]
+  },
+  {
+    "id": "f13932a2cc6d",
+    "date": "2026-12-05",
+    "title": "AI4Sci-Bench",
+    "source": "Scale Labs",
+    "tags": [
+      "Benchmark",
+      "Agent"
+    ],
+    "url": "https://github.com/scaleapi/ai4sci-benchmark-public#readme-ov-file",
+    "links": [
+      "https://github.com/scaleapi/ai4sci-benchmark-public"
+    ]
+  },
+  {
+    "id": "be2c0f505e22",
+    "date": "2026-12-05",
+    "title": "AI agent-based discovery of antimicrobial peptides against multidrug-resistant gram-negative bacterial infection",
+    "source": "European Journal of Medicinal Chemistry",
+    "tags": [
+      "Peptide",
+      "Design",
+      "AI",
+      "De novo",
+      "Health"
+    ],
+    "url": "https://doi.org/10.1016/j.ejmech.2026.119279",
+    "links": []
+  },
+  {
+    "id": "da97e85b4c9d",
+    "date": "2026-12-05",
+    "title": "SimpleFold2",
+    "source": "Apple",
+    "tags": [
+      "AI",
+      "Protein",
+      "Folding",
+      "RNA",
+      "DNA"
+    ],
+    "url": "https://arxiv.org/pdf/2612.08478",
+    "links": [
+      "https://github.com/apple-aiml-research/ml-simplefold"
+    ]
+  },
+  {
+    "id": "a2065d8adc9d",
+    "date": "2026-12-04",
+    "title": "Method of the Year 2026: genome-scale cell perturbation",
+    "source": "Nature Methods",
+    "tags": [
+      "Cell",
+      "AIVC"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03414-1.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41592-026-03414-1"
+    ]
+  },
+  {
+    "id": "16067872222b",
+    "date": "2026-12-04",
+    "title": "Virtual cells need causal data worlds to explore",
+    "source": "Nature Methods",
+    "tags": [
+      "Cell",
+      "AIVC"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03356-8.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41592-026-03356-8"
+    ]
+  },
+  {
+    "id": "8418431e0575",
+    "date": "2026-12-04",
+    "title": "Simulating the cell: from prediction to planning",
+    "source": "Nature Methods",
+    "tags": [
+      "Cell",
+      "AIVC"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03359-5",
+    "links": []
+  },
+  {
+    "id": "f3b7e7861fe4",
+    "date": "2026-12-04",
+    "title": "MutaBench — General-purpose language models predict variant effects across molecular systems",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark",
+      "LLM",
+      "Protein",
+      "RNA",
+      "Small molecule"
+    ],
+    "url": "https://arxiv.org/abs/2612.07874",
+    "links": [
+      "https://github.com/kevinhyj/MutaBench"
+    ]
+  },
+  {
+    "id": "29ccd17c3778",
+    "date": "2026-12-03",
+    "title": "MedGemma 2",
+    "source": "Google",
+    "tags": [
+      "AI",
+      "Health",
+      "Agent"
+    ],
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+    "links": [
+      "https://huggingface.co/collections/google/medgemma-2"
+    ]
+  },
+  {
+    "id": "d2d6a59ea709",
+    "date": "2026-12-03",
+    "title": "Engineered protein circuits for cancer therapy",
+    "source": "Science",
+    "tags": [
+      "Protein"
+    ],
+    "url": "https://www.science.org/doi/10.1126/science.ady7257",
+    "links": [
+      "https://github.com/labowitz/ras-circuits-2026"
+    ],
+    "credit": {
+      "Fig. 1B · Data": "https://github.com/labowitz/ras-circuits-2026/blob/main/figures/fig1/fig1B_data.csv"
+    },
+    "cover": "chart"
+  },
+  {
+    "id": "c2c24247ddff",
+    "date": "2026-12-03",
+    "title": "Dream-folding-bench",
+    "source": "Google",
+    "tags": [
+      "Benchmark",
+      "LLM",
+      "Folding"
+    ],
+    "url": "https://arxiv.org/pdf/2612.05675",
+    "links": [
+      "https://github.com/zhengkid/dream-folding-bench"
+    ]
+  },
+  {
+    "id": "f1d613cab9c2",
+    "date": "2026-12-03",
+    "title": "Nucleo",
+    "source": "Stanford University",
+    "tags": [
+      "RNA",
+      "Folding",
+      "AI"
+    ],
+    "url": "https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf",
+    "links": [
+      "https://github.com/RNA-Structure-AI-HHMI/nucleo"
+    ]
+  },
+  {
+    "id": "f88e2cf7df07",
+    "date": "2026-12-03",
+    "title": "AnewDesignBench: A Multi-Modality Agentic Benchmark for Therapeutic Molecular Design",
+    "source": "Anew Biotech",
+    "tags": [
+      "Benchmark",
+      "LLM",
+      "Design"
+    ],
+    "url": "https://anewbt.com/blog/anewdesignbench/",
+    "links": [
+      "https://huggingface.co/datasets/AnewLabs/AnewDesignBench"
+    ]
+  },
+  {
+    "id": "bf15efcd73e4",
+    "date": "2026-12-03",
+    "title": "X-Automate now runs with real-time intelligence",
+    "source": "Xaira",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.xaira.com/news/x-automate-now-runs-with-real-time-intelligence",
+    "links": []
+  },
+  {
+    "id": "01bc1466945a",
+    "date": "2026-12-02",
+    "title": "Towards large-scale genome editing",
+    "source": "Nature",
+    "tags": [
+      "DNA",
+      "Review"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11306-9.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41586-026-11306-9"
+    ]
+  },
+  {
+    "id": "1cc20409df4c",
+    "date": "2026-12-02",
+    "title": "BioBenchHard",
+    "source": "Benchmarks.bio",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "Biology"
+    ],
+    "url": "https://benchmarks.bio/biobenchhard",
+    "links": [],
+    "cover": "chart"
+  },
+  {
+    "id": "40a63f109ec8",
+    "date": "2026-12-02",
+    "title": "Coatl-1",
+    "source": "Recension",
+    "tags": [
+      "AI",
+      "RNA",
+      "DNA",
+      "Cell"
+    ],
+    "url": "https://recension.ai/posts/coatl-1",
+    "links": [
+      "https://huggingface.co/Recension/Coatl-1"
+    ]
+  },
+  {
+    "id": "c78a3d9641c8",
+    "date": "2026-12-02",
+    "title": "FrontierAI4S",
+    "source": "Openssi",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "AI4Science"
+    ],
+    "url": "https://openssi.dev/frontier-ai4s/",
+    "links": [
+      "https://github.com/openssi-dev/FrontierAI4S"
+    ]
+  },
+  {
+    "id": "7a119505e225",
+    "date": "2026-12-02",
+    "title": "PEINT",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Sequence generation",
+      "Function Prediction",
+      "Generative model"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11370-1.pdf",
+    "links": [
+      "https://github.com/songlab-cal/peint"
+    ]
+  },
+  {
+    "id": "81a8732f2b53",
+    "date": "2026-12-02",
+    "title": "PENNe",
+    "source": "arXiv",
+    "tags": [
+      "Protein"
+    ],
+    "url": "https://arxiv.org/pdf/2612.04288",
+    "links": [
+      "https://arxiv.org/abs/2612.04288"
+    ]
+  },
+  {
+    "id": "c66356e8d26c",
+    "date": "2026-12-02",
+    "title": "Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo",
+    "source": "Nature",
+    "tags": [
+      "CRISPR",
+      "DNA",
+      "Cell"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11360-3.pdf",
+    "links": [
+      "https://doi.org/10.24433/CO.2804235.v1"
+    ]
+  },
+  {
+    "id": "e926bfac3043",
+    "date": "2026-12-02",
+    "title": "phbind",
+    "source": "Fold9",
+    "tags": [
+      "Protein",
+      "Design",
+      "Binder",
+      "Benchmark"
+    ],
+    "url": "https://github.com/Fold9/phbind",
+    "links": []
+  },
+  {
+    "id": "fccbfde0290e",
+    "date": "2026-12-02",
+    "title": "Eleven clinical trials that will shape medicine in 2027",
+    "source": "Mike May, Nature Medicine",
+    "tags": [
+      "AI"
+    ],
+    "url": "https://www.nature.com/articles/s41591-026-04791-y",
+    "links": []
+  },
+  {
+    "id": "0b449d6eb34a",
+    "date": "2026-12-01",
+    "title": "OpenDDE v2",
+    "source": "Aureka",
+    "tags": [
+      "Protein",
+      "Folding",
+      "Design"
+    ],
+    "url": "https://github.com/aurekaresearch/OpenDDE/blob/main/assets/OpenDDE_v2.pdf",
+    "links": [
+      "https://github.com/aurekaresearch/OpenDDE"
+    ]
+  },
+  {
+    "id": "a965922a8802",
+    "date": "2026-12-01",
+    "title": "CellGemma",
+    "source": "Google",
+    "tags": [
+      "AI",
+      "Cell",
+      "AIVC"
+    ],
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "links": [
+      "https://huggingface.co/google/cellgemma-e4b"
+    ]
+  },
+  {
+    "id": "728a80c4934d",
+    "date": "2026-12-01",
+    "title": "HyBioBench",
+    "source": "Tencent",
+    "tags": [
+      "Agent",
+      "Benchmark",
+      "AI4Science"
+    ],
+    "url": "https://hy.tencent.com/research/hybiobench",
+    "links": [
+      "https://github.com/Tencent-Hunyuan/HyBioBench"
+    ]
+  },
+  {
+    "id": "d20bcf60a61b",
+    "date": "2026-12-01",
+    "title": "CodonFM",
+    "source": "Nvidia",
+    "tags": [
+      "AI",
+      "GLM",
+      "RNA"
+    ],
+    "url": "https://github.com/NVIDIA-BioNeMo/CodonFM",
+    "links": []
+  },
+  {
+    "id": "1e7e56960042",
+    "date": "2026-12-01",
+    "title": "Profluent Design Studio",
+    "source": "Profluent",
+    "tags": [
+      "Protein",
+      "Optimization",
+      "Agent"
+    ],
+    "url": "https://cdn.prod.website-files.com/6769c2fceb550649b2f37b30/6b0ee132f020fb094024f339_Profluent%20-%20Learning%20to%20optimize%20proteins%20from%20one%20round%20of%20experimental%20feedback_compressed.pdf",
+    "links": []
+  },
+  {
+    "id": "63dc9d3c616d",
+    "date": "2026-12-01",
+    "title": "AI-designed molecules look impressive. How often do they work?",
+    "source": "Nature",
+    "tags": [
+      "Design"
+    ],
+    "url": "https://www.nature.com/articles/d41586-026-03887-2",
+    "links": []
+  },
+  {
+    "id": "dfa68ef98f78",
+    "date": "2026-12-01",
+    "title": "Accelerating open-source biomolecular models with Claude",
+    "source": "Anthropic, bioRxiv",
+    "tags": [
+      "AI",
+      "Protein",
+      "Structure prediction",
+      "Optimization"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v1.full.pdf",
+    "links": [
+      "https://github.com/anthropics/uplifting-biomolecular-modeling"
+    ]
+  },
+  {
+    "id": "d124ac47bed7",
+    "date": "2026-11-30",
+    "title": "Programmable control of BMP signaling with de novo receptor-specific modules",
+    "source": "David Baker, bioRxiv",
+    "tags": [
+      "De novo",
+      "Protein",
+      "Design"
+    ],
+    "url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/30/2026.11.27.764410.full.pdf",
+    "links": [
+      "https://www.biorxiv.org/content/10.64898/2026.11.27.764410v1"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "f0aaaba87187",
+    "date": "2026-11-30",
+    "title": "IterFold-v0.8",
+    "source": "IterMIX-Labs",
+    "tags": [
+      "Folding"
+    ],
+    "url": "https://github.com/IterMIX-Labs/IterFold",
+    "links": []
+  },
+  {
+    "id": "c3216609f839",
+    "date": "2026-11-30",
+    "title": "INTERACT-Med",
+    "source": "Scale Labs",
+    "tags": [
+      "Benchmark",
+      "Agent",
+      "Health"
+    ],
+    "url": "https://arxiv.org/pdf/2612.00262",
+    "links": [
+      "https://labs.scale.com/blog/interact-med"
+    ]
+  },
+  {
+    "id": "f488504db498",
+    "date": "2026-11-27",
+    "title": "ProDiT",
+    "source": "Nature Machine Intelligence",
+    "tags": [
+      "Protein",
+      "Design",
+      "De novo",
+      "AI"
+    ],
+    "url": "https://www.nature.com/articles/s42256-026-01329-2",
+    "links": []
+  },
+  {
+    "id": "702d479bdb3d",
+    "date": "2026-11-25",
+    "title": "4% of the Time, it Works Every Time: Results from the Atlas VHH De Novo Design Benchmark",
+    "source": "A-Alpha Bio",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://aalphabio.substack.com/p/4-of-the-time-it-works-every-time",
+    "links": [
+      "https://aalphabio.substack.com/"
+    ]
+  },
+  {
+    "id": "d0c13aab2f55",
+    "date": "2026-11-24",
+    "title": "GPT-6 protein design",
+    "source": "OpenAI",
+    "tags": [
+      "Protein",
+      "Design"
+    ],
+    "url": "https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf",
+    "links": [
+      "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+    ]
+  },
+  {
+    "id": "8b7a05aa40e5",
+    "date": "2026-11-24",
+    "title": "FrontierDrugBench: Benchmarking Intrinsic LLM Capabilities Across Drug Discovery and Development",
+    "source": "Lingang Laboratory AI",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://github.com/LG-FrontierAI/FrontierDrugBench/blob/main/docs/FrontierDrugBench.pdf",
+    "links": [
+      "https://github.com/LG-FrontierAI/FrontierDrugBench"
+    ]
+  },
+  {
+    "id": "e77e7a86ae11",
+    "date": "2026-11-24",
+    "title": "Watch out, AlphaFold: Claude’s and ChatGPT’s new biology skills wow scientists",
+    "source": "Nature",
+    "tags": [
+      "AI4Science"
+    ],
+    "url": "https://www.nature.com/articles/d41586-026-03836-z",
+    "links": []
+  },
+  {
+    "id": "b4eddb3b6b80",
+    "date": "2026-11-24",
+    "title": "BioReason-Pro 2",
+    "source": "Nvidia, Goodfire, Arc Institute",
+    "tags": [
+      "Protein",
+      "LLM",
+      "Function Prediction"
+    ],
+    "url": "https://www.goodfire.com/research/building-stronger-biological-reasoning-models/",
+    "links": [
+      "https://github.com/NVIDIA-BioNeMo/BioReason-Pro-2"
+    ]
+  },
+  {
+    "id": "6be04dda8749",
+    "date": "2026-11-23",
+    "title": "Trace2Fold: Zero-Tool 3D Inverse Folding Benchmark",
+    "source": "jvogan",
+    "tags": [
+      "Benchmark",
+      "Protein"
+    ],
+    "url": "https://github.com/jvogan/trace2fold",
+    "links": []
+  },
+  {
+    "id": "4b34a2f87361",
+    "date": "2026-11-22",
+    "title": "RumiFold",
+    "source": "arXiv",
+    "tags": [
+      "LLM",
+      "Protein",
+      "Folding"
+    ],
+    "url": "https://arxiv.org/pdf/2611.29444",
+    "links": [
+      "https://github.com/kevinlu4588/RumiFold"
+    ]
+  },
+  {
+    "id": "eed3363f3cf9",
+    "date": "2026-11-20",
+    "title": "Introducing MedChemBench",
+    "source": "OpenAI",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://openai.com/index/introducing-medchembench/",
+    "links": []
+  },
+  {
+    "id": "85d2d9e09cf4",
+    "date": "2026-11-20",
+    "title": "BioEmu2",
+    "source": "Microsoft Research",
+    "tags": [
+      "Protein",
+      "Folding",
+      "Dynamics"
+    ],
+    "url": "https://arxiv.org/pdf/2611.27924",
+    "links": [
+      "https://github.com/microsoft/bioemu2"
+    ]
+  },
+  {
+    "id": "73e4a7c3cc78",
+    "date": "2026-11-15",
+    "title": "Reasoning in the loop: antibody lead optimization by probing mechanism and measurement",
+    "source": "arXiv",
+    "tags": [
+      "Optimization"
+    ],
+    "url": "https://arxiv.org/pdf/2611.19812",
+    "links": [
+      "https://arxiv.org/abs/2611.19812"
+    ]
+  },
+  {
+    "id": "caccac84479d",
+    "date": "2026-11-15",
+    "title": "RFD4-Proteina",
+    "source": "bioRxiv",
+    "tags": [
+      "Design"
+    ],
+    "url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/15/2026.11.12.766037.full.pdf",
+    "links": [
+      "https://github.com/RosettaCommons/RFD4-Proteina"
+    ]
+  },
+  {
+    "id": "c535fb7c843c",
+    "date": "2026-11-11",
+    "title": "AlphaGenome 2",
+    "source": "Google",
+    "tags": [
+      "AI",
+      "DNA",
+      "Cell"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765857",
+    "links": [
+      "https://github.com/google-deepmind/alphagenome"
+    ]
+  },
+  {
+    "id": "b160ccae3ea5",
+    "date": "2026-11-11",
+    "title": "Towards a best-in-class IgE disruptor for food allergy with Claude-enabled antibody design",
+    "source": "bioRxiv",
+    "tags": [
+      "Protein"
+    ],
+    "url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/11/2026.11.09.765431.full.pdf",
+    "links": [
+      "https://www.biorxiv.org/content/10.64898/2026.11.09.765431v1"
+    ]
+  },
+  {
+    "id": "b5761e459d31",
+    "date": "2026-11-10",
+    "title": "Tetra-1",
+    "source": "SimpleX",
+    "tags": [
+      "AI",
+      "Folding",
+      "Protein"
+    ],
+    "url": "https://simplexfoundry.com/tetra-1/",
+    "links": []
+  },
+  {
+    "id": "8f57e53843cd",
+    "date": "2026-11-09",
+    "title": "A Survey of AI Virtual Cells: Representation Learning, Perturbation Prediction, and Intervention Design",
+    "source": "Preprints.org",
+    "tags": [
+      "Review",
+      "Cell",
+      "AIVC"
+    ],
+    "url": "https://doi.org/10.20944/preprints202611.0779.v1",
+    "links": [
+      "https://github.com/ttruan2426-dot/Awesome-Single-Cell-Perturbation-Prediction"
+    ]
+  },
+  {
+    "id": "5efd8bb250e7",
+    "date": "2026-11-04",
+    "title": "In vivo CAR-T double knockout screen maps synergistic antitumour gene pairs",
+    "source": "Nature",
+    "tags": [
+      "Cell"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-10956-z.pdf",
+    "links": [
+      "https://github.com/Prenauer/DKO-CAR-T"
+    ]
+  },
+  {
+    "id": "2ef1dcdf3c44",
+    "date": "2026-10-27",
+    "title": "Early progress on accelerating drug development with Claude",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science"
+    ],
+    "url": "https://www.anthropic.com/research/early-progress-drug-development",
+    "links": []
+  },
+  {
+    "id": "28a4933c5932",
+    "date": "2026-10-22",
+    "title": "Open call for guest investigators in the life sciences",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science"
+    ],
+    "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
+    "links": []
+  },
+  {
+    "id": "61ac5c4d175a",
+    "date": "2026-10-22",
+    "title": "The Virtual Biotech",
+    "source": "Science",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.science.org/doi/pdf/10.1126/science.aeg6779",
+    "links": [
+      "https://doi.org/10.1126/science.aeg6779"
+    ]
+  },
+  {
+    "id": "6615e8f450d2",
+    "date": "2026-10-21",
+    "title": "Pinal",
+    "source": "Nature",
+    "tags": [
+      "Design"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11205-z.pdf",
+    "links": [
+      "https://github.com/westlake-repl/Denovo-Pinal"
+    ]
+  },
+  {
+    "id": "1a8f1f76d652",
+    "date": "2026-10-20",
+    "title": "How Claude designed protein binders against scorpion neurotoxins",
+    "source": "Anthropic",
+    "tags": [
+      "Protein"
+    ],
+    "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
+    "links": [
+      "https://www.anthropic.com/news/life-sciences-verification-program"
+    ]
+  },
+  {
+    "id": "033335785c29",
+    "date": "2026-10-20",
+    "title": "Chaperone",
+    "source": "David Baker, bioRxiv",
+    "tags": [
+      "Agent",
+      "Protein",
+      "Design",
+      "David Baker"
+    ],
+    "url": "https://europepmc.org/api/getPdf?pmcid=PMC13738521",
+    "links": [
+      "https://github.com/RosettaCommons/chaperone"
+    ]
+  },
+  {
+    "id": "af1e3fec4d46",
+    "date": "2026-10-14",
+    "title": "De novo cysteine proteases",
+    "source": "Nature, David Baker",
+    "tags": [
+      "Protein",
+      "Design",
+      "De novo"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11143-w",
+    "links": []
+  },
+  {
+    "id": "eadcb63602b4",
+    "date": "2026-10-14",
+    "title": "Computational metalloproteases",
+    "source": "Nature, David Baker",
+    "tags": [
+      "Protein",
+      "Design",
+      "De novo"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11167-2",
+    "links": []
+  },
+  {
+    "id": "26ff920e319a",
+    "date": "2026-10-14",
+    "title": "De novo design of cysteine proteases",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Design"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-11143-w.pdf",
+    "links": [
+      "https://github.com/hojaec/Cysteine-protease-data-analysis"
+    ]
+  },
+  {
+    "id": "7a00d7b5fba0",
+    "date": "2026-10-09",
+    "title": "Prompteina",
+    "source": "David Baker",
+    "tags": [
+      "QWen"
+    ],
+    "url": "https://arxiv.org/pdf/2610.13917",
+    "links": [
+      "https://github.com/jleechung/prompteina"
+    ]
+  },
+  {
+    "id": "a812ca0be2d4",
+    "date": "2026-09-28",
+    "title": "Bigger than CRISPR? A guide to the latest genome editors",
+    "source": "Nature",
+    "tags": [
+      "CRISPR",
+      "DNA",
+      "News"
+    ],
+    "url": "https://www.nature.com/articles/d41586-026-02964-w",
+    "links": []
+  },
+  {
+    "id": "68456db61d14",
+    "date": "2026-09-24",
+    "title": "CPFlow",
+    "source": "NeurIPS 2026",
+    "tags": [
+      "Peptide",
+      "Design"
+    ],
+    "url": "https://neurips.cc/virtual/2026/poster/152521",
+    "links": []
+  },
+  {
+    "id": "147e98f4a515",
+    "date": "2026-09-24",
+    "title": "PFArena: Benchmarking Language Models for Protein Modification",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark",
+      "Protein",
+      "LLM",
+      "Agent",
+      "Optimization"
+    ],
+    "url": "https://arxiv.org/pdf/2609.28921",
+    "links": [
+      "https://github.com/AMix-Bio/PFArena"
+    ]
+  },
+  {
+    "id": "5e6db9bce975",
+    "date": "2026-09-17",
+    "title": "How Claude is uplifting biomolecular modeling",
+    "source": "Anthropic",
+    "tags": [
+      "Folding"
+    ],
+    "url": "https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf",
+    "links": [
+      "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling"
+    ]
+  },
+  {
+    "id": "47af66828faa",
+    "date": "2026-09-17",
+    "title": "Introducing the Life Sciences Verification Program",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science"
+    ],
+    "url": "https://www.anthropic.com/news/life-sciences-verification-program",
+    "links": []
+  },
+  {
+    "id": "0b865f90efd8",
+    "date": "2026-09-17",
+    "title": "MicroClaw",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.09.15.751723v1.full.pdf",
+    "links": [
+      "https://doi.org/10.64898/2026.09.15.751723"
+    ]
+  },
+  {
+    "id": "87a05fb74ef1",
+    "date": "2026-08-26",
+    "title": "BixBench3",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://arxiv.org/pdf/2608.25286",
+    "links": [
+      "https://github.com/EdisonScientific/BixBench3"
+    ]
+  },
+  {
+    "id": "a318994dee92",
+    "date": "2026-08-20",
+    "title": "Biomni",
+    "source": "Science",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.science.org/doi/pdf/10.1126/science.adz4351",
+    "links": [
+      "https://doi.org/10.1126/science.adz4351"
+    ]
+  },
+  {
+    "id": "8307744041f9",
+    "date": "2026-08-18",
+    "title": "Claude accelerates protein design and analytical chemistry",
+    "source": "Anthropic",
+    "tags": [
+      "Design"
+    ],
+    "url": "https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf",
+    "links": [
+      "https://www.anthropic.com/research/Claude-accelerates-protein-design"
+    ]
+  },
+  {
+    "id": "195c076c5a27",
+    "date": "2026-08-16",
+    "title": "Drug Discovery Agent Skills",
+    "source": "K-Dense AI",
+    "tags": [
+      "Skills"
+    ],
+    "url": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+    "links": []
+  },
+  {
+    "id": "25485b52ca09",
+    "date": "2026-08-14",
+    "title": "ProteinDPO",
+    "source": "Nature Methods",
+    "tags": [
+      "Protein",
+      "Optimization",
+      "AI"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03137-3",
+    "links": []
+  },
+  {
+    "id": "8a4eb4563bd4",
+    "date": "2026-07-29",
+    "title": "ProteinGuide",
+    "source": "Nature Biotechnology",
+    "tags": [
+      "Protein",
+      "Design",
+      "Optimization",
+      "AI"
+    ],
+    "url": "https://www.nature.com/articles/s41587-026-03207-z",
+    "links": []
+  },
+  {
+    "id": "a1aba98ef334",
+    "date": "2026-07-29",
+    "title": "Raygun",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Design",
+      "Optimization",
+      "AI"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-10842-8",
+    "links": []
+  },
+  {
+    "id": "bac8f1fc35af",
+    "date": "2026-07-22",
+    "title": "AI-redesigned protein evolution",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Design",
+      "Optimization"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-10820-0",
+    "links": [],
+    "cover": "typography"
+  },
+  {
+    "id": "254db4107b72",
+    "date": "2026-06-24",
+    "title": "NISE",
+    "source": "Nature",
+    "tags": [
+      "Protein",
+      "Design",
+      "Binder",
+      "De novo"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-10670-w",
+    "links": []
+  },
+  {
+    "id": "3e4d0b0dcb0e",
+    "date": "2026-06-23",
+    "title": "Germinal",
+    "source": "Nature Biotechnology",
+    "tags": [
+      "Protein",
+      "Design",
+      "Binder"
+    ],
+    "url": "https://www.nature.com/articles/s41587-026-03187-0",
+    "links": []
+  },
+  {
+    "id": "e515fbcd9e39",
+    "date": "2026-06-08",
+    "title": "Paving the way for AI agents in biology",
+    "source": "Anthropic",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.anthropic.com/research/agents-in-biology",
+    "links": []
+  },
+  {
+    "id": "3c2597b98ee8",
+    "date": "2026-05-19",
+    "title": "Google DeepMind Science Skills",
+    "source": "Google",
+    "tags": [
+      "AI4Science",
+      "Skills"
+    ],
+    "url": "https://github.com/google-deepmind/science-skills/tree/main/skills",
+    "links": []
+  },
+  {
+    "id": "d2bd2897755f",
+    "date": "2026-05-19",
+    "title": "Co-Scientist",
+    "source": "Nature",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s41586-026-10644-y.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41586-026-10644-y"
+    ]
+  },
+  {
+    "id": "8e0ee5e00a2f",
+    "date": "2026-04-28",
+    "title": "Contemporary design of small-molecule kinase modulators: orthosteric, allosteric and induced-proximity strategies",
+    "source": "Nature Reviews Drug Discovery",
+    "tags": [
+      "Review",
+      "Kinase"
+    ],
+    "url": "https://www.nature.com/articles/s41573-026-01411-9.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41573-026-01411-9"
+    ]
+  },
+  {
+    "id": "6e12ab6eb4c9",
+    "date": "2026-03-27",
+    "title": "Can AI Scientist Agents Learn from Lab-in-the-Loop Feedback? Evidence from Iterative Perturbation Discovery",
+    "source": "arXiv",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://arxiv.org/pdf/2603.26177",
+    "links": [
+      "https://arxiv.org/abs/2603.26177"
+    ]
+  },
+  {
+    "id": "0946058fb963",
+    "date": "2026-03-17",
+    "title": "CellVoyager",
+    "source": "Nature Methods",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s41592-026-03029-6.pdf",
+    "links": [
+      "https://github.com/zou-group/CellVoyager"
+    ]
+  },
+  {
+    "id": "7514485dccae",
+    "date": "2026-02-28",
+    "title": "Eubiota",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.02.27.708412v1.full.pdf",
+    "links": [
+      "https://doi.org/10.64898/2026.02.27.708412"
+    ]
+  },
+  {
+    "id": "9d8f6fac560f",
+    "date": "2026-02-24",
+    "title": "Agentic AI and the rise of in silico team science in biomedical research",
+    "source": "Nature Biotechnology",
+    "tags": [
+      "Review"
+    ],
+    "url": "https://www.nature.com/articles/s41587-026-03035-1.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41587-026-03035-1"
+    ]
+  },
+  {
+    "id": "ec769ba64b8e",
+    "date": "2026-02-21",
+    "title": "Computational Chemistry Agent Skills",
+    "source": "jinzhezenggroup",
+    "tags": [
+      "Skills"
+    ],
+    "url": "https://pubs.acs.org/jctcce/article-pdf/22/12/5919/65190648/acs.jctc.6c00622.pdf",
+    "links": [
+      "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills"
+    ]
+  },
+  {
+    "id": "3af1bbd607c0",
+    "date": "2026-02-10",
+    "title": "STRAND",
+    "source": "NeurIPS 2026",
+    "tags": [
+      "Cell",
+      "DNA",
+      "AIVC"
+    ],
+    "url": "https://arxiv.org/pdf/2602.10156",
+    "links": [
+      "https://github.com/mims-harvard/STRAND"
+    ]
+  },
+  {
+    "id": "4642722c7ede",
+    "date": "2026-01-28",
+    "title": "Artificial Intelligence in Medicine II",
+    "source": "Harvard Medical School",
+    "tags": [
+      "AI",
+      "Health"
+    ],
+    "url": "https://zitniklab.hms.harvard.edu/AIM2/",
+    "links": [
+      "https://zitniklab.hms.harvard.edu/AIM2/syllabus/"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "248bd032d0fe",
+    "date": "2026-01-15",
+    "title": "How scientists use Claude to accelerate research",
+    "source": "Anthropic",
+    "tags": [
+      "AI4Science"
+    ],
+    "url": "https://www.anthropic.com/research/accelerating-scientific-research",
+    "links": []
+  },
+  {
+    "id": "61001647b24f",
+    "date": "2026-01-11",
+    "title": "Advancing Claude in healthcare and the life sciences",
+    "source": "Anthropic",
+    "tags": [
+      "Health"
+    ],
+    "url": "https://www.anthropic.com/news/healthcare-life-sciences",
+    "links": []
+  },
+  {
+    "id": "3fc6cbb435e8",
+    "date": "2025-11-11",
+    "title": "TEM Agent",
+    "source": "arXiv",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://arxiv.org/pdf/2511.08819",
+    "links": [
+      "https://arxiv.org/abs/2511.08819"
+    ]
+  },
+  {
+    "id": "806689fb1cb8",
+    "date": "2025-10-20",
+    "title": "Claude for Life Sciences",
+    "source": "Anthropic",
+    "tags": [
+      "Biology"
+    ],
+    "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+    "links": []
+  },
+  {
+    "id": "640ff7ee187e",
+    "date": "2025-07-30",
+    "title": "CRISPR-GPT",
+    "source": "Nature Biomedical Engineering",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s41551-025-01463-z.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41551-025-01463-z"
+    ]
+  },
+  {
+    "id": "5b918923b57f",
+    "date": "2025-07-29",
+    "title": "Virtual Lab",
+    "source": "Nature",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s41586-025-09442-9.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41586-025-09442-9"
+    ]
+  },
+  {
+    "id": "6b2e7343b27d",
+    "date": "2025-06-06",
+    "title": "Development and validation of an autonomous artificial intelligence agent for clinical decision-making in oncology",
+    "source": "Nature Cancer",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s43018-025-00991-6.pdf",
+    "links": [
+      "https://github.com/Dyke-F/LLM_RAG_Agent"
+    ]
+  },
+  {
+    "id": "1c5d1d42ab21",
+    "date": "2025-05-01",
+    "title": "OpenComplex2",
+    "source": "bioRxiv",
+    "tags": [
+      "Protein",
+      "Structure prediction",
+      "Small molecule"
+    ],
+    "url": "https://www.biorxiv.org/content/10.1101/2025.05.01.651643v2",
+    "links": [
+      "https://github.com/ocx-lab/OpenComplex2"
+    ]
+  },
+  {
+    "id": "36bbf028b8fc",
+    "date": "2025-04-03",
+    "title": "xTrimoPGLM",
+    "source": "Nature Methods",
+    "tags": [
+      "Protein",
+      "LLM"
+    ],
+    "url": "https://www.nature.com/articles/s41592-025-02636-z",
+    "links": []
+  },
+  {
+    "id": "b3cde9b1063e",
+    "date": "2025-02-28",
+    "title": "BixBench",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://arxiv.org/pdf/2503.00096",
+    "links": [
+      "https://github.com/Future-House/BixBench"
+    ]
+  },
+  {
+    "id": "392576e9a95f",
+    "date": "2025-02-12",
+    "title": "SpikeAgent",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.biorxiv.org/content/10.1101/2025.02.11.637754v1.full.pdf",
+    "links": [
+      "https://doi.org/10.1101/2025.02.11.637754"
+    ]
+  },
+  {
+    "id": "3d0fab492999",
+    "date": "2025-01-24",
+    "title": "MedAgentBench",
+    "source": "arXiv",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://arxiv.org/pdf/2501.14654",
+    "links": [
+      "https://github.com/stanfordmlgroup/MedAgentBench"
+    ]
+  },
+  {
+    "id": "88a284501196",
+    "date": "2024-11-18",
+    "title": "TrialGPT",
+    "source": "Nature Communications",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s41467-024-53081-z.pdf",
+    "links": [
+      "https://github.com/ncbi-nlp/TrialGPT"
+    ]
+  },
+  {
+    "id": "0e094412f241",
+    "date": "2024-10-01",
+    "title": "Empowering biomedical discovery with AI agents",
+    "source": "Cell",
+    "tags": [
+      "Review"
+    ],
+    "url": "https://doi.org/10.1016/j.cell.2024.09.022",
+    "links": []
+  },
+  {
+    "id": "6c51e9e86c3f",
+    "date": "2024-06-10",
+    "title": "Omega",
+    "source": "Nature Methods",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.nature.com/articles/s41592-024-02310-w.pdf",
+    "links": [
+      "https://github.com/royerlab/napari-chatgpt"
+    ]
+  },
+  {
+    "id": "d1c08c981ceb",
+    "date": "2024-05-27",
+    "title": "BioDiscoveryAgent",
+    "source": "ICLR",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://arxiv.org/pdf/2405.17631",
+    "links": [
+      "https://arxiv.org/abs/2405.17631"
+    ]
+  },
+  {
+    "id": "1b6e4c6a7b87",
+    "date": "2024-05-15",
+    "title": "CellAgent",
+    "source": "bioRxiv",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://www.biorxiv.org/content/10.1101/2024.05.13.593861v1.full.pdf",
+    "links": [
+      "https://doi.org/10.1101/2024.05.13.593861"
+    ]
+  },
+  {
+    "id": "cc4d508062bf",
+    "date": "2023-09-07",
+    "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+    "source": "Scientific Reports",
+    "tags": [
+      "Evaluation"
+    ],
+    "url": "https://www.nature.com/articles/s41598-023-41032-5.pdf",
+    "links": [
+      "https://www.nature.com/articles/s41598-023-41032-5"
+    ]
+  },
+  {
+    "id": "a4ce168bcd70",
+    "date": "2022-10-06",
+    "title": "ReAct",
+    "source": "ICLR",
+    "tags": [
+      "Agent"
+    ],
+    "url": "https://arxiv.org/pdf/2210.03629",
+    "links": [
+      "https://github.com/ysymyth/ReAct"
+    ]
+  },
+  {
+    "id": "30218e21b283",
+    "date": "2022-03-07",
+    "title": "Dual use of artificial-intelligence-powered drug discovery",
+    "source": "Nature Machine Intelligence",
+    "tags": [
+      "Perspective"
+    ],
+    "url": "https://www.nature.com/articles/s42256-022-00465-9.pdf",
+    "links": [
+      "https://www.nature.com/articles/s42256-022-00465-9"
+    ],
+    "cover": "typography"
+  },
+  {
+    "id": "15caed54662e",
+    "date": "2019-05-21",
+    "title": "PatcherBot",
+    "source": "Journal of Neural Engineering",
+    "tags": [
+      "Automation"
+    ],
+    "url": "https://iopscience.iop.org/article/10.1088/1741-2552/ab1834/pdf",
+    "links": [
+      "https://doi.org/10.1088/1741-2552/ab1834"
+    ]
+  }
+]

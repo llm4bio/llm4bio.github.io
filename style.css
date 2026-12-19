@@ -78,7 +78,7 @@ header {
   align-items: center;
 }
 .bar { height: var(--bar); font-size: .94rem; font-weight: 460; }
-.brand { font-size: 1.3rem; letter-spacing: -.025em; font-weight: 580; }
+.brand { font-size: 1.3rem; letter-spacing: -.025em; font-weight: 580; white-space: nowrap; }
 nav { height: 100%; gap: 28px; margin-left: 46px; color: var(--muted); }
 nav a { display: grid; align-items: center; height: 100%; position: relative; }
 nav a[aria-current] { color: var(--heading); font-weight: 550; }
@@ -176,7 +176,7 @@ article button:hover .ellipsis { color: var(--accent); }
 }
 .paper-meta { column-gap: 16px; margin-top: 8px; }
 cite { font-size: .92rem; font-style: normal; color: var(--accent); font-weight: 480; }
-.tags span {
+.tags :is(span, .tag) {
   color: oklch(44% .11 var(--hue));
   background: oklch(95% .029 var(--hue));
   border-radius: 6px;
@@ -185,7 +185,7 @@ cite { font-size: .92rem; font-style: normal; color: var(--accent); font-weight:
   font-weight: 500;
   line-height: 1.4;
 }
-[data-theme="dark"] .tags span {
+[data-theme="dark"] .tags :is(span, .tag) {
   color: oklch(83% .092 var(--hue));
   background: oklch(30% .055 var(--hue));
 }
@@ -232,12 +232,12 @@ footer a { gap: 5px; }
   time { font-size: .92rem; display: block; margin-bottom: 5px; }
   h3 { font-size: 1.13rem; }
   article p { margin-right: 0; font-size: .92rem; }
-  .tags span { font-size: .76rem; padding-inline: 7px; }
+  .tags :is(span, .tag) { font-size: .76rem; padding-inline: 7px; }
   footer { margin-top: 38px; }
 }
 @media (max-width: 500px) {
   nav a:first-child { display: none; }
-  nav { margin-left: 24px; }
+  nav { gap: 15px; margin-left: 20px; }
   .affiliation svg { display: none; }
   .links a { font-size: .875rem; padding-inline: 8px; gap: 5px; }
   .links svg { width: 16px; height: 16px; }
@@ -252,7 +252,9 @@ footer a { gap: 5px; }
   .section-bar { gap: 6px; }
   h2, h2:lang(zh) { font-size: 1.35rem; }
   .views button { padding-inline: 7px; }
-  nav { margin-left: 16px; }
+  nav { font-size: .82rem; margin-left: 12px; gap: 10px; }
+  .tools button { min-width: 32px; }
+  #language { font-size: .82rem; padding-inline: 5px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
