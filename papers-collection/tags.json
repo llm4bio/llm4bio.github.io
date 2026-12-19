@@ -15,6 +15,9 @@
   ],
   "a2ed79bf1588": [
     "Protein",
-    "Folding"
+    "Folding",
+    "Affinity",
+    "Pocket",
+    "Ligand"
   ]
 }
