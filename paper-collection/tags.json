@@ -201,6 +201,6 @@
     "Benchmark",
     "LLM",
     "Protein",
-    "Small molecule"
+    "Mutation"
   ]
 }
