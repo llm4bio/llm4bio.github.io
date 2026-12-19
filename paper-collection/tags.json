@@ -339,5 +339,10 @@
     "Design",
     "LLM",
     "OpenAI"
+  ],
+  "8b7a05aa40e5": [
+    "Benchmark",
+    "LLM",
+    "Drug"
   ]
 }
