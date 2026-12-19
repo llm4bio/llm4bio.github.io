@@ -356,6 +356,7 @@
   "6be04dda8749": [
     "Benchmark",
     "Protein",
-    "Inverse Folding"
+    "Inverse Folding",
+    "LLM"
   ]
 }
