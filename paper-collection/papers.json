@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "b3cde9b1063e",
-    "date": "2025-02-28",
-    "title": "BixBench",
-    "source": "arXiv",
-    "tags": [
-      "Benchmark"
-    ],
-    "url": "https://arxiv.org/pdf/2503.00096",
-    "links": [
-      "https://github.com/Future-House/BixBench"
-    ]
-  },
-  {
     "id": "392576e9a95f",
     "date": "2025-02-12",
     "title": "SpikeAgent",
