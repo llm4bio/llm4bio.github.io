@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "a4ce168bcd70",
-    "date": "2022-10-06",
-    "title": "ReAct",
-    "source": "ICLR",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://arxiv.org/pdf/2210.03629",
-    "links": [
-      "https://github.com/ysymyth/ReAct"
-    ]
-  },
-  {
     "id": "30218e21b283",
     "date": "2022-03-07",
     "title": "Dual use of artificial-intelligence-powered drug discovery",
