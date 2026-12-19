@@ -697,23 +697,6 @@
     ]
   },
   {
-    "id": "d2d6a59ea709",
-    "date": "2026-12-03",
-    "title": "Engineered protein circuits for cancer therapy",
-    "source": "Science",
-    "tags": [
-      "Protein"
-    ],
-    "url": "https://www.science.org/doi/10.1126/science.ady7257",
-    "links": [
-      "https://github.com/labowitz/ras-circuits-2026"
-    ],
-    "credit": {
-      "Fig. 1B · Data": "https://github.com/labowitz/ras-circuits-2026/blob/main/figures/fig1/fig1B_data.csv"
-    },
-    "cover": "chart"
-  },
-  {
     "id": "c2c24247ddff",
     "date": "2026-12-03",
     "title": "Dream-folding-bench",
