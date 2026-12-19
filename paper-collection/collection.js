@@ -221,7 +221,10 @@ function refresh() {
 }
 
 function filter() {
-  if (community) community.hidden = Boolean(year.value) && year.value !== community.dataset.year;
+  if (community) {
+    const matchesYear = !year.value || year.value === community.dataset.year;
+    community.hidden = selected.size > 0 || !matchesYear;
+  }
   const query = normalize(search.value);
   const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
   let count = 0;
