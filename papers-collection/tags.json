@@ -66,6 +66,7 @@
     "Benchmark",
     "Agent",
     "Peptide",
-    "Design"
+    "Design",
+    "LLM"
   ]
 }
