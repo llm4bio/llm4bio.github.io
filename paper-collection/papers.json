@@ -1577,18 +1577,6 @@
     ]
   },
   {
-    "id": "36bbf028b8fc",
-    "date": "2025-04-03",
-    "title": "xTrimoPGLM",
-    "source": "Nature Methods",
-    "tags": [
-      "Protein",
-      "LLM"
-    ],
-    "url": "https://www.nature.com/articles/s41592-025-02636-z",
-    "links": []
-  },
-  {
     "id": "b3cde9b1063e",
     "date": "2025-02-28",
     "title": "BixBench",
