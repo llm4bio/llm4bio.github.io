@@ -1553,19 +1553,6 @@
     "links": []
   },
   {
-    "id": "3fc6cbb435e8",
-    "date": "2025-11-11",
-    "title": "TEM Agent",
-    "source": "arXiv",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://arxiv.org/pdf/2511.08819",
-    "links": [
-      "https://arxiv.org/abs/2511.08819"
-    ]
-  },
-  {
     "id": "806689fb1cb8",
     "date": "2025-10-20",
     "title": "Claude for Life Sciences",
