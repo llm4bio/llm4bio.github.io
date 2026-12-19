@@ -1577,19 +1577,6 @@
     ]
   },
   {
-    "id": "6b2e7343b27d",
-    "date": "2025-06-06",
-    "title": "Development and validation of an autonomous artificial intelligence agent for clinical decision-making in oncology",
-    "source": "Nature Cancer",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://www.nature.com/articles/s43018-025-00991-6.pdf",
-    "links": [
-      "https://github.com/Dyke-F/LLM_RAG_Agent"
-    ]
-  },
-  {
     "id": "1c5d1d42ab21",
     "date": "2025-05-02",
     "title": "OpenComplex2",
