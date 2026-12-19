@@ -568,6 +568,7 @@
   "c55ac896ce09": [
     "LLM",
     "Google",
-    "Multimodal"
+    "Multimodal",
+    "RAG"
   ]
 }
