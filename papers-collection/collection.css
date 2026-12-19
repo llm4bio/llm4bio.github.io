@@ -10,17 +10,6 @@
   --elevation: 0 8px 26px #0004;
   --error: #ffa9a8;
 }
-#account {
-  border: 1px solid var(--line);
-  margin-left: 10px;
-  gap: 7px;
-  font-size: .89rem;
-  font-weight: 510;
-  height: 35px;
-  padding: 0 14px 0 11px;
-}
-#account svg { width: 17px; height: 17px; }
-#account.signed-in { color: var(--accent); border-color: var(--accent); }
 button:disabled { cursor: default; opacity: .58; }
 main { min-height: calc(100vh - 202px); }
 .heading, .heading-title, .toolbar, .query, .year-select, .filter-intro, #applied,
@@ -91,7 +80,7 @@ h1:lang(zh) { letter-spacing: -.01em; font-size: clamp(1.92rem, 3vw, 2.5rem); }
 #clear-tags, #reset, #add-tag { height: 30px; font-size: .9rem; color: var(--accent); padding: 0 11px; }
 #clear-tags:hover, #reset:hover, #add-tag:hover { background: var(--accent-soft); }
 #choices { gap: 9px 7px; }
-#choices .tag, #applied .tag, #paper-tags .tag { font-size: .87rem; padding: 5px 10px; }
+#choices .tag, #applied .tag, #paper-tags .tag, #suggestions .tag { font-size: .87rem; padding: 5px 10px; }
 #applied { gap: 10px; flex-wrap: wrap; margin: -7px 0 24px; }
 #reset { margin-left: -5px; flex-shrink: 0; }
 #status, #empty { padding: 64px 0; text-align: center; font-size: 1.05rem; color: var(--muted); }
@@ -177,11 +166,11 @@ dialog {
 dialog::backdrop { background: #0e16267d; }
 .close { min-width: 34px; top: 16px; right: 16px; }
 .reading { padding: 23px 28px 28px; }
-#detail.editing #cover, #detail.editing #credit { display: none; }
+#detail.editing #cover, #detail.editing #credit, #detail.editing .resources { display: none; }
 #detail.editing .meta { margin-right: 45px; }
 #paper-title, #paper-title:lang(zh) { margin: 10px 0 15px; font-size: 1.5rem; font-weight: 550; line-height: 1.28; overflow-wrap: anywhere; }
-#credit a, #sign-in a { color: var(--accent); }
-#credit a:hover, #sign-in a:hover { text-decoration: underline; }
+#credit a { color: var(--accent); }
+#credit a:hover { text-decoration: underline; }
 .resources { flex-wrap: wrap; gap: 9px; margin-top: 22px; }
 .resources a, .primary {
   background: var(--ink);
@@ -197,19 +186,15 @@ dialog::backdrop { background: #0e16267d; }
 .resources a + a { background: none; color: var(--ink); border: 1px solid var(--line); }
 .resources a + a:hover { background: var(--subtle); }
 #credit:not(:empty) { margin: 19px 0 -6px; font-size: .81rem; color: var(--muted); }
-#sign-in { width: min(450px, calc(100% - 30px)); padding: 31px; font-size: .95rem; }
-#sign-in h2 { font-size: 1.56rem; margin-right: 36px; }
-#sign-in p:not(:empty) { margin-block: 12px; }
-#credentials { margin-top: 22px; }
-#credentials label { font-weight: 530; color: var(--ink); }
 dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-width: 0; height: 41px; border-radius: 10px; outline: 0; }
-#token { margin-top: 6px; }
-#sign-in .hint { color: var(--muted); font-size: .86rem; }
-#credentials .primary { width: 100%; margin-top: 19px; }
-#editor { margin: 18px 0 0; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+#editor { margin-top: 20px; }
 .edit-line { gap: 8px; }
-.edit-line button { flex-shrink: 0; }
-#editor-message:not(:empty), #auth-error { margin-top: 12px; color: var(--error); font-size: .9rem; }
+#add-tag { flex-shrink: 0; height: 40px; padding-inline: 16px; border: 1px solid var(--line); }
+#suggestions:not(:empty) { margin-top: 16px; max-height: min(230px, 31dvh); overflow: auto; gap: 8px; }
+#suggestions .tag::before { content: '+'; margin-right: 5px; }
+.edit-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 20px; }
+#cancel-edit { padding-inline: 16px; font-size: .93rem; }
+#editor-message:not(:empty) { margin-top: 12px; color: var(--error); font-size: .9rem; }
 #notice:not(:empty) {
   position: fixed;
   z-index: 3;
@@ -245,13 +230,10 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
 }
 @media (max-width: 700px) {
   :root { --width: calc(100% - 36px); }
-  #account { margin-left: 0; border: 0; padding: 0; }
-  #account span { display: none; }
-  #account svg { width: 20px; height: 20px; }
   #tag-menu { width: min(460px, calc(100vw - 36px)); }
   .query input, dialog input { font-size: 1rem; }
   .card-body { padding: 13px; }
-  .reading, #sign-in { padding: 22px; }
+  .reading { padding: 22px; }
   #paper-title, #paper-title:lang(zh) { font-size: 1.32rem; }
   .meta, .meta time { font-size: .79rem; }
 }
@@ -270,9 +252,8 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   .card h2, .card h2:lang(zh) { font-size: 1.13rem; }
   .card .tags .tag { font-size: .83rem; }
   .meta, .meta time { font-size: .85rem; }
-  .edit-line { flex-wrap: wrap; }
   #tag-input { flex: 1; }
-  #save-tags { width: 100%; margin-top: 5px; }
+  #save-tags { flex: 1; }
 }
 @media (max-width: 420px) {
   nav { gap: 10px; margin-left: 12px; font-size: .82rem; }

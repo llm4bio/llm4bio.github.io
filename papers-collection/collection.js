@@ -1,4 +1,4 @@
-import {connectOwner} from './tag-store.js';
+import {connectOwner} from './tag-store.js?v=3';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
@@ -7,8 +7,6 @@ const year = $('#year');
 const menu = $('#tag-menu');
 const toggle = $('#toggle-tags');
 const detail = $('#detail');
-const account = $('#account');
-const signIn = $('#sign-in');
 const editor = $('#editor');
 const input = $('#tag-input');
 const save = $('#save-tags');
@@ -100,17 +98,13 @@ function makeCard(paper, index) {
   const source = card.querySelector('.source');
   source.href = paper.url;
   source.textContent = paper.source;
-  card.querySelector('.edit').addEventListener('click', () => showPaper(paper));
+  card.querySelector('.edit').addEventListener('click', () => showPaper(paper, true));
   cards.set(paper, {card});
   grid.append(card);
 }
 
 function refresh() {
   const frequency = new Map();
-  account.querySelector('span').textContent = owner ? text('Sign out', '退出登录') : text('Sign in', '登录');
-  account.title = owner ? text('Sign out of llm4protein', '退出 llm4protein 账号') : text('Owner sign-in', '站主登录');
-  account.setAttribute('aria-label', account.title);
-  account.classList.toggle('signed-in', Boolean(owner));
   for (const paper of papers) {
     const entry = cards.get(paper);
     const {card} = entry;
@@ -214,13 +208,13 @@ function renderCredit(paper) {
   } else if (paper.cover === 'chart') credit.append(link(paper.url, paper.source));
 }
 
-function showPaper(paper) {
+function showPaper(paper, edit = false) {
   current = paper;
   draft = [...tagsOf(paper)];
   input.value = '';
   editMessage.textContent = '';
-  detail.classList.toggle('editing', Boolean(owner));
-  editor.hidden = !owner;
+  editor.hidden = !owner || !edit;
+  detail.classList.toggle('editing', !editor.hidden);
   $('#cover').src = cards.get(paper).card.querySelector('img').src;
   $('#paper-title').textContent = paper.title;
   $('#source').textContent = paper.source;
@@ -232,6 +226,7 @@ function showPaper(paper) {
   renderTags();
   detail.showModal();
   detail.scrollTop = 0;
+  if (!editor.hidden) input.focus({preventScroll: true});
 }
 
 function notify(message) {
@@ -242,14 +237,12 @@ function notify(message) {
 
 function renderTags() {
   const tags = $('#paper-tags');
-  if (!owner) {
+  if (editor.hidden) {
     tags.replaceChildren(...draft.map(filterButton));
     return;
   }
-  tags.replaceChildren(...draft.map(name => tagButton(name, removeTag, text('Remove ', '删除标签 '))));
-  const available = tagNames.filter(name => !draft.includes(name));
-  $('#tag-names').replaceChildren(...available.map(name => new Option(name, name)));
-  updateSave();
+  tags.replaceChildren(...draft.map(name => tagButton(name, removeTag, text('Remove ', '移除标签 '))));
+  renderSuggestions();
 }
 
 function removeTag(name) {
@@ -259,38 +252,67 @@ function removeTag(name) {
   renderTags();
 }
 
+function renderSuggestions() {
+  const query = normalize(input.value);
+  const available = tagNames.filter(name => !draft.includes(name) && normalize(name).includes(query));
+  $('#suggestions').replaceChildren(...available.map(name => tagButton(name, addTags, text('Add ', '添加标签 '))));
+  updateSave();
+}
+
 function updateSave() {
   const unchanged = JSON.stringify(draft) === JSON.stringify(tagsOf(current));
   save.disabled = saving || (unchanged && !input.value.trim());
   $('#add-tag').disabled = saving || !input.value.trim();
 }
 
-function addTag() {
-  const name = input.value.trim().replace(/\s+/g, ' ');
-  if (!name || saving) return;
-  const existing = tagNames.find(tag => tag.toLowerCase() === name.toLowerCase());
-  if (!draft.some(tag => tag.toLowerCase() === name.toLowerCase())) draft.push(existing || name);
+function addTags(value) {
+  if (saving) return false;
+  const added = value.split(/[,，;；、\r\n\t]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  const next = [...draft];
+  for (const name of added) {
+    const matches = tag => tag.toLowerCase() === name.toLowerCase();
+    if (!next.some(matches)) next.push(tagNames.find(matches) || name);
+  }
+  if (next.length > 40 || next.some(name => name.length > 60)) {
+    editMessage.textContent = text('Use up to 40 tags of 60 characters each.', '每篇最多 40 个标签，每个最多 60 个字符。');
+    return false;
+  }
+  draft = next;
   input.value = '';
   editMessage.textContent = '';
   renderTags();
+  input.focus({preventScroll: true});
+  return true;
 }
 
-input.addEventListener('input', updateSave);
+input.addEventListener('input', renderSuggestions);
+input.addEventListener('paste', event => {
+  const value = event.clipboardData?.getData('text') || '';
+  if (!/[,，;；、\r\n\t]/.test(value)) return;
+  event.preventDefault();
+  addTags(input.value.slice(0, input.selectionStart) + value + input.value.slice(input.selectionEnd));
+});
 editor.addEventListener('submit', event => {
   event.preventDefault();
-  addTag();
-  input.focus();
+  addTags(input.value);
+});
+detail.addEventListener('keydown', event => {
+  if (editor.hidden || event.isComposing || !(event.metaKey || event.ctrlKey)) return;
+  if (event.key.toLowerCase() === 's' || event.key === 'Enter') {
+    event.preventDefault();
+    save.click();
+  }
 });
 
 function errorMessage(error) {
   switch (error.message) {
-    case 'owner': return text('Use the llm4protein GitHub account.', '请使用 llm4protein 的 GitHub 账号。');
-    case '401': return text('The token is invalid or expired. Sign in again.', '令牌已失效，请重新登录。');
+    case 'owner':
+    case '401': return text('Reopen the editor with your GitHub account.', '请用站主的 GitHub 账号重新打开编辑器。');
     case '403':
-    case '404': return text('Check repository access and Contents write permission.', '请检查令牌的仓库范围和 Contents 读写权限。');
+    case '404': return text('Check the GitHub app’s access to the website repository.', '请检查 GitHub 应用对网站仓库的授权。');
     case '409':
     case '422': return text('The file changed. Try saving again.', '文件已发生变更，请重新保存。');
-    default: return text('Could not reach GitHub. Please retry.', '无法连接 GitHub，请重试。');
+    default: return text('Could not reach the editor or GitHub. Retry.', '连接编辑器或 GitHub 失败，请重试。');
   }
 }
 
@@ -299,15 +321,13 @@ function setSaving(busy) {
   save.textContent = busy ? text('Saving…', '保存中…') : text('Save tags', '保存标签');
   input.disabled = busy;
   $('#detail .close').disabled = busy;
-  for (const button of $('#paper-tags').children) button.disabled = busy;
+  $('#cancel-edit').disabled = busy;
+  for (const button of detail.querySelectorAll('.tag')) button.disabled = busy;
   updateSave();
 }
 
 save.addEventListener('click', async () => {
-  if (!owner || saving) return;
-  addTag();
-  if (save.disabled) return;
-  editMessage.textContent = '';
+  if (!owner || saving || !addTags(input.value) || save.disabled) return;
   setSaving(true);
   try {
     overrides = await owner.save(current, tagsOf(current), draft);
@@ -321,71 +341,13 @@ save.addEventListener('click', async () => {
   }
 });
 
-function signOut() {
-  owner = undefined;
-  refresh();
-}
-
-account.addEventListener('click', () => {
-  if (owner) {
-    signOut();
-    notify(text('Signed out', '已退出登录'));
-  } else {
-    $('#auth-error').textContent = '';
-    signIn.showModal();
-  }
-});
-
-const credentials = $('#credentials');
-credentials.addEventListener('submit', async event => {
-  event.preventDefault();
-  const field = $('#token');
-  const message = $('#auth-error');
-  const submit = $('#credentials button');
-  if (submit.disabled) return;
-  const token = field.value.trim();
-  if (!token.startsWith('github_pat_')) {
-    message.textContent = text('Enter a fine-grained GitHub token.', '请填写 GitHub 细粒度访问令牌。');
-    return;
-  }
-  submit.disabled = true;
-  submit.textContent = text('Signing in…', '登录中…');
-  field.disabled = true;
-  message.textContent = '';
-  try {
-    const session = await connectOwner(token);
-    if (!signIn.open || !field.value) return;
-    owner = session;
-    overrides = session.tags;
-    signIn.close();
-    refresh();
-    notify(text('Signed in as llm4protein. Open a card to edit tags.', '已登录 llm4protein。打开任意卡片即可编辑标签。'));
-  } catch (error) {
-    message.textContent = errorMessage(error);
-  } finally {
-    field.value = '';
-    field.disabled = false;
-    submit.disabled = false;
-    submit.textContent = text('Sign in', '登录');
-  }
-});
-signIn.addEventListener('close', () => credentials.reset());
-for (const dialog of [detail, signIn]) {
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog || saving) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
-}
-window.addEventListener('pagehide', () => {
-  credentials.reset();
-  if (signIn.open) signIn.close();
-  if (owner) {
-    if (detail.open) detail.close();
-    signOut();
-  }
+$('#cancel-edit').addEventListener('click', () => detail.close());
+$('#detail .close').addEventListener('click', () => detail.close());
+detail.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
+detail.addEventListener('click', event => {
+  if (event.target !== detail || saving) return;
+  const rect = detail.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) detail.close();
 });
 
 const compact = matchMedia('(max-width: 550px)');
@@ -398,7 +360,7 @@ setupAppearance(() => {
   document.title = text('Paper Collection', '论文收藏') + ' · Jun Li';
   setPlaceholder();
   year.setAttribute('aria-label', text('Collection year', '收藏年份'));
-  input.placeholder = text('Choose or create a tag', '选择或新建标签');
+  input.placeholder = text('Search or add tags, separated by commas', '搜索或新建标签，多个标签用逗号分隔');
   input.setAttribute('aria-label', input.placeholder);
   document.querySelectorAll('.close').forEach(button => button.setAttribute('aria-label', text('Close', '关闭')));
   refresh();
@@ -413,7 +375,15 @@ async function loadCollection() {
   papers.forEach(makeCard);
   refresh();
   $('#status').hidden = true;
-  account.disabled = false;
+  try {
+    owner = await connectOwner();
+    if (owner) {
+      overrides = owner.tags;
+      refresh();
+    }
+  } catch (error) {
+    notify(errorMessage(error));
+  }
 }
 loadCollection().catch(() => {
   const status = $('#status');
