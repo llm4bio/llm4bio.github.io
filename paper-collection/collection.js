@@ -2,6 +2,7 @@ import {connectOwner, openEditor} from './tag-store.js?v=13';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
+const community = grid.querySelector('.community');
 const search = $('#query');
 const year = $('#year');
 const choices = $('#choices');
@@ -191,6 +192,7 @@ function refresh() {
 }
 
 function filter() {
+  community.hidden = Boolean(year.value) && year.value !== community.dataset.year;
   const query = normalize(search.value);
   const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
   let count = 0;
@@ -695,7 +697,8 @@ function updateYears() {
   const previous = year.value;
   year.replaceChildren(year.options[0]);
   const years = new Set(papers.map(paper => paper.date.slice(0, 4)));
-  for (const value of years) year.add(new Option(value, value));
+  years.add(community.dataset.year);
+  for (const value of [...years].sort().reverse()) year.add(new Option(value, value));
   if (years.has(previous)) year.value = previous;
   $('#no-papers').hidden = papers.length > 0;
 }
@@ -738,7 +741,7 @@ async function loadCollection() {
     notify(errorMessage(error));
     return null;
   });
-  const [data, tags] = await Promise.all(['papers.json?v=12', 'tags.json?v=12'].map(file =>
+  const [data, tags] = await Promise.all(['papers.json?v=15', 'tags.json?v=12'].map(file =>
     fetch(new URL(file, import.meta.url), {cache: 'no-cache'})
   ));
   if (!data.ok || !tags.ok) throw new Error('collection');
