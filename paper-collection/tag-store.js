@@ -2,11 +2,12 @@
 // The frame exchanges collection data only. GitHub credentials stay on the Mac.
 const editorOrigin = 'http://127.0.0.1:41837';
 const autoEdit = 'jun.collection.autoEdit';
+export const isRefs = document.body.dataset.collection === 'refs';
 
 // This preference only starts GitHub OAuth. The editor checks the account and
 // repository access independently before it can return an editable collection.
 export function openEditor() {
-  if (window.top !== window || location.origin !== 'https://llm4protein.github.io') return false;
+  if (window.top !== window || location.origin !== 'https://llm4bio.github.io') return false;
   if (location.hash === '#reader') {
     history.replaceState(null, '', location.pathname + location.search);
     return false;
@@ -20,7 +21,9 @@ export function openEditor() {
   } catch {
     if (!paired) return false;
   }
-  const navigation = document.querySelector('header nav') ? '?nav=1' : '';
+  let navigation = '';
+  if (isRefs) navigation = '?refs=1';
+  else if (document.querySelector('header nav')) navigation = '?nav=1';
   location.replace(editorOrigin + (paired ? '/ready' : '/collection') + navigation);
   return true;
 }
@@ -50,12 +53,13 @@ export async function connectOwner() {
   for (const link of document.querySelectorAll('header a')) link.target = '_top';
   return {
     ...collection,
+    otherCollection: editorOrigin + (isRefs ? '/collection' : '/collection?refs=1'),
     unread: new Set(collection.unread),
     markRead(id) {
       return request('read', {id});
     },
-    save(paper, before, after) {
-      return request('save', {id: paper.id, before, after});
+    save(paper, before, after, moveTo) {
+      return request('save', {id: paper.id, before, after, moveTo});
     },
     remove(paper, expectedTags) {
       return request('delete', {id: paper.id, title: paper.title, expectedTags});

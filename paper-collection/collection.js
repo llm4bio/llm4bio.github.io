@@ -1,4 +1,4 @@
-import {connectOwner, openEditor} from './tag-store.js?v=13';
+import {connectOwner, isRefs, openEditor} from './tag-store.js?v=17';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#grid');
@@ -13,6 +13,8 @@ const titleInput = $('#title-input');
 const retry = $('#retry-save');
 const saveState = $('#save-state');
 const deletePaper = $('#delete-paper');
+const movePaper = $('#move-paper');
+const otherCollection = $('#other-collection');
 const linkWork = $('#link-work');
 const picker = $('#related-picker');
 const workQuery = $('#work-query');
@@ -20,6 +22,8 @@ const workLabel = $('#work-label');
 const workForm = $('#work-link-form');
 const editMessage = $('#editor-message');
 const selected = new Set();
+// Both collections share stable paper IDs, including links between them.
+const catalog = new Map();
 const cards = new Map();
 const pending = new Map();
 const sourceTags = new Set(['Amir', 'Xinming Tu']);
@@ -31,7 +35,7 @@ let owner;
 let current;
 let draft;
 let related;
-let saving = false;
+let saving;
 let saveTimer;
 let emptyTimer;
 let noticeTimer;
@@ -114,6 +118,10 @@ function titleOf(paper) {
   return pending.get(paper)?.after?.title ?? paper.title;
 }
 
+function keywordsOf(paper, tags) {
+  return ' ' + normalize([titleOf(paper), paper.source, paper.date, paper.url, ...paper.links, ...tags].join(' '));
+}
+
 function metadata(time, paper) {
   time.dateTime = paper.date;
   time.textContent = paper.date.replaceAll('-', '/');
@@ -185,8 +193,7 @@ function refresh() {
     const label = unread ? text('New · ', '新加入 · ') + title : title;
     card.querySelector('.open-paper').title = label;
     card.querySelector('.open-paper').setAttribute('aria-label', label);
-    const keywords = [title, paper.source, paper.date, paper.url, ...paper.links, ...tags];
-    entry.keywords = ' ' + normalize(keywords.join(' '));
+    entry.keywords = keywordsOf(paper, tags);
     more.hidden = true;
     more.setAttribute('aria-label', text('Show all tags for ', '查看全部标签 · ') + title);
     card.querySelector('.tags').replaceChildren(...tags.sort(collectionTagOrder).map(filterButton), more);
@@ -199,19 +206,27 @@ function refresh() {
     edit.title = failed ? text('Unsaved changes. Retry', '尚未保存，点击重试') : text('Edit paper', '编辑论文');
     edit.setAttribute('aria-label', edit.title + ' · ' + title);
   }
-  tagNames = [...activeTags].sort(collectionTagOrder);
   for (const tag of selected) if (!activeTags.has(tag)) selected.delete(tag);
-  choices.replaceChildren(...tagNames.map(filterButton));
+  choices.replaceChildren(...[...activeTags].sort(collectionTagOrder).map(filterButton));
+  if (owner) {
+    // Suggest existing topics even for the very first paper moved to Refs.
+    const topics = new Set();
+    for (const paper of catalog.values()) {
+      if (pending.get(paper)?.remove) continue;
+      for (const tag of tagsOf(paper)) topics.add(tag);
+    }
+    tagNames = [...topics].sort(collectionTagOrder);
+  }
   filter();
 }
 
 function filter() {
-  community.hidden = Boolean(year.value) && year.value !== community.dataset.year;
+  if (community) community.hidden = Boolean(year.value) && year.value !== community.dataset.year;
   const query = normalize(search.value);
   const terms = query.split(' ').map(term => /^[a-z]{1,3}$/.test(term) ? ' ' + term : term);
   let count = 0;
   for (const [paper, {card, keywords, tags}] of cards) {
-    if (pending.get(paper)?.remove) {
+    if (leavingCollection(paper)) {
       card.hidden = true;
       continue;
     }
@@ -328,8 +343,8 @@ function renderResources() {
     resources.append(anchor);
   }
   for (const item of related) {
-    const target = item.id ? papers.find(paper => paper.id === item.id) : item;
-    if (!target) continue;
+    const target = item.id ? catalog.get(item.id) : item;
+    if (!target || pending.get(target)?.remove) continue;
     const name = item.id ? titleOf(target) : item.label;
     const pill = document.createElement('span');
     pill.className = 'related-link';
@@ -377,15 +392,16 @@ function findWorks() {
   workForm.hidden = true;
   const url = workURL();
   const linked = new Set([current.url, ...current.links]);
-  for (const item of related) linked.add(item.url || papers.find(paper => paper.id === item.id)?.url);
+  for (const item of related) linked.add(item.url || catalog.get(item.id)?.url);
   if (url && linked.has(url.href)) {
     message.textContent = text('This link is already on the paper.', '这篇论文已有此链接。');
     return;
   }
   const terms = normalize(workQuery.value).split(' ');
-  for (const paper of papers) {
-    if (linked.has(paper.url)) continue;
-    if (url ? paper.url !== url.href : !terms.every(term => cards.get(paper).keywords.includes(term))) continue;
+  for (const paper of catalog.values()) {
+    if (linked.has(paper.url) || pending.get(paper)?.remove) continue;
+    const keywords = cards.get(paper)?.keywords ?? keywordsOf(paper, tagsOf(paper));
+    if (url ? paper.url !== url.href : !terms.every(term => keywords.includes(term))) continue;
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = titleOf(paper);
@@ -483,7 +499,7 @@ function removeTag(name) {
 
 function renderSuggestions() {
   const query = normalize(input.value);
-  const available = tagNames.filter(name => name !== reviewTag && !draft.includes(name) && normalize(name).includes(query));
+  const available = tagNames.filter(name => !draft.includes(name) && normalize(name).includes(query));
   $('#suggestions').replaceChildren(...available.map(name => tagButton(name, addTags, text('Add ', '添加标签 '))));
   $('#add-tag').disabled = !input.value.trim();
 }
@@ -513,7 +529,7 @@ function addTags(value) {
 titleInput.addEventListener('input', event => {
   if (!event.isComposing) queueSave();
 });
-titleInput.addEventListener('compositionend', queueSave);
+titleInput.addEventListener('compositionend', () => queueSave());
 titleInput.addEventListener('keydown', event => {
   if (event.isComposing || event.key !== 'Enter') return;
   event.preventDefault();
@@ -568,6 +584,9 @@ function renderSaveState() {
   if (edit?.error) editMessage.textContent = errorMessage(edit.error);
   if (invalidTitle) editMessage.textContent = text('Enter a title.', '请输入标题。');
   $('#done-edit').disabled = invalidTitle && !removedLastTag();
+  // Moving must never enter the delete path while the first tag is still saving.
+  const removingInFlightTag = saving?.paper === current && saving.edit.after?.tags.length && !draft.length;
+  movePaper.disabled = invalidTitle || removedLastTag() || removingInFlightTag;
   scheduleEmptyRemoval();
 }
 
@@ -591,7 +610,7 @@ function scheduleEmptyRemoval() {
 }
 picker.addEventListener('close', scheduleEmptyRemoval);
 
-function queueSave() {
+function queueSave(moveTo) {
   if (!owner) return;
   const previous = pending.get(current);
   const tagsChanged = JSON.stringify(tagsOf(current)) !== JSON.stringify(draft);
@@ -599,8 +618,8 @@ function queueSave() {
   const title = titleInput.value.trim().replace(/\s+/g, ' ') || titleOf(current);
   const after = {title, tags: draft, related};
   editMessage.textContent = '';
-  if (previous || JSON.stringify(before) !== JSON.stringify(after)) {
-    pending.set(current, {before, after});
+  if (previous || moveTo || JSON.stringify(before) !== JSON.stringify(after)) {
+    pending.set(current, {before, after, moveTo});
     if (tagsChanged) refresh();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(flushSaves, 800);
@@ -616,12 +635,13 @@ async function flushSaves() {
   const next = [...pending].find(([, edit]) => !edit.error && (edit.remove || edit.after.tags.length || !edit.before.tags.length));
   if (!next) return;
   const [paper, edit] = next;
-  saving = true;
+  saving = {paper, edit};
   if (detail.open) renderSaveState();
   try {
     const result = edit.remove
       ? await owner.remove(paper, edit.expectedTags)
-      : await owner.save(paper, edit.before, edit.after);
+      : await owner.save(paper, edit.before, edit.after, edit.moveTo);
+    if (edit.moveTo && result.entries[paper.id]?.collection !== edit.moveTo) throw new Error('409');
     const latest = pending.get(paper);
     if (latest === edit) pending.delete(paper);
     else if (latest.remove) {
@@ -632,6 +652,7 @@ async function flushSaves() {
     } else latest.before = edit.after;
     syncCollection(result);
     if (edit.remove) notify(text('Paper deleted.', '论文已删除。'));
+    if (edit.moveTo) notify(isRefs ? text('Moved to Home.', '已移回首页。') : text('Moved to Refs.', '已移至 Refs。'));
     if (current === paper && detail.open && latest === edit) {
       if (titleInput.value.trim() && document.activeElement !== titleInput) titleInput.value = paper.title;
       draft = [...tagsOf(paper)];
@@ -645,19 +666,25 @@ async function flushSaves() {
       pending.delete(paper);
       refreshCollection();
       notify(text('Deletion failed. Paper restored. Try again.', '删除失败，已恢复原卡片，请重试。'));
+    } else if (edit.moveTo) {
+      if (JSON.stringify(edit.before) === JSON.stringify(edit.after)) pending.delete(paper);
+      else edit.error = error;
+      refreshCollection();
+      notify(text('Move failed. Reopen the paper to retry.', '移动失败，请重新打开论文重试。'));
     } else if (pending.get(paper) === edit) {
       edit.error = error;
       refresh();
       if (current !== paper || !detail.open) notify(text('Save failed. Reopen the marked card to retry.', '保存失败，请重新打开红色标记的卡片重试。'));
     }
   } finally {
-    saving = false;
+    saving = null;
     if (detail.open) renderSaveState();
     if (!saveTimer) flushSaves();
   }
 }
 
 retry.addEventListener('click', () => {
+  if (pending.get(current)?.moveTo) return moveCurrent();
   queueSave();
   flushSaves();
 });
@@ -676,6 +703,17 @@ function removeCurrent(automatic) {
   flushSaves();
 }
 deletePaper.addEventListener('click', () => removeCurrent(false));
+
+function moveCurrent() {
+  if (!owner || !detail.open || movePaper.disabled || !cards.has(current)) return;
+  if (input.value.trim() && !addTags(input.value)) return;
+  queueSave(isRefs ? 'main' : 'refs');
+  detail.close();
+  refreshCollection();
+  notify(text('Moving paper…', '正在移动论文…'));
+  flushSaves();
+}
+movePaper.addEventListener('click', moveCurrent);
 
 function closeDetail() {
   if (owner && removedLastTag()) {
@@ -727,32 +765,51 @@ function updateYears() {
   const previous = year.value;
   year.replaceChildren(year.options[0]);
   const years = new Set(papers.map(paper => paper.date.slice(0, 4)));
-  years.add(community.dataset.year);
+  if (community) years.add(community.dataset.year);
   for (const value of [...years].sort().reverse()) year.add(new Option(value, value));
   if (years.has(previous)) year.value = previous;
   $('#no-papers').hidden = papers.length > 0;
 }
 
-// Keep hidden cards in insertion order until GitHub acknowledges the deletion.
+function leavingCollection(paper) {
+  const edit = pending.get(paper);
+  return edit?.remove || (edit?.moveTo && !edit.error);
+}
+
+// Keep hidden cards in insertion order until GitHub acknowledges a move or deletion.
 function refreshCollection() {
-  papers = [...cards.keys()].filter(paper => !pending.get(paper)?.remove);
+  papers = [...cards.keys()].filter(paper => !leavingCollection(paper));
   updateYears();
   refresh();
 }
 
-// The owner can reopen the editor before GitHub Pages publishes a deletion.
+function belongsHere(paper) {
+  return (paper.collection === 'refs') === isRefs;
+}
+
+// The owner can reopen the editor before GitHub Pages publishes a change.
 function syncCollection({entries, tags}) {
   overrides = tags;
-  for (const [paper, {card}] of cards) {
-    if (Object.hasOwn(entries, paper.id)) {
-      paper.title = entries[paper.id].title;
-      paper.related = entries[paper.id].related;
-      continue;
+  for (const paper of catalog.values()) {
+    const entry = entries[paper.id];
+    if (entry) {
+      paper.title = entry.title;
+      paper.related = entry.related;
+      paper.collection = entry.collection;
+      if (belongsHere(paper) || pending.has(paper)) {
+        if (!cards.has(paper)) makeCard(paper, cards.size);
+        continue;
+      }
+    } else {
+      catalog.delete(paper.id);
+      pending.delete(paper);
     }
-    pending.delete(paper);
-    coverObserver.unobserve(card.querySelector('img'));
-    card.remove();
-    cards.delete(paper);
+    const card = cards.get(paper)?.card;
+    if (card) {
+      coverObserver.unobserve(card.querySelector('img'));
+      card.remove();
+      cards.delete(paper);
+    }
   }
   if (detail.open && !cards.has(current)) detail.close();
   refreshCollection();
@@ -760,8 +817,12 @@ function syncCollection({entries, tags}) {
 
 function displayCollection(records, tags) {
   overrides = tags;
-  papers = records.filter(paper => tagsOf(paper).length ||
-    (paper.tags?.length === 0 && !Object.hasOwn(tags, paper.id)));
+  catalog.clear();
+  for (const paper of records) {
+    const imported = paper.tags?.length === 0 && !Object.hasOwn(tags, paper.id);
+    if (imported || tagsOf(paper).length) catalog.set(paper.id, paper);
+  }
+  papers = [...catalog.values()].filter(belongsHere);
   updateYears();
   papers.forEach(makeCard);
   refresh();
@@ -772,7 +833,7 @@ async function loadCollection() {
     notify(errorMessage(error));
     return null;
   });
-  const [data, tags] = await Promise.all(['papers.json?v=16', 'tags.json?v=16'].map(file =>
+  const [data, tags] = await Promise.all(['papers.json?v=17', 'tags.json?v=17'].map(file =>
     fetch(new URL(file, import.meta.url), {cache: 'no-cache'})
   ));
   if (!data.ok || !tags.ok) throw new Error('collection');
@@ -786,6 +847,8 @@ async function loadCollection() {
   }
   owner = await verification;
   if (owner) {
+    otherCollection.href = owner.otherCollection;
+    otherCollection.hidden = false;
     // GitHub Pages may still serve the previous release while the repository has new papers.
     if (owner.papers && JSON.stringify(owner.papers) !== JSON.stringify(records)) {
       const opened = current?.id;
