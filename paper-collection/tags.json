@@ -374,6 +374,7 @@
     "Optimization",
     "Antibody",
     "LLM",
-    "Claude"
+    "Claude",
+    "Agent"
   ]
 }
