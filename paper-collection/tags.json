@@ -499,5 +499,10 @@
     "Protein",
     "Design",
     "Mini"
+  ],
+  "bac8f1fc35af": [
+    "Protein",
+    "Design",
+    "ProteinMPNN"
   ]
 }
