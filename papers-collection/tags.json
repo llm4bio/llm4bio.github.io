@@ -37,6 +37,7 @@
     "Agent",
     "Google",
     "Folding",
-    "Enzyme"
+    "Enzyme",
+    "LLM"
   ]
 }
