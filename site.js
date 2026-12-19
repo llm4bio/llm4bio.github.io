@@ -17,12 +17,6 @@ function text(en, zh) {
   return root.lang === 'zh-CN' ? zh : en;
 }
 
-function remember(key, value) {
-  try {
-    localStorage.setItem(`jun.${key}`, value);
-  } catch { /* Keep the preference for this page view. */ }
-}
-
 // Keep the full byline in the document and the search index, including on long papers.
 function compactByline(line) {
   const names = line.textContent.split(', ');
@@ -129,14 +123,15 @@ updateLanguage();
 
 language.addEventListener('click', () => {
   root.lang = text('zh-CN', 'en');
-  remember('language', root.lang);
   updateLanguage();
 });
 theme.addEventListener('click', () => {
   const dark = root.dataset.theme !== 'dark';
   root.dataset.theme = dark ? 'dark' : 'light';
   theme.setAttribute('aria-pressed', String(dark));
-  remember('theme', root.dataset.theme);
+  try {
+    localStorage.setItem('jun.theme', root.dataset.theme);
+  } catch { /* Keep the theme for this page view. */ }
 });
 selected.addEventListener('click', () => showPapers(true));
 all.addEventListener('click', () => showPapers(false));
