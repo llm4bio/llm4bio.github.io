@@ -1,25 +1,5 @@
 [
   {
-    "id": "6a2c93491ce8",
-    "date": "2026-12-19",
-    "title": "A BRINP3-derived peptide suppresses food ingestion without taste aversion",
-    "source": "Cell",
-    "tags": [
-      "Peptide",
-      "BRP3",
-      "Obesity",
-      "Appetite regulation"
-    ],
-    "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01386-3",
-    "links": [
-      "https://doi.org/10.1016/j.cell.2026.11.004"
-    ],
-    "credit": {
-      "Graphical abstract · Lone et al. (2026)": "https://doi.org/10.1016/j.cell.2026.11.004",
-      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
-    }
-  },
-  {
     "id": "63b7273cbd9c",
     "date": "2026-12-17",
     "title": "Claude Conjectures",
@@ -262,19 +242,6 @@
     "links": []
   },
   {
-    "id": "ab383d0900e3",
-    "date": "2026-12-13",
-    "title": "NS-Copilot",
-    "source": "EMNLP",
-    "tags": [
-      "Agent"
-    ],
-    "url": "https://aclanthology.org/2026.findings-emnlp.751.pdf",
-    "links": [
-      "https://aclanthology.org/2026.findings-emnlp.751/"
-    ]
-  },
-  {
     "id": "09fdcaf3fca2",
     "date": "2026-12-13",
     "title": "Devo: A spatiotemporal world model of cell state across development and disease",
@@ -371,34 +338,6 @@
     ]
   },
   {
-    "id": "72fceabcb3fd",
-    "date": "2026-12-10",
-    "title": "A tumor-to-brainstem circuit drives sympathetic outflow and myelopoiesis in BAP1-deficient cancers",
-    "source": "Science",
-    "tags": [
-      "Cancer"
-    ],
-    "url": "https://www.science.org/doi/pdf/10.1126/science.aed1271",
-    "links": [
-      "https://www.science.org/doi/10.1126/science.aed1271"
-    ],
-    "cover": "typography"
-  },
-  {
-    "id": "f146e6913871",
-    "date": "2026-12-10",
-    "title": "Learning patient similarity from tumor genomics for precision oncology",
-    "source": "Cell",
-    "tags": [
-      "Cancer",
-      "AI"
-    ],
-    "url": "https://doi.org/10.1016/j.cell.2026.11.017",
-    "links": [
-      "https://github.com/vanallenlab/PatientGenomicSimilarityCode"
-    ]
-  },
-  {
     "id": "027084d0baf3",
     "date": "2026-12-10",
     "title": "IL-1β-neutralizing antibody canakinumab for lung precancer interception: phase 2 Can-Prevent-Lung trial interim results",
@@ -473,19 +412,6 @@
     }
   },
   {
-    "id": "6a3a504f76be",
-    "date": "2026-12-09",
-    "title": "Gene therapy improves phenotypes in a SHANK3 marmoset model of autism",
-    "source": "Nature",
-    "tags": [
-      "Gene therapy"
-    ],
-    "url": "https://www.nature.com/articles/s41586-026-11397-4.pdf",
-    "links": [
-      "https://github.com/williammenegas/Shank3_Gene_Therapy_2026"
-    ]
-  },
-  {
     "id": "f2e517411280",
     "date": "2026-12-08",
     "title": "Zero-shot de novo design of covalent protein binders",
@@ -499,6 +425,20 @@
       "https://www.biorxiv.org/content/10.64898/2026.12.03.771211v1"
     ],
     "cover": "typography"
+  },
+  {
+    "id": "f13932a2cc6d",
+    "date": "2026-12-08",
+    "title": "AI4Sci-Bench",
+    "source": "Scale Labs",
+    "tags": [
+      "Benchmark",
+      "Agent"
+    ],
+    "url": "https://github.com/scaleapi/ai4sci-benchmark-public#readme-ov-file",
+    "links": [
+      "https://github.com/scaleapi/ai4sci-benchmark-public"
+    ]
   },
   {
     "id": "20329768ba89",
@@ -594,20 +534,6 @@
     ]
   },
   {
-    "id": "f13932a2cc6d",
-    "date": "2026-12-05",
-    "title": "AI4Sci-Bench",
-    "source": "Scale Labs",
-    "tags": [
-      "Benchmark",
-      "Agent"
-    ],
-    "url": "https://github.com/scaleapi/ai4sci-benchmark-public#readme-ov-file",
-    "links": [
-      "https://github.com/scaleapi/ai4sci-benchmark-public"
-    ]
-  },
-  {
     "id": "da97e85b4c9d",
     "date": "2026-12-05",
     "title": "SimpleFold2",
@@ -679,6 +605,19 @@
     "url": "https://arxiv.org/abs/2612.07874",
     "links": [
       "https://github.com/kevinhyj/MutaBench"
+    ]
+  },
+  {
+    "id": "8b7a05aa40e5",
+    "date": "2026-12-04",
+    "title": "FrontierDrugBench: Benchmarking Intrinsic LLM Capabilities Across Drug Discovery and Development",
+    "source": "Lingang Laboratory AI",
+    "tags": [
+      "Benchmark"
+    ],
+    "url": "https://github.com/LG-FrontierAI/FrontierDrugBench/blob/main/docs/FrontierDrugBench.pdf",
+    "links": [
+      "https://github.com/LG-FrontierAI/FrontierDrugBench"
     ]
   },
   {
@@ -841,21 +780,6 @@
     ]
   },
   {
-    "id": "c66356e8d26c",
-    "date": "2026-12-02",
-    "title": "Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo",
-    "source": "Nature",
-    "tags": [
-      "CRISPR",
-      "DNA",
-      "Cell"
-    ],
-    "url": "https://www.nature.com/articles/s41586-026-11360-3.pdf",
-    "links": [
-      "https://doi.org/10.24433/CO.2804235.v1"
-    ]
-  },
-  {
     "id": "fccbfde0290e",
     "date": "2026-12-02",
     "title": "Eleven clinical trials that will shape medicine in 2027",
@@ -865,6 +789,26 @@
     ],
     "url": "https://www.nature.com/articles/s41591-026-04791-y",
     "links": []
+  },
+  {
+    "id": "6a2c93491ce8",
+    "date": "2026-12-01",
+    "title": "A BRINP3-derived peptide suppresses food ingestion without taste aversion",
+    "source": "Cell",
+    "tags": [
+      "Peptide",
+      "BRP3",
+      "Obesity",
+      "Appetite regulation"
+    ],
+    "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01386-3",
+    "links": [
+      "https://doi.org/10.1016/j.cell.2026.11.004"
+    ],
+    "credit": {
+      "Graphical abstract · Lone et al. (2026)": "https://doi.org/10.1016/j.cell.2026.11.004",
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+    }
   },
   {
     "id": "0b449d6eb34a",
@@ -1022,7 +966,7 @@
   },
   {
     "id": "702d479bdb3d",
-    "date": "2026-11-25",
+    "date": "2026-11-24",
     "title": "4% of the Time, it Works Every Time: Results from the Atlas VHH De Novo Design Benchmark",
     "source": "A-Alpha Bio",
     "tags": [
@@ -1045,19 +989,6 @@
     "url": "https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf",
     "links": [
       "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
-    ]
-  },
-  {
-    "id": "8b7a05aa40e5",
-    "date": "2026-11-24",
-    "title": "FrontierDrugBench: Benchmarking Intrinsic LLM Capabilities Across Drug Discovery and Development",
-    "source": "Lingang Laboratory AI",
-    "tags": [
-      "Benchmark"
-    ],
-    "url": "https://github.com/LG-FrontierAI/FrontierDrugBench/blob/main/docs/FrontierDrugBench.pdf",
-    "links": [
-      "https://github.com/LG-FrontierAI/FrontierDrugBench"
     ]
   },
   {
@@ -1140,6 +1071,21 @@
     ]
   },
   {
+    "id": "c535fb7c843c",
+    "date": "2026-11-17",
+    "title": "AlphaGenome 2",
+    "source": "Google",
+    "tags": [
+      "AI",
+      "DNA",
+      "Cell"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765857",
+    "links": [
+      "https://github.com/google-deepmind/alphagenome"
+    ]
+  },
+  {
     "id": "73e4a7c3cc78",
     "date": "2026-11-15",
     "title": "Reasoning in the loop: antibody lead optimization by probing mechanism and measurement",
@@ -1163,21 +1109,6 @@
     "url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/15/2026.11.12.766037.full.pdf",
     "links": [
       "https://github.com/RosettaCommons/RFD4-Proteina"
-    ]
-  },
-  {
-    "id": "c535fb7c843c",
-    "date": "2026-11-11",
-    "title": "AlphaGenome 2",
-    "source": "Google",
-    "tags": [
-      "AI",
-      "DNA",
-      "Cell"
-    ],
-    "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765857",
-    "links": [
-      "https://github.com/google-deepmind/alphagenome"
     ]
   },
   {
@@ -1550,6 +1481,19 @@
     "links": []
   },
   {
+    "id": "ec769ba64b8e",
+    "date": "2026-06-09",
+    "title": "Computational Chemistry Agent Skills",
+    "source": "jinzhezenggroup",
+    "tags": [
+      "Skills"
+    ],
+    "url": "https://pubs.acs.org/jctcce/article-pdf/22/12/5919/65190648/acs.jctc.6c00622.pdf",
+    "links": [
+      "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills"
+    ]
+  },
+  {
     "id": "e515fbcd9e39",
     "date": "2026-06-08",
     "title": "Paving the way for AI agents in biology",
@@ -1649,19 +1593,6 @@
     "url": "https://www.nature.com/articles/s41587-026-03035-1.pdf",
     "links": [
       "https://www.nature.com/articles/s41587-026-03035-1"
-    ]
-  },
-  {
-    "id": "ec769ba64b8e",
-    "date": "2026-02-21",
-    "title": "Computational Chemistry Agent Skills",
-    "source": "jinzhezenggroup",
-    "tags": [
-      "Skills"
-    ],
-    "url": "https://pubs.acs.org/jctcce/article-pdf/22/12/5919/65190648/acs.jctc.6c00622.pdf",
-    "links": [
-      "https://github.com/jinzhezenggroup/computational-chemistry-agent-skills"
     ]
   },
   {
@@ -1781,7 +1712,7 @@
   },
   {
     "id": "1c5d1d42ab21",
-    "date": "2025-05-01",
+    "date": "2025-05-02",
     "title": "OpenComplex2",
     "source": "bioRxiv",
     "tags": [
@@ -1860,7 +1791,7 @@
   },
   {
     "id": "0e094412f241",
-    "date": "2024-10-01",
+    "date": "2024-10-31",
     "title": "Empowering biomedical discovery with AI agents",
     "source": "Cell",
     "tags": [
