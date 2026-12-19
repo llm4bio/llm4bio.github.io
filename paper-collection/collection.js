@@ -93,11 +93,10 @@ function tagsOf(paper) {
   return tags.filter(tag => typeof tag === 'string' && tag.trim());
 }
 
+const tagPriority = new Map([['LLM', 0], ['Protein', 1]]);
 function collectionTagOrder(a, b) {
-  if (a === b) return 0;
-  if (a === 'LLM') return -1;
-  if (b === 'LLM') return 1;
-  return compareTags(a, b);
+  const priority = (tagPriority.get(a) ?? 2) - (tagPriority.get(b) ?? 2);
+  return priority || compareTags(a, b);
 }
 
 function titleOf(paper) {
