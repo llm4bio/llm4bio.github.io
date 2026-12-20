@@ -274,8 +274,12 @@ dialog::backdrop { background: #0e16267d; }
 .related-link a:hover { color: var(--accent); background: none; }
 .related-link button { color: var(--muted); font-size: 1.25rem; }
 .related-link button:hover { color: var(--error); }
-#link-work { font-size: .93rem; height: 40px; padding-inline: 14px; color: var(--accent); }
+.resource-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: inherit; max-width: 100%; }
+.resource-actions button { font-size: .93rem; height: auto; min-height: 40px; padding-inline: 14px; }
+#link-work { color: var(--accent); }
 #link-work:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+#delete-paper { background: #c62828; color: #fff; border: 1px solid transparent; }
+#delete-paper:hover { background: #a61f1f; }
 #related-picker { padding: 24px; }
 #related-heading { font-size: 1.25rem; margin: 0 44px 16px 0; }
 #work-results { max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain; }
@@ -298,8 +302,6 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
 #move-paper { border: 1px solid var(--line); }
 #move-paper:enabled:hover { background: var(--accent-soft); }
 #save-state:empty { display: none; }
-#delete-paper { margin-inline: -12px auto; padding-inline: 12px; color: var(--error); }
-#delete-paper:enabled:hover { background: color-mix(in srgb, var(--error) 9%, transparent); }
 #editor-message:not(:empty) { margin-top: 12px; color: var(--error); font-size: .9rem; }
 #notice:not(:empty) {
   position: fixed;
@@ -344,7 +346,8 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   #grid { grid-template-columns: 1fr; }
   .heading { gap: 16px; padding-block: 24px 18px; }
   .toolbar { gap: 8px; font-size: .87rem; }
-  .query, .year-select, .primary, #add-tag, dialog input, .edit-actions button, #link-work { height: 44px; }
+  .query, .year-select, .primary, #add-tag, dialog input, .edit-actions button { height: 44px; }
+  .resource-actions button { min-height: 44px; }
   #related-picker { padding: 20px 16px; }
   .resources a { min-height: 42px; }
   .related-link a { line-height: 42px; }
@@ -369,7 +372,6 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   #tag-input { flex: 1; }
   .edit-actions { gap: 6px; }
   #retry-save, #done-edit { padding-inline: 12px; }
-  #delete-paper { margin-inline-start: -8px; padding-inline: 8px; }
 }
 @media (max-width: 380px) {
   #editor .edit-actions { gap: 4px; }

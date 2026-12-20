@@ -18,6 +18,7 @@ const saveState = $('#save-state');
 const deletePaper = $('#delete-paper');
 const movePaper = $('#move-paper');
 const otherCollection = $('#other-collection');
+const resourceActions = $('.resource-actions');
 const linkWork = $('#link-work');
 const picker = $('#related-picker');
 const workQuery = $('#work-query');
@@ -427,8 +428,8 @@ function renderResources() {
     }
     resources.append(pill);
   }
-  linkWork.hidden = !owner;
-  resources.append(linkWork);
+  resourceActions.hidden = !owner;
+  resources.append(resourceActions);
 }
 
 function addWork(work) {
