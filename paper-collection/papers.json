@@ -786,7 +786,8 @@
     "url": "https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf",
     "links": [
       "https://github.com/RNA-Structure-AI-HHMI/nucleo"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "f88e2cf7df07",
