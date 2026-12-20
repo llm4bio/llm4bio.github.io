@@ -855,6 +855,7 @@
     "Protein",
     "De novo",
     "Design",
-    "VHH"
+    "VHH",
+    "Binder"
   ]
 }
