@@ -1390,6 +1390,11 @@
     "url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
     "links": [
       "https://doi.org/10.64898/2026.11.04.764334"
+    ],
+    "related": [
+      {
+        "id": "3d67fe57b78e"
+      }
     ]
   },
   {
