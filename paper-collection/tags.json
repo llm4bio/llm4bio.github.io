@@ -624,6 +624,7 @@
     "Claude",
     "Biomedical",
     "Agent",
-    "LLM"
+    "LLM",
+    "Clinical"
   ]
 }
