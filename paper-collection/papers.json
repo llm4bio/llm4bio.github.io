@@ -374,7 +374,8 @@
     "url": "https://divergencelabs.com/publications/vhh-benchmark.pdf",
     "links": [
       "https://github.com/Benchling-Labs/benchbench-nanobodydesign"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "9bbed3232a80",
