@@ -177,17 +177,18 @@ article.card {
   text-align: left;
 }
 .tags .tag.brand-tag {
-  --brand-text: color-mix(in srgb, var(--brand-color) 60%, var(--ink));
-  color: var(--brand-text);
+  --brand-active: color-mix(in srgb, var(--brand-color) 60%, var(--ink));
+  color: var(--brand-active);
   background: color-mix(in srgb, var(--brand-color) 13%, var(--bg));
-  box-shadow: inset 3px 0 var(--brand-color);
 }
 [data-theme="dark"] .tags .brand-tag {
-  --brand-text: color-mix(in srgb, var(--brand-color) 35%, var(--ink));
+  --brand-active: color-mix(in srgb, var(--brand-color) 42%, var(--bg));
+  color: color-mix(in srgb, var(--brand-color) 35%, var(--ink));
   background: color-mix(in srgb, var(--brand-color) 22%, var(--bg));
 }
-.tags .tag[aria-pressed="true"], .tags .tag:hover { box-shadow: inset 0 0 0 1px currentColor; }
-#choices [aria-pressed="true"] { background: var(--brand-text, var(--ink)); color: var(--bg); box-shadow: none; }
+.tags .tag:hover { box-shadow: inset 0 0 0 1px currentColor; }
+#choices [aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+#choices .brand-tag[aria-pressed="true"], #chosen .brand-tag { background: var(--brand-active); color: #fff; }
 #chosen .tag::after, #detail.editing #paper-tags .tag::after { content: "×"; margin-left: 7px; font-size: 1.25em; line-height: 1; }
 .meta { gap: 12px; color: var(--muted); line-height: 1.35; justify-content: space-between; }
 .meta, .meta time { font-size: .82rem; font-weight: 450; }
