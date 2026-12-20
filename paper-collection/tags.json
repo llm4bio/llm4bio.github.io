@@ -695,6 +695,7 @@
     "LLM",
     "Agent",
     "Benchmark",
-    "Biology"
+    "Biology",
+    "Antibody"
   ]
 }
