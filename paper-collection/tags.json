@@ -612,6 +612,7 @@
     "OpenAI",
     "Biology",
     "LLM",
-    "Protein"
+    "Protein",
+    "Mutation"
   ]
 }
