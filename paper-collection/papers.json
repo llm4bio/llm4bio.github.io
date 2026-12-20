@@ -574,7 +574,8 @@
     "url": "https://www.nature.com/articles/s41592-026-03340-2.pdf",
     "links": [
       "https://github.com/RosettaCommons/RFDpoly"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "bae65b08ba4e",
