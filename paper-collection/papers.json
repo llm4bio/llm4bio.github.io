@@ -649,7 +649,8 @@
     "url": "https://arxiv.org/pdf/2612.08478",
     "links": [
       "https://github.com/apple-aiml-research/ml-simplefold"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "a2065d8adc9d",
