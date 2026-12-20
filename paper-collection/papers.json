@@ -434,7 +434,8 @@
     "url": "https://www.nature.com/articles/s41587-026-03424-6.pdf",
     "links": [
       "https://www.nature.com/articles/s41587-026-03424-6"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "56f2a7d45543",
@@ -900,7 +901,8 @@
       "AI"
     ],
     "url": "https://www.nature.com/articles/s41591-026-04791-y",
-    "links": []
+    "links": [],
+    "collection": "refs"
   },
   {
     "id": "6a2c93491ce8",
@@ -2307,6 +2309,15 @@
         "id": "56496cc93cb1"
       }
     ]
+  },
+  {
+    "id": "f226959a357f",
+    "date": "2026-03-06",
+    "title": "Autoresearch",
+    "source": "Andrej Karpathy",
+    "tags": [],
+    "url": "https://github.com/karpathy/autoresearch",
+    "links": []
   },
   {
     "id": "9d8f6fac560f",
