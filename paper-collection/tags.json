@@ -774,6 +774,7 @@
     "LLM",
     "OpenAI",
     "Benchmark",
-    "Biology"
+    "Biology",
+    "Computational"
   ]
 }
