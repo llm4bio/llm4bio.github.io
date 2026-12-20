@@ -675,6 +675,7 @@
     "Clinical"
   ],
   "7890fbd38fe6": [
-    "Agent"
+    "Agent",
+    "Lab-in-the-loop"
   ]
 }
