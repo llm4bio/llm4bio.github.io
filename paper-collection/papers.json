@@ -2053,6 +2053,24 @@
     ]
   },
   {
+    "id": "1250240472ae",
+    "date": "2026-06-17",
+    "title": "Maria",
+    "source": "Molecule.one",
+    "tags": [],
+    "url": "https://molecule.one/",
+    "links": [],
+    "dateBasis": "documented",
+    "credit": {
+      "The Maria System · Molecule.one": "https://molecule.one/research"
+    },
+    "related": [
+      {
+        "id": "db6818ef161a"
+      }
+    ]
+  },
+  {
     "id": "ec769ba64b8e",
     "date": "2026-06-09",
     "title": "Computational Chemistry Agent Skills",

@@ -146,7 +146,7 @@ function metadata(time, paper) {
   time.title = text('Publication date', '发表日期');
   if (paper.dateBasis === 'documented') {
     time.textContent = text('By ', '见于 ') + time.textContent;
-    time.title = text('Documented by this date in the linked LatchBio post', '所链接的 LatchBio 官方文章已于此日提及该平台');
+    time.title = text('The linked article mentions this platform by this date', '关联文章已于此日公开提及该平台');
   }
 }
 
