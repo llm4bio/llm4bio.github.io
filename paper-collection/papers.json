@@ -591,7 +591,8 @@
     "url": "https://www.nature.com/articles/s41592-026-03313-5.pdf",
     "links": [
       "https://github.com/baker-laboratory/NA-MPNN"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "df2f590483fc",
