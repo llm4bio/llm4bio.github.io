@@ -470,7 +470,8 @@
     ],
     "credit": {
       "PDBe · 7B4T": "https://www.ebi.ac.uk/pdbe/entry/pdb/7b4t"
-    }
+    },
+    "collection": "refs"
   },
   {
     "id": "b6b1c7c0ea73",
