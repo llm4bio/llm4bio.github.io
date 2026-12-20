@@ -771,6 +771,7 @@
     "Claude"
   ],
   "03962c1e40bf": [
-    "LLM"
+    "LLM",
+    "OpenAI"
   ]
 }
