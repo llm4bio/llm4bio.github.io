@@ -1298,17 +1298,6 @@
     ]
   },
   {
-    "id": "85813e8414b0",
-    "date": "2026-11-11",
-    "title": "Finetuning Open Models' Scientific Behavior with Steering Vectors",
-    "source": "Phylo",
-    "tags": [],
-    "url": "https://phylo.bio/research/steering-open-models",
-    "links": [
-      "https://huggingface.co/phylobio/DeepSeek-V4.1-Flash-epistemic-lora"
-    ]
-  },
-  {
     "id": "b5761e459d31",
     "date": "2026-11-10",
     "title": "Tetra-1",
