@@ -524,11 +524,6 @@
     "links": [
       "https://arxiv.org/abs/2612.05675",
       "https://github.com/phylobio/llm-protein-structure"
-    ],
-    "related": [
-      {
-        "id": "ffa70e95fa0d"
-      }
     ]
   },
   {
@@ -709,22 +704,6 @@
     "url": "https://github.com/LG-FrontierAI/FrontierDrugBench/blob/main/docs/FrontierDrugBench.pdf",
     "links": [
       "https://github.com/LG-FrontierAI/FrontierDrugBench"
-    ]
-  },
-  {
-    "id": "ffa70e95fa0d",
-    "date": "2026-12-04",
-    "title": "Compressing the World",
-    "source": "Xinming Tu",
-    "tags": [
-      "Xinming Tu"
-    ],
-    "url": "https://xinmingtu.cn/blog/2026/compressing-the-world/",
-    "links": [],
-    "related": [
-      {
-        "id": "aaa142349536"
-      }
     ]
   },
   {
