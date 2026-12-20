@@ -1328,14 +1328,22 @@
   {
     "id": "461494e6e59b",
     "date": "2026-11-09",
-    "title": "Claude Mythos 5.2 predicts the structure of a therapy capsid",
+    "title": "AAV capsid structure prediction with Claude Mythos 5.2",
     "source": "Claude",
     "tags": [
       "Amir"
     ],
     "url": "https://www.youtube.com/watch?v=FMbXUxn_nBw",
-    "links": [
-      "https://x.com/amirshanehsaz/status/2119874076768674089"
+    "links": [],
+    "related": [
+      {
+        "url": "https://x.com/amirshanehsaz/status/2119874076768674089",
+        "label": "Amir on X"
+      },
+      {
+        "url": "https://x.com/claudeai/status/2119867126613954736",
+        "label": "Claude on X"
+      }
     ]
   },
   {
