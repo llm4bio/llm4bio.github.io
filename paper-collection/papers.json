@@ -2031,17 +2031,6 @@
     "links": []
   },
   {
-    "id": "ca678838dcb1",
-    "date": "2026-06-23",
-    "title": "Phylo Brings the NVIDIA BioNeMo Ecosystem into Biomni Lab",
-    "source": "Phylo",
-    "tags": [],
-    "url": "https://phylo.bio/blog/bionemo",
-    "links": [
-      "https://github.com/nvidia-bionemo/bionemo-agent-toolkit"
-    ]
-  },
-  {
     "id": "985eecf342c2",
     "date": "2026-06-17",
     "title": "LifeSciBench",
