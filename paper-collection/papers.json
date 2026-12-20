@@ -50,7 +50,8 @@
     "url": "https://www.nature.com/articles/d41586-026-04072-1",
     "links": [
       "https://doi.org/10.1016/j.cell.2026.11.004"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "9d352fa07f91",
@@ -402,7 +403,8 @@
       "Immunology"
     ],
     "url": "https://www.nature.com/articles/s41591-026-04780-1",
-    "links": []
+    "links": [],
+    "collection": "refs"
   },
   {
     "id": "9c250fe2d31c",
@@ -446,7 +448,8 @@
     "url": "https://www.nature.com/articles/d41586-026-03918-y.pdf",
     "links": [
       "https://www.nature.com/articles/d41586-026-03918-y"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "94ddb5de4834",
@@ -606,7 +609,8 @@
     "url": "https://www.biorxiv.org/content/10.64898/2026.12.03.771265v1.full.pdf",
     "links": [
       "https://github.com/ronboger/zerop"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "9c53ec6b10a5",
@@ -810,7 +814,8 @@
     "url": "https://www.nature.com/articles/s41586-026-11306-9.pdf",
     "links": [
       "https://www.nature.com/articles/s41586-026-11306-9"
-    ]
+    ],
+    "collection": "refs"
   },
   {
     "id": "1cc20409df4c",
@@ -915,7 +920,8 @@
     "credit": {
       "Graphical abstract · Lone et al. (2026)": "https://doi.org/10.1016/j.cell.2026.11.004",
       "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
-    }
+    },
+    "collection": "refs"
   },
   {
     "id": "0b449d6eb34a",
@@ -1591,7 +1597,8 @@
       "News"
     ],
     "url": "https://www.nature.com/articles/d41586-026-02964-w",
-    "links": []
+    "links": [],
+    "collection": "refs"
   },
   {
     "id": "9d54fb219e9b",

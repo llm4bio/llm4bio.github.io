@@ -68,6 +68,15 @@ const hues = new Map(Object.entries({
   'Non-ergodicity': 16, Anharmonicity: 20, Ergodicity: 333, Entropy: 338, Aging: 342
 }));
 
+// Match whole tag names. GLM here denotes genome language models.
+const brandColors = new Map(Object.entries({
+  claude: '#d97757', anthropic: '#d97757',
+  openai: 'var(--ink)', chatgpt: 'var(--ink)', gpt: 'var(--ink)',
+  google: '#4285f4', gemini: '#4285f4', deepmind: '#4285f4', 'google deepmind': '#4285f4',
+  qwen: '#082dff', nvidia: '#76b900', tencent: '#0053e0',
+  apple: '#555', phylo: 'var(--ink)', biomni: 'var(--ink)', xaira: '#002f6c'
+}));
+
 function hue(name) {
   if (hues.has(name)) return hues.get(name);
   let hash = 0;
@@ -79,7 +88,13 @@ function tagButton(name, action, description) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'tag';
-  button.style.setProperty('--hue', hue(name));
+  const brandColor = brandColors.get(name.trim().toLowerCase());
+  if (brandColor) {
+    button.classList.add('brand-tag');
+    button.style.setProperty('--brand-color', brandColor);
+  } else {
+    button.style.setProperty('--hue', hue(name));
+  }
   button.textContent = name;
   button.title = description + name;
   button.setAttribute('aria-label', button.title);
