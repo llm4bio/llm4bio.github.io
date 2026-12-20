@@ -2655,22 +2655,6 @@
     ]
   },
   {
-    "id": "63fdf462d43d",
-    "date": "2025-07-02",
-    "title": "Anthropic X Biomni: Accelerating Biomedical Discoveries 100x Faster",
-    "source": "Stanford · Biomni",
-    "tags": [],
-    "url": "https://biomni.stanford.edu/blog/biomni-anthropic-collaboration",
-    "links": [
-      "https://claude.com/customers/biomni"
-    ],
-    "related": [
-      {
-        "id": "a318994dee92"
-      }
-    ]
-  },
-  {
     "id": "b07e03a111ca",
     "date": "2025-06-25",
     "title": "AlphaGenome",
