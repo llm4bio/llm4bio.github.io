@@ -1385,20 +1385,6 @@
     ]
   },
   {
-    "id": "2aa25301e961",
-    "date": "2026-11-05",
-    "title": "Introducing Biomni Lab API: Programmatic access to agentic science",
-    "source": "Phylo",
-    "tags": [],
-    "url": "https://phylo.bio/blog/biomni-lab-api",
-    "links": [],
-    "related": [
-      {
-        "id": "5349fba3fffa"
-      }
-    ]
-  },
-  {
     "id": "49b5a8702a50",
     "date": "2026-11-04",
     "title": "Investigating vault particles with Claude",
