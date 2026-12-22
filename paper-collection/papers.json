@@ -641,6 +641,59 @@
     ]
   },
   {
+    "id": "bd2ea9df98f0",
+    "date": "2026-12-07",
+    "title": "Lilly TuneLab and AI in drug discovery at Innovation Day 2026",
+    "source": "Eli Lilly",
+    "tags": [
+      "News",
+      "AI",
+      "Drug discovery",
+      "Antibody",
+      "Lilly"
+    ],
+    "url": "https://lillyinnovationday2026.gcs-web.com/static-files/d630bf54-d0e7-48e2-9db1-5d6d0bb154eb#page=8",
+    "links": [],
+    "related": [
+      {
+        "url": "https://tunelab.lilly.com/news",
+        "label": "TuneLab News"
+      },
+      {
+        "url": "https://lilly.mediaroom.com/2026-12-07-Lilly-to-showcase-depth-and-breadth-of-clinical-stage-pipeline-at-Innovation-Day-2026",
+        "label": "Dec 7 · Lilly press release"
+      },
+      {
+        "url": "https://aimmediahouse.com/pharma/lilly-says-ai-can-find-antibodies-without-animal-experiments",
+        "label": "Dec 8 · AI antibody discovery"
+      },
+      {
+        "url": "https://aimmediahouse.com/pharma/lilly-unveils-how-its-ai-models-flag-uncertain-predictions",
+        "label": "Dec 10 · TuneLab white papers"
+      },
+      {
+        "url": "https://lillyinnovationday2026.gcs-web.com/static-files/d630bf54-d0e7-48e2-9db1-5d6d0bb154eb#page=10",
+        "label": "Lilly design to binder · 6 → 3 mo"
+      },
+      {
+        "url": "https://www.drugdiscoverytrends.com/lillys-tunelab-passes-150-members-as-partners-expand-its-training-set-by-30/",
+        "label": "TuneLab · 150+ biotechs"
+      },
+      {
+        "url": "https://tunelab.lilly.com/",
+        "label": "Lilly TuneLab"
+      },
+      {
+        "url": "https://tunelab.lilly.com/products",
+        "label": "Models & white papers"
+      }
+    ],
+    "credit": {
+      "Lilly Innovation Day 2026 · Differentiated R&D Strategy, p. 8": "https://lillyinnovationday2026.gcs-web.com/media/presentations"
+    },
+    "collection": "refs"
+  },
+  {
     "id": "20329768ba89",
     "date": "2026-12-07",
     "title": "Benchmarking MSA pairing for protein–protein complex structure prediction reveals a depth-over-pairing principle for AlphaFold3",
