@@ -97,6 +97,30 @@
     }
   },
   {
+    "id": "700f6a849774",
+    "date": "2026-12-19",
+    "title": "Genome-JEPA: Can JEPA improve DNA sequence design?",
+    "source": "Weimin Wu",
+    "tags": [
+      "DNA",
+      "GLM",
+      "Design"
+    ],
+    "url": "https://weiminwu2000.github.io/blog/genome-jepa.html",
+    "links": [
+      "https://github.com/WeiminWu2000/Genome_JEPA"
+    ],
+    "related": [
+      {
+        "url": "https://weiminwu2000.github.io/blog/genome-jepa.html#results",
+        "label": "Model performance"
+      }
+    ],
+    "credit": {
+      "Weimin Wu · Genome-JEPA research notes": "https://weiminwu2000.github.io/blog/assets/genome-jepa/jepa-method.png"
+    }
+  },
+  {
     "id": "63b7273cbd9c",
     "date": "2026-12-17",
     "title": "Claude Conjectures",
@@ -1203,10 +1227,20 @@
       "Optimization",
       "Amir"
     ],
-    "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v1.full.pdf",
+    "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2.full.pdf",
     "links": [
       "https://github.com/anthropics/uplifting-biomolecular-modeling",
       "https://x.com/amirshanehsaz/status/2130790800930005183"
+    ],
+    "related": [
+      {
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2",
+        "label": "bioRxiv preprint · v2"
+      },
+      {
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v1.full.pdf",
+        "label": "PDF · v1"
+      }
     ]
   },
   {
@@ -1876,6 +1910,12 @@
       "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
       "https://github.com/anthropics/uplifting-biomolecular-modeling",
       "https://x.com/amirshanehsaz/status/2100737049003470959"
+    ],
+    "related": [
+      {
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2",
+        "label": "bioRxiv preprint · v2"
+      }
     ]
   },
   {
