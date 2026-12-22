@@ -241,6 +241,25 @@
     ]
   },
   {
+    "id": "7e6362c63f62",
+    "date": "2026-12-16",
+    "title": "Introducing ClinicianBench: Evaluating Agents on End-to-End Patient Care in a Realistic EHR",
+    "source": "Alterra Labs Research",
+    "tags": [],
+    "url": "https://www.alterralabs.com/blog/clinician-bench",
+    "links": [],
+    "related": [
+      {
+        "url": "https://www.alterralabs.com/blog/clinician-bench#sample-task",
+        "label": "Sample tasks"
+      },
+      {
+        "url": "https://www.alterralabs.com/blog/clinician-bench#results",
+        "label": "Model performance"
+      }
+    ]
+  },
+  {
     "id": "a2ed79bf1588",
     "date": "2026-12-16",
     "title": "OCDDE",
@@ -2098,6 +2117,20 @@
     "url": "https://www.nature.com/articles/s41592-026-03137-3",
     "links": [],
     "collection": "refs"
+  },
+  {
+    "id": "b520d56ec264",
+    "date": "2026-08-08",
+    "title": "ClinicalBench: Can LLMs Beat Traditional ML Models in Clinical Prediction?",
+    "source": "Canyu Chen et al., KDD 2026",
+    "tags": [],
+    "url": "https://clinicalbench.github.io/",
+    "links": [
+      "https://doi.org/10.1145/3770855.3818831",
+      "https://arxiv.org/abs/2411.06469",
+      "https://arxiv.org/pdf/2411.06469",
+      "https://github.com/canyuchen/ClinicalBench"
+    ]
   },
   {
     "id": "f46063b2f94d",
