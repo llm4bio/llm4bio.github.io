@@ -1,5 +1,29 @@
 [
   {
+    "id": "3a2301981657",
+    "date": "2026-12-22",
+    "title": "ProtMotion-JEPA | Can a model anticipate a protein opening?",
+    "source": "Weimin Wu",
+    "tags": [],
+    "url": "https://weiminwu2000.github.io/blog/protmotion-jepa.html",
+    "links": [
+      "https://github.com/WeiminWu2000/ProtMotion-JEPA"
+    ],
+    "related": [
+      {
+        "url": "https://weiminwu2000.github.io/blog/protmotion-jepa.html#movie",
+        "label": "Interactive demo"
+      },
+      {
+        "url": "https://weiminwu2000.github.io/blog/protmotion-jepa.html#results",
+        "label": "Model performance"
+      }
+    ],
+    "credit": {
+      "Weimin Wu · ProtMotion-JEPA research notes": "https://weiminwu2000.github.io/blog/assets/protmotion-jepa/method.png"
+    }
+  },
+  {
     "id": "6fea2d69cbca",
     "date": "2026-12-22",
     "title": "BioSecBench-Optimization-Protein",
