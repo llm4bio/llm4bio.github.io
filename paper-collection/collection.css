@@ -228,6 +228,8 @@ dialog {
 dialog::backdrop { background: #0e16267d; }
 .close { min-width: 34px; top: 16px; right: 16px; }
 .reading { padding: 23px 28px 28px; }
+#detail .meta time { margin-left: auto; }
+#detail:not(.editing) .meta .close { position: static; flex: none; }
 #detail.editing #cover, #detail.editing #credit { display: none; }
 #detail.editing .meta { margin-right: 45px; }
 #title-editor { margin: 14px 0; }

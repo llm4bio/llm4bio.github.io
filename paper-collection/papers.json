@@ -1,5 +1,104 @@
 [
   {
+    "id": "94d252c179ad",
+    "date": "2026-12-21",
+    "title": "Claude Opus 5.6 and Sonnet 5.6: Life Sciences",
+    "source": "Anthropic",
+    "tags": [
+      "LLM",
+      "Claude",
+      "Biology",
+      "Benchmark",
+      "AI4Science"
+    ],
+    "url": "https://llm4bio.github.io/paper-collection/pdfs/claude-opus-sonnet-5-6-life-sciences.pdf",
+    "links": [],
+    "related": [
+      {
+        "url": "https://gdpx.semianalysis.com/?domain=biology#leaderboard",
+        "label": "GDPx Biology · Opus 30.8%"
+      },
+      {
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=262",
+        "label": "Protein domains · Opus 97.1%"
+      },
+      {
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=261",
+        "label": "Binder design · Opus 88.9%"
+      },
+      {
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=260",
+        "label": "SpatialBench · Sonnet 83.3%"
+      },
+      {
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=23",
+        "label": "RNA design · p. 23"
+      },
+      {
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=28",
+        "label": "Lab video · Opus 8/8 attempts"
+      },
+      {
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "label": "Anthropic announcement"
+      }
+    ],
+    "credit": {
+      "Anthropic system card · Fig. 8.18.11.A, pp. 264–265": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=264"
+    },
+    "collection": "refs"
+  },
+  {
+    "id": "9b8db670bd3e",
+    "date": "2026-12-21",
+    "title": "GPT-Ada: Biology and AI for Science",
+    "source": "OpenAI",
+    "tags": [
+      "LLM",
+      "OpenAI",
+      "Biology",
+      "Benchmark",
+      "AI4Science"
+    ],
+    "url": "https://llm4bio.github.io/paper-collection/pdfs/gpt-ada-biology.pdf",
+    "links": [],
+    "related": [
+      {
+        "url": "https://gdpx.semianalysis.com/?domain=biology#leaderboard",
+        "label": "GDPx Biology · 33.3%"
+      },
+      {
+        "url": "https://deploymentsafety.openai.com/gpt-ada/additional-informational-assessments#exploratory-evaluation-eureka-bench",
+        "label": "EUREKA-Bench · 108.67"
+      },
+      {
+        "url": "https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-assess-critical-biological-and-chemical-capabilities#shp2-protein-function-prediction",
+        "label": "SHP2 · R² 0.4316"
+      },
+      {
+        "url": "https://gdpx.semianalysis.com/?domain=materials-science#leaderboard",
+        "label": "GDPx Materials · 64.0%"
+      },
+      {
+        "url": "https://openai.com/index/gpt-ada-physics/",
+        "label": "Physics · two preprints"
+      },
+      {
+        "url": "https://openai.com/index/voyager/",
+        "label": "OpenAI Voyager"
+      },
+      {
+        "url": "https://deploymentsafety.openai.com/gpt-ada",
+        "label": "GPT-Ada system card"
+      }
+    ],
+    "cover": "chart",
+    "credit": {
+      "SemiAnalysis GDPx v1.0 · 21 Dec 2026": "https://gdpx.semianalysis.com/?domain=biology#leaderboard"
+    },
+    "collection": "refs"
+  },
+  {
     "id": "63b7273cbd9c",
     "date": "2026-12-17",
     "title": "Claude Conjectures",
@@ -2315,6 +2414,28 @@
         "id": "56496cc93cb1"
       }
     ]
+  },
+  {
+    "id": "a649a3ea685a",
+    "date": "2026-03-12",
+    "title": "PEGASUS: Unlocking Polarity in Cell-Permeable Cyclic Peptides Using AI Models Built on Massively Parallel Biological Assays",
+    "source": "Journal of Medicinal Chemistry",
+    "tags": [
+      "Cyclic Peptide",
+      "Cell Permeability"
+    ],
+    "url": "https://doi.org/10.1021/acs.jmedchem.5c01836",
+    "links": [],
+    "related": [
+      {
+        "url": "https://mp.weixin.qq.com/s/zswvY32DSUqxPgd2eHlopg",
+        "label": "微信解读"
+      }
+    ],
+    "credit": {
+      "Graphical abstract · Baker C, Acquah FA, Chivukula LG, et al. J. Med. Chem. 2026, 69(5), 5175–5198.": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12990040/"
+    },
+    "collection": "refs"
   },
   {
     "id": "f226959a357f",

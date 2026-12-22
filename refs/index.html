@@ -17,9 +17,9 @@
   <link rel="preload" href="../paper-collection/tags.json?v=17" as="fetch" crossorigin>
   <link rel="modulepreload" href="../paper-collection/tag-store.js?v=17">
   <link rel="stylesheet" href="../style.css?v=8">
-  <link rel="stylesheet" href="../paper-collection/collection.css?v=23">
+  <link rel="stylesheet" href="../paper-collection/collection.css?v=24">
   <script src="../appearance.js?v=7" defer></script>
-  <script type="module" src="../paper-collection/collection.js?v=24"></script>
+  <script type="module" src="../paper-collection/collection.js?v=25"></script>
 </head>
 <body id="top" data-collection="refs">
   <main>
@@ -85,12 +85,14 @@
     </article>
   </template>
   <dialog id="detail" aria-labelledby="paper-title">
-    <button class="close" autofocus>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
-    </button>
     <img id="cover" width="800" height="450" alt="">
     <div class="reading">
-      <div class="meta"><span id="source"></span><time></time></div>
+      <div class="meta">
+        <span id="source"></span><time></time>
+        <button class="close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
       <h2 id="paper-title"></h2>
       <div id="title-editor" hidden>
         <label for="title-input" data-zh="标题">Title</label>

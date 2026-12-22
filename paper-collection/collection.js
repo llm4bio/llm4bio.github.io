@@ -922,7 +922,11 @@ async function loadCollection() {
   const [records, labels] = await Promise.all([data.json(), tags.json()]);
   displayCollection(records, labels);
   $('#status').hidden = true;
-  if (window.top === window) return;
+  if (window.top === window) {
+    const paper = catalog.get(new URLSearchParams(location.search).get('paper'));
+    if (cards.has(paper)) showPaper(paper);
+    return;
+  }
   owner = await verification;
   if (owner) {
     otherCollection.href = owner.otherCollection;
