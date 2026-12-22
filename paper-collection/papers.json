@@ -668,12 +668,28 @@
         "label": "Dec 8 · AI antibody discovery"
       },
       {
-        "url": "https://aimmediahouse.com/pharma/lilly-unveils-how-its-ai-models-flag-uncertain-predictions",
-        "label": "Dec 10 · TuneLab white papers"
-      },
-      {
         "url": "https://lillyinnovationday2026.gcs-web.com/static-files/d630bf54-d0e7-48e2-9db1-5d6d0bb154eb#page=10",
         "label": "Lilly design to binder · 6 → 3 mo"
+      },
+      {
+        "url": "https://www.linkedin.com/posts/krishna-chodavarapu-1a92a04_lillytunelab-biotech-drugdiscovery-activity-7536132409025515521-FhHB",
+        "label": "Dec 8 · White paper release"
+      },
+      {
+        "url": "https://e.lilly/chemlab",
+        "label": "ChemLab predictions · PDF"
+      },
+      {
+        "url": "https://e.lilly/explain-wp",
+        "label": "ChemLab explainability · PDF"
+      },
+      {
+        "url": "https://e.lilly/tunelab-uq",
+        "label": "Prediction uncertainty · PDF"
+      },
+      {
+        "url": "https://aimmediahouse.com/pharma/lilly-unveils-how-its-ai-models-flag-uncertain-predictions",
+        "label": "Dec 10 · White paper coverage"
       },
       {
         "url": "https://www.drugdiscoverytrends.com/lillys-tunelab-passes-150-members-as-partners-expand-its-training-set-by-30/",
