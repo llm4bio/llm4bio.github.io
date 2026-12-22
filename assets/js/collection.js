@@ -912,11 +912,13 @@ function displayCollection(records, tags) {
 
 async function loadCollection() {
   if (openEditor()) return;
+  // A failed counter request must never prevent loading the collection.
+  import('./counters.js?v=1').catch(() => {});
   const verification = connectOwner().catch(error => {
     notify(errorMessage(error));
     return null;
   });
-  const [data, tags] = await Promise.all(['papers.json?v=17', 'tags.json?v=17'].map(file =>
+  const [data, tags] = await Promise.all(['papers.json?v=18', 'tags.json?v=17'].map(file =>
     fetch(new URL(file, collectionRoot), {cache: 'no-cache'})
   ));
   if (!data.ok || !tags.ok) throw new Error('collection');

@@ -95,6 +95,37 @@ nav a:hover, footer a:hover { color: var(--accent); }
 button { justify-content: center; height: 38px; min-width: 38px; border-radius: 24px; }
 #language { font-size: .89rem; font-weight: 510; padding-inline: 10px; }
 
+/* Site-wide visitor and support totals */
+#site-stats, #site-stats .visitors, #like { display: flex; align-items: center; gap: 6px; }
+#site-stats {
+  --heart: #bc3155;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 4px 17px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-theme="dark"] #site-stats { --heart: #ff94ab; }
+#site-stats b { font-weight: 560; }
+#site-stats svg { width: 18px; height: 18px; }
+#site-stats .visitors b { color: var(--body); }
+#like {
+  height: 38px;
+  padding-inline: 13px;
+  font-weight: 500;
+  border: 1px solid color-mix(in srgb, var(--heart) 25%, var(--bg));
+  color: var(--heart);
+  opacity: 1;
+}
+#like:is(:enabled:hover, :focus-visible, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--heart) 9%, var(--bg));
+  border-color: color-mix(in srgb, var(--heart) 48%, var(--bg));
+}
+#like[aria-pressed="true"] svg { fill: currentColor; }
+#like:disabled { cursor: default; }
+
 /* Profile */
 .profile {
   display: grid;
@@ -244,6 +275,9 @@ footer a { gap: 5px; }
 }
 @media (max-width: 550px) {
   :root { --site-width: calc(100% - 32px); }
+  #like { height: 44px; }
+  #about footer { flex-wrap: wrap; row-gap: 16px; }
+  footer #site-stats { flex-basis: 100%; order: -1; }
 }
 @media (max-width: 500px) {
   nav a:first-child { display: none; }

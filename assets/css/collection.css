@@ -15,8 +15,10 @@ html:not(:has(header)) { scroll-padding-top: 20px; }
 footer .tools { margin-left: 0; }
 .heading, .heading-title, .toolbar, .query, .year-select, #applied,
 .meta, .resources, .resources a, .edit-line { display: flex; align-items: center; }
-.heading { gap: 20px; justify-content: space-between; padding-block: 40px 22px; }
+.heading { gap: 20px; flex-wrap: wrap; justify-content: space-between; padding-block: 40px 22px; }
 .heading-title { gap: 13px; align-items: baseline; flex-wrap: wrap; }
+.heading #site-stats { margin-right: auto; }
+.heading #site-stats::before { content: ""; height: 20px; border-left: 1px solid var(--line); }
 #other-collection { font-size: .94rem; font-weight: 500; color: var(--accent); }
 #other-collection:hover { text-decoration: underline; }
 h1 { font-size: clamp(2rem, 3.1vw, 2.75rem); font-weight: 530; letter-spacing: -.035em; }
@@ -335,16 +337,22 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
 @media (max-width: 1120px) {
   #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (max-width: 1090px) {
+  .heading #site-stats { margin-right: 0; }
+  .heading #site-stats::before { display: none; }
+  .heading:has(#site-stats:not([hidden])) .toolbar { flex-basis: 100%; }
+  .query { flex: 1; }
+}
 @media (max-width: 940px) {
-  .heading { flex-wrap: wrap; padding-block: 34px 24px; }
+  .heading { padding-block: 34px 24px; }
   .toolbar { flex-grow: 1; }
-  .query { flex: 1; min-width: 230px; }
+  .query { min-width: 230px; }
   .card-body { padding: 13px; }
   .card h2, .card h2:lang(zh) { font-size: 1.02rem; }
 }
 @media (max-width: 795px) {
   #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .heading-title, .toolbar { width: 100%; }
+  .toolbar { width: 100%; }
   .card-body { padding: 16px; }
 }
 @media (max-width: 700px) {
@@ -354,6 +362,10 @@ dialog input { border: 1px solid var(--line); padding: 0 12px; width: 100%; min-
   .reading { padding: 22px; }
   #paper-title, #paper-title:lang(zh) { font-size: 1.32rem; }
   .meta, .meta time { font-size: .79rem; }
+}
+@media (max-width: 640px) {
+  .heading-title { width: 100%; }
+  .heading #site-stats { margin-block: -6px; }
 }
 @media (max-width: 550px) {
   #grid { grid-template-columns: 1fr; }
