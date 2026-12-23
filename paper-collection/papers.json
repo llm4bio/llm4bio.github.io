@@ -1,5 +1,26 @@
 [
   {
+    "id": "ced6a6ad348c",
+    "date": "2026-12-22",
+    "title": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation",
+    "source": "Artificial Analysis",
+    "tags": [
+      "LLM",
+      "Benchmark",
+      "Biology"
+    ],
+    "url": "https://artificialanalysis.ai/articles/vials-aa-v2",
+    "links": [
+      "https://x.com/ArtificialAnlys/status/2135507990325174478"
+    ],
+    "related": [
+      {
+        "url": "https://artificialanalysis.ai/evaluations/vials-aa",
+        "label": "VIALS-AA v2 leaderboard"
+      }
+    ]
+  },
+  {
     "id": "19eecf856bfd",
     "date": "2026-12-22",
     "title": "Introducing DarkLabBench: can a team of agents run a wet lab autonomously?",
