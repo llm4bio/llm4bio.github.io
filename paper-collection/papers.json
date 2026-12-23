@@ -219,6 +219,43 @@
     }
   },
   {
+    "id": "5a4903dde7b5",
+    "date": "2026-12-17",
+    "title": "AbLab: A Multi-Instance, Multi-Task Model for Antibody Developability Predictions",
+    "source": "Eli Lilly, bioRxiv",
+    "tags": [
+      "Antibody",
+      "Developability",
+      "Lilly",
+      "TuneLab",
+      "Drug discovery"
+    ],
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1",
+    "links": [
+      "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf",
+      "https://doi.org/10.64898/2026.12.16.773401"
+    ],
+    "related": [
+      {
+        "url": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf#page=12",
+        "label": "Fig. 5 · AbLab v1 vs v2 (22 tasks)"
+      },
+      {
+        "url": "https://e.lilly/tunelab-uq",
+        "label": "TuneLab uncertainty · PDF"
+      },
+      {
+        "url": "https://llm4bio.github.io/refs/?view=read&paper=bd2ea9df98f0",
+        "label": "Lilly TuneLab · News"
+      }
+    ],
+    "credit": {
+      "Fig. 3 (cropped) · Kannan et al. (2026)": "https://www.biorxiv.org/content/10.64898/2026.12.16.773401v1.full.pdf#page=8",
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "collection": "refs"
+  },
+  {
     "id": "63b7273cbd9c",
     "date": "2026-12-17",
     "title": "Claude Conjectures",
