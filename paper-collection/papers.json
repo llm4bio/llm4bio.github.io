@@ -1,5 +1,50 @@
 [
   {
+    "id": "19eecf856bfd",
+    "date": "2026-12-22",
+    "title": "Introducing DarkLabBench: can a team of agents run a wet lab autonomously?",
+    "source": "Valen Labs",
+    "tags": [],
+    "url": "https://valenlabs.com/darklabbench",
+    "links": [
+      "https://x.com/dominik_scherm/status/2135467490289610796"
+    ]
+  },
+  {
+    "id": "761d2d860c12",
+    "date": "2026-12-22",
+    "title": "MSA-free protein folding with a diffusion language model and a learned structure head",
+    "source": "Anindyadeep Sannigrahi · X",
+    "tags": [
+      "LLM",
+      "Protein",
+      "Folding"
+    ],
+    "url": "https://x.com/anindyadeeps/status/2135461987484323915",
+    "links": []
+  },
+  {
+    "id": "b2c7b0be0d4a",
+    "date": "2026-12-22",
+    "title": "0p-Atlas · Mapping the Universe of Folds",
+    "source": "Ron Boger",
+    "tags": [],
+    "url": "https://atlas.0psearch.com/",
+    "links": [
+      "https://github.com/ronboger/0p-atlas",
+      "https://x.com/ronboger/status/2135428036065636429"
+    ],
+    "related": [
+      {
+        "url": "https://doi.org/10.5281/zenodo.25535517",
+        "label": "Zenodo data"
+      },
+      {
+        "id": "3f27c8a423b0"
+      }
+    ]
+  },
+  {
     "id": "3a2301981657",
     "date": "2026-12-22",
     "title": "ProtMotion-JEPA | Can a model anticipate a protein opening?",
