@@ -820,6 +820,16 @@
     "url": "https://github.com/scaleapi/ai4sci-benchmark-public#readme-ov-file",
     "links": [
       "https://github.com/scaleapi/ai4sci-benchmark-public"
+    ],
+    "related": [
+      {
+        "url": "https://labs.scale.com/ai4science",
+        "label": "AI4Sci-Bench website"
+      },
+      {
+        "url": "https://labs.scale.com/leaderboard/ai4sci",
+        "label": "Leaderboard"
+      }
     ]
   },
   {
