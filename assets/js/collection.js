@@ -121,10 +121,9 @@ function tagsOf(paper) {
   return tags.filter(tag => typeof tag === 'string' && tag.trim());
 }
 
-// Source labels alone do not finish a review, even after the paper is opened.
-function needsTopic(paper) {
-  const tags = overrides[paper.id] ?? paper.tags ?? [];
-  return tags.every(tag => sourceTags.has(tag));
+// Count the effective tags before adding the editor-only Unread label.
+function needsReview(tags, unread = false) {
+  return tags.length < 2 && (unread || tags.every(tag => sourceTags.has(tag)));
 }
 
 const tagPriority = new Map([['LLM', 0], ['Protein', 1], [reviewTag, 3]]);
@@ -208,8 +207,8 @@ function makeCard(paper, index, parent = grid) {
 }
 
 function setReadState(paper) {
-  const {card, title} = cards.get(paper);
-  const unread = owner?.unread.has(paper.id) ?? false;
+  const {card, title, tags} = cards.get(paper);
+  const unread = tags.includes(reviewTag) && Boolean(owner?.unread.has(paper.id));
   card.classList.toggle('unread', unread);
   const label = (unread ? text('New · ', '新加入 · ') : '') + titleOf(paper);
   title.title = label;
@@ -230,8 +229,7 @@ function refresh() {
     const entry = cards.get(paper);
     const {card, more, group} = entry;
     const tags = tagsOf(paper);
-    // A tagged paper can be marked unread again without changing its public tags.
-    if (owner && (owner.unread.has(paper.id) || needsTopic(paper))) tags.push(reviewTag);
+    if (owner && needsReview(tags, owner.unread.has(paper.id))) tags.push(reviewTag);
     entry.tags = tags;
     for (const tag of tags) activeTags.add(tag);
     const title = titleOf(paper);
@@ -518,7 +516,7 @@ async function markRead(paper) {
     notify(text('Could not save reading status. Reopen to retry.', '已读状态保存失败，请重新打开这篇文章。'));
     return;
   }
-  if (cards.has(paper) && !needsTopic(paper)) refresh();
+  if (cards.get(paper)?.tags.includes(reviewTag)) refresh();
 }
 
 function showPaper(paper) {
@@ -561,7 +559,7 @@ function renderTags() {
     return;
   }
   tags.replaceChildren(...ordered.map(name => tagButton(name, removeTag, text('Remove ', '移除标签 '))));
-  if (needsTopic(current)) {
+  if (needsReview(draft)) {
     const status = document.createElement('span');
     status.textContent = reviewTag;
     status.style.setProperty('--hue', hue(reviewTag));
