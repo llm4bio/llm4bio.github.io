@@ -960,6 +960,8 @@
     "JEPA"
   ],
   "6fea2d69cbca": [
-    "LLM"
+    "LLM",
+    "Protein",
+    "Benchmark"
   ]
 }
