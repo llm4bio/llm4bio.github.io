@@ -379,7 +379,7 @@
   {
     "id": "9d352fa07f91",
     "date": "2026-12-17",
-    "title": "VIA-align, a fast structure aligner that finds shared domains in distant proteins",
+    "title": "VIA-align",
     "source": "Anthropic",
     "tags": [],
     "url": "https://conjectures.claude.com/methods/via-align",
