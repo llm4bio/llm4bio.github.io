@@ -1,5 +1,112 @@
 [
   {
+    "id": "ff87d55c2793",
+    "date": "2026-12-24",
+    "title": "Programmed mineralization of metal oxides by de novo–designed protein templates",
+    "source": "Science",
+    "tags": [],
+    "url": "https://www.science.org/doi/10.1126/science.aef4193",
+    "links": [
+      "https://doi.org/10.1126/science.aef4193"
+    ],
+    "related": [
+      {
+        "url": "https://www.biorxiv.org/content/10.1101/2024.06.24.600095v4",
+        "label": "bioRxiv v4"
+      },
+      {
+        "url": "https://www.bakerlab.org/2026/12/24/designed-proteins-usher-in-a-new-era-of-material-bioengineering/",
+        "label": "Baker Lab overview"
+      }
+    ],
+    "credit": {
+      "Baker Lab · illustration detail": "https://www.bakerlab.org/wp-content/uploads/2026/12/Materials-Visual-1.jpg"
+    }
+  },
+  {
+    "id": "d1c87faf3c2c",
+    "date": "2026-12-24",
+    "title": "Templating and confining calcium phosphate mineralization within designed protein assemblies",
+    "source": "Science",
+    "tags": [],
+    "url": "https://www.science.org/doi/10.1126/science.aef2946",
+    "links": [
+      "https://doi.org/10.1126/science.aef2946"
+    ],
+    "related": [
+      {
+        "url": "https://www.biorxiv.org/content/10.64898/2026.01.14.699524v4",
+        "label": "bioRxiv v4"
+      },
+      {
+        "url": "https://www.bakerlab.org/2026/12/24/designed-proteins-usher-in-a-new-era-of-material-bioengineering/",
+        "label": "Baker Lab overview"
+      }
+    ],
+    "credit": {
+      "Baker Lab · illustration detail": "https://www.bakerlab.org/wp-content/uploads/2026/12/Materials-Visual-1.jpg"
+    }
+  },
+  {
+    "id": "c8dd1b3e1390",
+    "date": "2026-12-24",
+    "title": "Introducing Cypress-1: a biological language model for characterizing viral variants",
+    "source": "Valthos",
+    "tags": [],
+    "url": "https://valthos.com/brief/introducing-cypress",
+    "links": [
+      "https://x.com/haydenmetsky/status/2136104255308087322"
+    ],
+    "credit": {
+      "Valthos · Cypress-1": "https://cdn.sanity.io/images/7yejczne/production/01656610eda220a01eeac79060f2df20d209dfdc-2048x1075.png"
+    }
+  },
+  {
+    "id": "65d92133d0c4",
+    "date": "2026-12-23",
+    "title": "FX-Bio-1215 joins Bohrium BioMaster",
+    "source": "The Endless Frontier",
+    "tags": [],
+    "url": "https://mp.weixin.qq.com/s?__biz=MzY4NjUwNTkxMg==&mid=2247483944&idx=1&sn=f2edfbf84c5518491d4a08e559e524c7",
+    "links": [],
+    "related": [
+      {
+        "url": "https://mp.weixin.qq.com/s?__biz=MzI4MzQzNDAxNQ==&mid=2247512431&idx=1&sn=506f05648af18ba43b1f3af17d2acae1",
+        "label": "深势科技 · 接入公告"
+      },
+      {
+        "url": "https://www.bohrium.com/bohrscience#expert-panel-bio",
+        "label": "BioMaster"
+      },
+      {
+        "url": "https://mp.weixin.qq.com/s/kJWHntkU4Zv54tTuZMcILA",
+        "label": "量子位 · 微信原文"
+      },
+      {
+        "url": "https://www.qbitai.com/2026/12/518952.html",
+        "label": "量子位 · 网页版"
+      }
+    ],
+    "credit": {
+      "DP Technology · FX-Bio-1215": "https://mmbiz.qpic.cn/mmbiz_jpg/AlloXAU2RsqAxLlT8f1PL7A0fv4QNH3nCPUBKGaiabvQdJZFc2vd9fOKxglET6E7RibNibdlYibKjFx1mTOvEiavlkRPJcnxW2C4eHBHIpnEDQfU/0?wx_fmt=jpeg"
+    }
+  },
+  {
+    "id": "c2c77174e7bf",
+    "date": "2026-12-23",
+    "title": "SysNeuroBench: LLMs in Systems Neuroscience",
+    "source": "Off Policy",
+    "tags": [],
+    "url": "https://offpolicyinc.com/work/ai-in-neuro/",
+    "links": [
+      "https://github.com/offpolicyinc/sysneurobench",
+      "https://x.com/BrainsAndTennis/status/2135968063904440360"
+    ],
+    "credit": {
+      "Peter Wang & Nico Christie · Off Policy": "https://offpolicyinc.com/og/ai-in-neuro.png"
+    }
+  },
+  {
     "id": "acb8d14481b8",
     "date": "2026-12-23",
     "title": "RSI-Eval",
@@ -2673,6 +2780,31 @@
         "id": "d2bd2897755f"
       }
     ]
+  },
+  {
+    "id": "178c62375acc",
+    "date": "2026-05-18",
+    "title": "Harnessing AtomisticSkills for Agentic Atomistic Research",
+    "source": "Learning Matter @ MIT",
+    "tags": [],
+    "url": "https://github.com/learningmatter-mit/AtomisticSkills/tree/main/skills",
+    "links": [
+      "https://arxiv.org/abs/2605.24002",
+      "https://x.com/biomedicalhacks/status/2135566059977462232"
+    ],
+    "related": [
+      {
+        "url": "https://learningmatter-mit.github.io/AtomisticSkills/",
+        "label": "Documentation"
+      },
+      {
+        "url": "https://learningmatter-mit.github.io/AtomisticSkillsBenchmark/",
+        "label": "Benchmark leaderboard"
+      }
+    ],
+    "credit": {
+      "Fig. 1 · Deng et al. (2026)": "https://arxiv.org/html/2605.24002v1#S1.F1"
+    }
   },
   {
     "id": "e7ad7d63cc46",
