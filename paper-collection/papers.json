@@ -62,6 +62,36 @@
     }
   },
   {
+    "id": "80ff61890402",
+    "date": "2026-12-24",
+    "title": "DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma",
+    "source": "SEEK-Bio",
+    "tags": [
+      "LLM",
+      "Benchmark",
+      "Agent",
+      "Biology",
+      "DNA",
+      "RNA",
+      "Protein"
+    ],
+    "url": "https://github.com/SEEK-Bio/DogmaBench",
+    "links": [
+      "https://arxiv.org/abs/2612.40388",
+      "https://huggingface.co/datasets/SEEK-Bio/DogmaBench"
+    ],
+    "related": [
+      {
+        "url": "https://dogmabench.com/",
+        "label": "Leaderboard"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.40388",
+        "label": "PDF"
+      }
+    ]
+  },
+  {
     "id": "65d92133d0c4",
     "date": "2026-12-23",
     "title": "FX-Bio-1215 joins Bohrium BioMaster",
