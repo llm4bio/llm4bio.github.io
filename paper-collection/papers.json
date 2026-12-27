@@ -116,6 +116,34 @@
     ]
   },
   {
+    "id": "3fd7e1e8c80c",
+    "date": "2026-12-24",
+    "title": "Abandonment of safe medical advice by large language models under patient resistance",
+    "source": "Science",
+    "tags": [
+      "LLM",
+      "Health",
+      "Clinical"
+    ],
+    "url": "https://www.science.org/doi/10.1126/science.ael6556",
+    "links": [
+      "https://doi.org/10.1126/science.ael6556"
+    ],
+    "related": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43239884/",
+        "label": "PubMed"
+      },
+      {
+        "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
+        "label": "Weill Cornell Medicine"
+      }
+    ],
+    "credit": {
+      "Shutterstock · Weill Cornell Medicine": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance"
+    }
+  },
+  {
     "id": "65d92133d0c4",
     "date": "2026-12-23",
     "title": "FX-Bio-1215 joins Bohrium BioMaster",
@@ -2697,6 +2725,26 @@
         "id": "db6818ef161a"
       }
     ]
+  },
+  {
+    "id": "e6e11c72dc3e",
+    "date": "2026-06-11",
+    "title": "Protein Design Skills",
+    "source": "Proteinbase",
+    "tags": [
+      "Protein",
+      "Design",
+      "Agent",
+      "Skills",
+      "Claude"
+    ],
+    "url": "https://proteinbase.com/protein-design-skills",
+    "links": [
+      "https://github.com/adaptyvbio/protein-design-skills"
+    ],
+    "credit": {
+      "Proteinbase · Protein Design Skills": "https://proteinbase.com/protein-design-skills"
+    }
   },
   {
     "id": "ec769ba64b8e",
