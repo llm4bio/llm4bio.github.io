@@ -1,5 +1,29 @@
 [
   {
+    "id": "e6b3a3ec8976",
+    "date": "2026-12-26",
+    "title": "Hyra AI4Science: Models, Tools and Research Results",
+    "source": "Tencent Hunyuan",
+    "tags": [
+      "Tencent",
+      "AI4Science",
+      "Agent",
+      "LLM",
+      "Protein"
+    ],
+    "url": "https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science",
+    "links": [],
+    "related": [
+      {
+        "url": "https://hy.tencent.ai/research/hyra2",
+        "label": "Hyra 2.0"
+      }
+    ],
+    "credit": {
+      "Tencent Hunyuan · Hyra 2.0, Figure 1": "https://hy.tencent.ai/research/hyra2"
+    }
+  },
+  {
     "id": "ff87d55c2793",
     "date": "2026-12-24",
     "title": "Programmed mineralization of metal oxides by de novo–designed protein templates",
