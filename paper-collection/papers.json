@@ -116,6 +116,31 @@
     ]
   },
   {
+    "id": "64e672423ca9",
+    "date": "2026-12-24",
+    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+    "source": "arXiv",
+    "tags": [],
+    "url": "https://arxiv.org/abs/2612.41450",
+    "links": [
+      "https://arxiv.org/pdf/2612.41450",
+      "https://github.com/AgentExams/RSIBench"
+    ],
+    "related": [
+      {
+        "url": "https://rsigym.org/",
+        "label": "RSIBench website"
+      },
+      {
+        "url": "https://rsigym.org/#results",
+        "label": "Leaderboard"
+      }
+    ],
+    "credit": {
+      "Fig. 1 · Zhang et al. (2026)": "https://arxiv.org/html/2612.41450v1#S0.F1"
+    }
+  },
+  {
     "id": "3fd7e1e8c80c",
     "date": "2026-12-24",
     "title": "Abandonment of safe medical advice by large language models under patient resistance",
