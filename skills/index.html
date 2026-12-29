@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>LLM4Bio Skills</title>
+  <meta name="description" content="Browse bioinformatics and drug discovery skills by task, source and license.">
+  <meta property="og:title" content="LLM4Bio Skills">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm4bio.github.io/skills/">
+  <link rel="canonical" href="https://llm4bio.github.io/skills/">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="../favicon.ico?v=2">
+  <link rel="preload" href="../assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../assets/css/site.css?v=10">
+  <link rel="stylesheet" href="../assets/css/collection.css?v=26">
+  <link rel="stylesheet" href="../assets/css/skills.css?v=1">
+  <script src="../assets/js/appearance.js?v=7" defer></script>
+  <script src="../assets/js/skills.js?v=1" defer></script>
+</head>
+<body id="top">
+  <main>
+    <div class="heading">
+      <div class="heading-title">
+        <h1 lang="en" translate="no">LLM4Bio skills</h1>
+        <output id="count" aria-live="polite"></output>
+        <div class="page-links">
+          <a href="../" data-zh="首页">Home</a>
+          <a href="https://github.com/llm4bio/LLM4BioSkills" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/llm4bio/LLM4BioSkills/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer" data-zh="许可声明">Licenses</a>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="query">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="query" type="search" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+    </div>
+    <div id="browser" hidden>
+      <div id="choices" class="tags" role="group"></div>
+      <select id="area"></select>
+      <div id="topics" class="tags" role="group"></div>
+      <div class="facets">
+        <select id="sourceFilter"></select>
+        <select id="license"></select>
+        <select id="access"></select>
+        <select id="kind"></select>
+        <label><input type="checkbox" id="primary"><span data-zh="仅主要用途">Primary only</span></label>
+        <button id="reset" data-zh="重置筛选">Reset filters</button>
+      </div>
+    </div>
+    <p id="status" role="status" data-zh="正在加载技能目录…">Loading skills…</p>
+    <noscript><a href="./directory.json">Skill directory (JSON)</a></noscript>
+    <div id="grid"></div>
+    <div id="empty" hidden>
+      <p data-zh="没有符合这些条件的条目。">No entries match these filters.</p>
+      <button class="primary" id="show-all" data-zh="清空筛选">Clear filters</button>
+    </div>
+    <button id="more" hidden></button>
+  </main>
+  <footer>
+    <div class="tools">
+      <button id="language" type="button" lang="zh-CN">中文</button>
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 8.65 8.65 0 1 0 20.5 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+      </button>
+    </div>
+    <a href="#top">
+      <span data-zh="回到顶部">Back to top</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </a>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-body">
+        <h2><button class="open-paper" aria-haspopup="dialog"></button></h2>
+        <p></p>
+        <div class="tags"></div>
+        <div class="meta">
+          <a class="source" target="_blank" rel="noopener noreferrer"></a>
+          <span class="terms"></span>
+        </div>
+      </div>
+    </article>
+  </template>
+  <dialog id="detail" aria-labelledby="paper-title">
+    <div class="reading">
+      <div class="meta">
+        <span id="byline"></span>
+        <button class="close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <h2 id="paper-title"></h2>
+      <p id="purpose"></p>
+      <div class="tags" id="paper-tags"></div>
+      <dl id="facts"></dl>
+      <div class="resources"></div>
+    </div>
+  </dialog>
+</body>
+</html>

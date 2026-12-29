@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://llm4bio.github.io/"><strong>Browse papers</strong></a> &nbsp; · &nbsp;
   <a href="https://llm4bio.github.io/refs/"><strong>Explore Refs</strong></a> &nbsp; · &nbsp;
+  <a href="https://llm4bio.github.io/skills/"><strong>Browse skills</strong></a> &nbsp; · &nbsp;
   <a href="https://my.feishu.cn/share/base/form/shrcneR6NvNe1gB3AKNJmbBIJIh">Join the community</a>
 </p>
 
@@ -27,6 +28,12 @@ Select a title to find the paper, code, datasets, and related reading collected 
 | How can large-scale assays help predict cell permeability in cyclic peptides? | [PEGASUS paper and commentary](https://llm4bio.github.io/refs/?view=read&paper=a649a3ea685a) |
 | How reliable are property predictions for small molecules, antibodies, and VHHs? | [Lilly TuneLab white papers and Innovation Day slides](https://llm4bio.github.io/refs/?view=read&paper=bd2ea9df98f0) |
 
+## Skills
+
+[LLM4Bio skills](https://llm4bio.github.io/skills/) groups research skills by task. Select a card to inspect its purpose, publisher, source file and license. URLs such as [structure search](https://llm4bio.github.io/skills/?tag=search) preserve filters.
+
+The public [directory.json](skills/directory.json) is a copy of [the repository catalog](https://github.com/llm4bio/LLM4BioSkills/blob/main/directory.json). To refresh the site, copy that file into `skills/` and check the source and license links. [Third-party notices](https://github.com/llm4bio/LLM4BioSkills/blob/main/THIRD_PARTY_NOTICES.md) describe the license for each collection.
+
 ## Search the collections
 
 Search by title, source, or tag within either collection. Filter by year or select multiple tags to see entries that match all of them.
@@ -40,6 +47,7 @@ Use the footer to change the interface language or switch between light and dark
 
 | Path | Contents |
 | --- | --- |
+| [skills/](skills/) | Skill directory and public catalog |
 | [index.html](index.html) and [refs/](refs/) | Entry points for Papers and Refs |
 | [assets/css/](assets/css/), [assets/js/](assets/js/), and [assets/fonts/](assets/fonts/) | Stylesheets, JavaScript modules, and fonts |
 | [papers.json](paper-collection/papers.json) | Shared catalog of entries, sources, and related links |
@@ -49,7 +57,7 @@ Use the footer to change the interface language or switch between light and dark
 
 ## Local preview
 
-GitHub Pages serves the site directly. Run this command from the repository root with Python 3, then open [Papers](http://127.0.0.1:8000/) or [Refs](http://127.0.0.1:8000/refs/).
+GitHub Pages serves the site directly. Run this command from the repository root with Python 3, then open [Papers](http://127.0.0.1:8000/), [Refs](http://127.0.0.1:8000/refs/) or [Skills](http://127.0.0.1:8000/skills/).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
