@@ -2,7 +2,10 @@
 .heading-title a:hover, #facts a:hover { text-decoration: underline; }
 .page-links { display: flex; gap: 13px; }
 #area { display: none; }
-.query { width: clamp(280px, 29vw, 405px); }
+@media (min-width: 1091px) {
+  .toolbar { flex: 1 1 220px; max-width: clamp(280px, 29vw, 405px); }
+  .query { width: 100%; min-width: 0; }
+}
 #choices { margin-bottom: 16px; }
 #topics {
   padding-block: 15px;

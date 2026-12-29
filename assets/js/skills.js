@@ -282,6 +282,7 @@ async function start() {
     labels();
     readFilters();
   });
+  import('./counters.js?v=1').catch(() => {});
   inputs.q.addEventListener('input', update);
   $('#area').addEventListener('change', event => {
     group = event.target.value;
