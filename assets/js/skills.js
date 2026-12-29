@@ -1,5 +1,6 @@
 const $ = selector => document.querySelector(selector);
-const repository = 'https://github.com/llm4bio/LLM4BioSkills';
+const repositoryName = 'llm4bio/BioSkills';
+const repository = 'https://github.com/' + repositoryName;
 const noticeURL = repository + '/blob/main/THIRD_PARTY_NOTICES.md';
 const pageSize = 36;
 const commonTopics = ['fold', 'cofold', 'search', 'msa', 'ab', 'pep', 'enz', 'bind'];
@@ -249,7 +250,7 @@ function showDetail(a) {
   const license = a.terms || source.terms;
   const title = licenseLabel(a.license);
   fact(text('License', '许可'), license ? link(title, license) : title);
-  if (a.file) actions.append(link(text('View in repository', '仓库文件'), blob('llm4bio/LLM4BioSkills', 'main', a.file)));
+  if (a.file) actions.append(link(text('View in repository', '仓库文件'), blob(repositoryName, 'main', a.file)));
   if (a.path) actions.append(link(text('Upstream file', '上游原文'), blob(source.project, source.revision, a.path)));
   else if (a.relatedURL) actions.append(link(text('Related resource', '相关资源'), a.relatedURL));
   else if (!a.file) actions.append(link(text('Source page', '来源页面'), source.home));
@@ -259,7 +260,7 @@ function showDetail(a) {
 }
 
 async function start() {
-  const response = await fetch('./directory.json');
+  const response = await fetch('./directory.json?v=2');
   if (!response.ok) throw new Error(String(response.status));
   ({entries, sources, groups} = await response.json());
   groups.forEach((g, i) => {

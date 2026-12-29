@@ -886,10 +886,10 @@
   },
   "34": {
     "label": "LLM4Bio",
-    "home": "https://github.com/llm4bio/LLM4BioSkills",
-    "project": "llm4bio/LLM4BioSkills",
+    "home": "https://github.com/llm4bio/BioSkills",
+    "project": "llm4bio/BioSkills",
     "license": "MIT",
-    "terms": "https://github.com/llm4bio/LLM4BioSkills/blob/main/LICENSE"
+    "terms": "https://github.com/llm4bio/BioSkills/blob/main/LICENSE"
   }
 },
   "entries": [
