@@ -214,21 +214,37 @@ async function loadStars() {
   starsUpdated = updated;
 }
 
+function starCount(count) {
+  const stars = element('span', '', 'rank-stars');
+  const icon = element('span', '★', 'star-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  const value = starFormat.format(count);
+  stars.append(icon, ' ' + value);
+  stars.setAttribute('aria-label', value + text(' GitHub stars', ' 个 GitHub Star'));
+  return stars;
+}
+
 function rankRow(project, matches, place, maximum) {
   const row = element('div', '', 'rank-row');
-  const title = element('div', '', 'rank-name');
-  title.append(element('span', String(place), 'rank-place'), element('strong', project.name));
-  const stars = element('span', '★ ' + starFormat.format(project.stars), 'rank-stars');
+  row.dataset.place = place;
+  const rank = element('span', String(place), 'rank-place');
+  const title = element('strong', project.name, 'rank-name');
   const repo = link(project.repo, 'https://github.com/' + project.repo);
   const bar = element('div', '', 'rank-bar');
   bar.setAttribute('aria-hidden', 'true');
   bar.style.setProperty('--share', (maximum ? project.stars / maximum * 100 : 0) + '%');
-  const related = element('details', '', 'rank-links');
   const label = text(matches.length === 1 ? 'entry' : 'entries', '条记录');
-  const summary = element('summary', matches.length + ' ' + label);
-  related.append(summary);
-  related.addEventListener('toggle', () => {
-    if (!related.open || related.childElementCount > 1) return;
+  const toggle = element('button', matches.length + ' ' + label, 'rank-entries');
+  const related = element('div', '', 'rank-links');
+  related.id = 'entries-' + project.repo;
+  related.hidden = true;
+  toggle.setAttribute('aria-label', project.name + ' · ' + toggle.textContent);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', related.id);
+  toggle.addEventListener('click', () => {
+    related.hidden = !related.hidden;
+    toggle.setAttribute('aria-expanded', String(!related.hidden));
+    if (related.hidden || related.childElementCount) return;
     for (const a of matches) {
       const button = element('button', displayName(a) + ' · ' + sources[a.source].label);
       button.setAttribute('aria-haspopup', 'dialog');
@@ -236,7 +252,7 @@ function rankRow(project, matches, place, maximum) {
       related.append(button);
     }
   });
-  row.append(title, stars, repo, bar, related);
+  row.append(rank, title, repo, bar, starCount(project.stars), toggle, related);
   return row;
 }
 
@@ -261,11 +277,12 @@ function renderRanking(area, words) {
   const full = expanded && size > 3;
   board.classList.toggle('expanded', full);
   board.replaceChildren();
+  $('#rank-columns').hidden = !full;
   toggle.hidden = size <= 3;
   toggle.setAttribute('aria-expanded', String(full));
   toggle.textContent = full ? text('Show top 3', '收起榜单') : text('View all ' + size, '完整榜单 · ' + size);
   $('#rank-collapse').hidden = !full || size < 12;
-  $('#rank-title').textContent = area + text(' · GitHub star rankings', ' · GitHub Star 排行榜');
+  $('#rank-area').textContent = area;
   const note = $('#rank-note');
   if (!starsUpdated) {
     note.textContent = text('Star counts unavailable. Reload to retry.', 'Star 数据加载失败，请刷新重试。');
@@ -279,7 +296,10 @@ function renderRanking(area, words) {
   note.textContent = text(
     size + (size === 1 ? ' original repository' : ' original repositories') + ' · ' + fraction + ' entries linked',
     size + ' 个工具原仓库 · 已匹配 ' + fraction + ' 条记录'
-  ) + ' · ' + starsUpdated + '\u00a0UTC';
+  );
+  const date = element('time', text('Updated ', '更新于 ') + starsUpdated + '\u00a0UTC', 'rank-date');
+  date.dateTime = starsUpdated;
+  note.append(date);
   let place = 0;
   for (const [index, project] of projects.entries()) {
     if (!full && index === 3) break;
@@ -346,8 +366,9 @@ function showDetail(a) {
     fact(text('Also covers', '辅助用途'), related);
   }
   for (const project of a.projects) {
-    const value = project.repo + ' · ★ ' + starFormat.format(project.stars);
-    fact(text('Tool repository', '工具原仓库'), link(value, 'https://github.com/' + project.repo));
+    const repo = link(project.repo, 'https://github.com/' + project.repo);
+    repo.append(' ', starCount(project.stars));
+    fact(text('Tool repository', '工具原仓库'), repo);
   }
   fact(text('Access', '收录方式'), text(...accessTypes[a.file ? 'file' : 'reference']));
   if (source.project) {

@@ -16,9 +16,9 @@
 
   <link rel="stylesheet" href="../assets/css/site.css?v=10">
   <link rel="stylesheet" href="../assets/css/collection.css?v=26">
-  <link rel="stylesheet" href="../assets/css/skills.css?v=3">
+  <link rel="stylesheet" href="../assets/css/skills.css?v=4">
   <script src="../assets/js/appearance.js?v=7" defer></script>
-  <script src="../assets/js/skills.js?v=4" defer></script>
+  <script src="../assets/js/skills.js?v=5" defer></script>
 </head>
 <body id="top">
   <main>
@@ -54,10 +54,17 @@
     </div>
     <section id="leaderboard" hidden aria-labelledby="rank-title">
       <div class="rank-header">
-        <h2 id="rank-title"></h2>
+        <div class="rank-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rank-heading">
+          <h2 id="rank-title"><span data-zh="GitHub Star 排行榜">GitHub star rankings</span><span id="rank-area"></span></h2>
+          <p id="rank-note"></p>
+        </div>
         <button id="rank-toggle" aria-controls="ranking"></button>
       </div>
-      <p id="rank-note"></p>
+      <div id="rank-columns" hidden aria-hidden="true">
+        <span>#</span><span data-zh="工具">Tool</span><span data-zh="原始仓库">Original repository</span>
+        <span>Stars</span><span data-zh="关联记录">Entries</span>
+      </div>
       <div id="ranking"></div>
       <button id="rank-collapse" hidden data-zh="收起榜单">Collapse rankings</button>
     </section>
