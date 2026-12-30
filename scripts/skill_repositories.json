@@ -1,0 +1,2858 @@
+{
+  "abinit/abinit": {
+    "name": "ABINIT",
+    "id": 84868276,
+    "entries": {
+      "0daf395ab0c6f78b3b": "dft-abinit",
+      "de9eba4430abc4e38e": "electronic",
+      "438ee5a7ab7a82f6de": "md",
+      "a03ee96f3ed2a3494e": "relax",
+      "3334f3d0a9b167dad6": "static"
+    }
+  },
+  "oxpig/AbLang": {
+    "name": "AbLang",
+    "id": 443314772,
+    "entries": {
+      "f9c898af0711acc064": "ablang-antibody"
+    }
+  },
+  "TobiasHeOl/AbLang2": {
+    "name": "AbLang2",
+    "id": 694729551,
+    "entries": {
+      "f9c898af0711acc064": "ablang-antibody"
+    }
+  },
+  "adaptyvbio/adaptyv-sdk": {
+    "name": "Adaptyv SDK",
+    "id": 1140554085,
+    "entries": {
+      "b1eaf25fcf75f49a55": "adaptyv",
+      "d321f519ca2b2e88db": "adaptyv"
+    }
+  },
+  "swansonk14/admet_ai": {
+    "name": "ADMET-AI",
+    "id": 666175054,
+    "entries": {
+      "3aae3d0793a1f46191": "admet-prediction",
+      "c2005546b0f1f9cf4e": "molclaw-admet"
+    }
+  },
+  "pharmaverse/admiral": {
+    "name": "admiral",
+    "id": 349132982,
+    "entries": {
+      "7c6c6f66285b739aef": "admiral",
+      "1ac25a72ac6eec0f2e": "admiral-adae",
+      "c7f2c6a5099e2dfd22": "admiral-adpc",
+      "9aa517e62c2d554089": "admiral-adrs",
+      "5a043d989636bb2c50": "admiral-adsl",
+      "7865f5bc7c0ef4d535": "admiral-adtte",
+      "82d5909d701c767fa2": "admiral-bds"
+    }
+  },
+  "aeon-toolkit/aeon": {
+    "name": "aeon",
+    "id": 580387696,
+    "entries": {
+      "735162a06fd53563f0": "aeon"
+    }
+  },
+  "light-cyan/AgentTaskboardManifest": {
+    "name": "Agent Taskboard Manifest",
+    "id": 1186075985,
+    "entries": {
+      "221f47415900a0084c": "agent-taskboard-manifest"
+    }
+  },
+  "vercel-labs/agent-browser": {
+    "name": "agent-browser",
+    "id": 1132001614,
+    "entries": {
+      "b29e504989b99bde2e": "agent-browser"
+    }
+  },
+  "MolecularAI/aizynthfinder": {
+    "name": "AiZynthFinder",
+    "id": 271546468,
+    "entries": {
+      "97a9289e8014800c85": "retrosynthesis"
+    }
+  },
+  "masa-ue/AlignInversePro": {
+    "name": "AlignInversePro",
+    "id": 878602616,
+    "entries": {
+      "4a71d298b419c974bf": "aligninversepro-optimization"
+    }
+  },
+  "bjing2016/alphaflow": {
+    "name": "AlphaFlow",
+    "id": 753287112,
+    "entries": {
+      "c12f02fddcd456279c": "alphaflow-ensemble"
+    }
+  },
+  "google-deepmind/alphafold": {
+    "name": "AlphaFold 2",
+    "id": 377851948,
+    "entries": {
+      "be3541829868b44ab2": "alphafold"
+    }
+  },
+  "google-deepmind/alphafold3": {
+    "name": "AlphaFold 3",
+    "id": 886637886,
+    "entries": {
+      "129a9b007b9c55061a": "alphafold",
+      "1f98996df9cdd9b267": "filtering-ranking",
+      "56cc9f807bd4e33b4e": "quality-check",
+      "fc56b4ddf565154fd3": "structure-validation"
+    }
+  },
+  "google-deepmind/alphagenome": {
+    "name": "AlphaGenome",
+    "id": 873507399,
+    "entries": {
+      "bb8075a897fadf7113": "alphagenome",
+      "c1df88e7ab12a443f8": "alphagenome-single-variant-analysis",
+      "7316820d967951e63f": "alphagenome-variant-impact-score"
+    }
+  },
+  "oxpig/ANARCI": {
+    "name": "ANARCI",
+    "id": 258307000,
+    "entries": {
+      "7796a04abb46e1c20e": "antibody-engineering"
+    }
+  },
+  "scverse/anndata": {
+    "name": "AnnData",
+    "id": 100038377,
+    "entries": {
+      "2902965f9dd64abee2": "anndata",
+      "cbcc575021d9525703": "tooluniverse-single-cell"
+    }
+  },
+  "RTXteam/RTX": {
+    "name": "ARAX",
+    "id": 111240202,
+    "entries": {
+      "b1d8a2682bde0d8132": "ncats-arax",
+      "d7a728a781d17bcfcc": "ncats-arax"
+    }
+  },
+  "arbor-sim/arbor": {
+    "name": "Arbor",
+    "id": 69863074,
+    "entries": {
+      "495e16a1c9083230d1": "arbor"
+    }
+  },
+  "aertslab/arboreto": {
+    "name": "Arboreto",
+    "id": 107244005,
+    "entries": {
+      "7bbf62583fcef37460": "arboreto"
+    }
+  },
+  "astropy/astropy": {
+    "name": "Astropy",
+    "id": 2081289,
+    "entries": {
+      "d80bfad185403dc15e": "astropy"
+    }
+  },
+  "SeonghwanSeo/atlasfold": {
+    "name": "AtlasFold",
+    "id": 1227939278,
+    "entries": {
+      "7a1c82c10031d3d87a": "setup-atlasfold-remote-tool"
+    }
+  },
+  "forlilab/AutoDock-Vina": {
+    "name": "AutoDock Vina",
+    "id": 258054635,
+    "entries": {
+      "ff64c31b5306fde735": "autodock-vina",
+      "69c374bfcd22c19393": "molecular-docking"
+    }
+  },
+  "IBM/AutoPeptideML": {
+    "name": "AutoPeptideML",
+    "id": 642298246,
+    "entries": {
+      "peptide-autopeptideml": "peptide-autopeptideml"
+    }
+  },
+  "loneMT/BBPpred": {
+    "name": "BBPpred",
+    "id": 196341706,
+    "entries": {
+      "peptide-bbppred": "peptide-bbppred"
+    }
+  },
+  "gersteinlab/BC-Design": {
+    "name": "BC-Design",
+    "id": 878051340,
+    "entries": {
+      "662c92e8b19c656471": "bcdesign-inverse"
+    }
+  },
+  "BgeeDB/bgee_apps": {
+    "name": "Bgee",
+    "id": 267027132,
+    "entries": {
+      "6c9cd56344c6480903": "bgee-skill",
+      "0babef6c428c6234d2": "bgee-skill"
+    }
+  },
+  "bids-standard/bids-specification": {
+    "name": "BIDS",
+    "id": 150465237,
+    "entries": {
+      "87ec219359a4d63deb": "bids"
+    }
+  },
+  "rochoa85/BILN-converter": {
+    "name": "BILN",
+    "id": 478864876,
+    "entries": {
+      "peptide-biln": "peptide-biln"
+    }
+  },
+  "martinpacesa/BindCraft": {
+    "name": "BindCraft",
+    "id": 859248033,
+    "entries": {
+      "63850d7c182f379bf2": "bindcraft",
+      "7a1c5469b81f0f17d2": "bindcraft",
+      "c855951384a419e185": "bindcraft-workflow",
+      "f1a318552516af8ead": "protein-binder-design"
+    }
+  },
+  "PacesaLab/BindCraft2": {
+    "name": "BindCraft2",
+    "id": 1368271613,
+    "entries": {
+      "ec8e1e010354282c06": "bindcraft2"
+    }
+  },
+  "Bioconductor/BiocManager": {
+    "name": "BiocManager",
+    "id": 33965307,
+    "entries": {
+      "35f8c6d37726acee48": "bioconductor-bridge"
+    }
+  },
+  "microsoft/bioemu": {
+    "name": "BioEmu",
+    "id": 904831157,
+    "entries": {
+      "3015ef78ce0e2d266b": "bioemu-ensemble",
+      "cf035c4c8ee2e36d51": "bioemu-sample",
+      "66b1a1e0c411c0157c": "molclaw-run-bioemu"
+    }
+  },
+  "microsoft/bioemu2": {
+    "name": "BioEmu-2",
+    "id": 1345087843,
+    "entries": {
+      "ce1bb46c990f237cfc": "setup-bioemu2-remote-tool"
+    }
+  },
+  "biopython/biopython": {
+    "name": "Biopython",
+    "id": 151541,
+    "entries": {
+      "4e31d0c2c49080a93a": "biopython",
+      "f64cc1209ab075a6f6": "biopython",
+      "peptide-alignment": "peptide-alignment",
+      "peptide-fasta": "peptide-fasta",
+      "0baea619b3d30ff8ac": "protein-structure-analysis"
+    }
+  },
+  "Babajan-B/BioQC-MCP": {
+    "name": "BioQC MCP",
+    "id": 1074928467,
+    "entries": {
+      "6d3167f066a5f17ea0": "bioqc-mcp"
+    }
+  },
+  "cokelaer/bioservices": {
+    "name": "BioServices",
+    "id": 23432970,
+    "entries": {
+      "c827b605f1ed385c3f": "bioservices"
+    }
+  },
+  "EBIBioStudies/biostudies-backend-services": {
+    "name": "BioStudies",
+    "id": 166386911,
+    "entries": {
+      "699948b8d386640560": "biostudies-arrayexpress-skill",
+      "d0b3700d0cfd05fd71": "biostudies-arrayexpress-skill",
+      "7dbd3957e7adb2175b": "biostudies-fetch"
+    }
+  },
+  "ncbi/ncbi-cxx-toolkit-public": {
+    "name": "BLAST+ · NCBI C++ Toolkit",
+    "id": 389749394,
+    "entries": {
+      "419614994e7bb9ee3b": "ncbi-blast-skill",
+      "peptide-blast": "peptide-blast"
+    }
+  },
+  "jwohlwend/boltz": {
+    "name": "Boltz",
+    "id": 889915078,
+    "entries": {
+      "687b7bdf0b34ae43fe": "boltz",
+      "0f198cd7703ca4482b": "boltz",
+      "97433e3469fcab4046": "boltz-predict",
+      "d027ff8b6fb6cac41e": "boltz-structure-and-binding",
+      "5d7badc43b844ebdc1": "boltz-validation",
+      "400fcea614affb905e": "boltz2-nim",
+      "9879fa9316f8145064": "boltz2-validation",
+      "2d3a5b872998316069": "molclaw-boltz2-affinity",
+      "c38e37868aa4dff997": "proteinbase-boltz",
+      "9f500063f880c9016d": "setup-boltz-remote-tool",
+      "ef67c00e6bac5f2ee8": "struct-predictor"
+    }
+  },
+  "boltz-bio/boltz-api-cli": {
+    "name": "Boltz API CLI",
+    "id": 1216341670,
+    "entries": {
+      "b5079c16f435ef9564": "boltz-check-status",
+      "254ae4bc4f67200209": "boltz-cli-setup",
+      "b5e5cc344ee828696b": "boltz-protein-design",
+      "939fb8bbc5baafdd6e": "boltz-protein-screen",
+      "4e54d497f74bf6e01f": "boltz-small-molecule-adme",
+      "4cf49f100ce64bc0a5": "boltz-small-molecule-design",
+      "dabcf41c1e22a0db8a": "boltz-small-molecule-screen",
+      "d027ff8b6fb6cac41e": "boltz-structure-and-binding"
+    }
+  },
+  "yehlincho/BoltzDesign1": {
+    "name": "BoltzDesign1",
+    "id": 958961170,
+    "entries": {
+      "0764b138dafe85d703": "boltzdesign1-binder"
+    }
+  },
+  "HannesStark/boltzgen": {
+    "name": "BoltzGen",
+    "id": 1083843208,
+    "entries": {
+      "c3765f4e5654011249": "boltzgen",
+      "59e426f84171c31562": "boltzgen",
+      "c1334c8e81aee4a2e4": "boltzgen-binder-design",
+      "84119171c7bafb0fc3": "setup-boltzgen-remote-tool"
+    }
+  },
+  "calico/borzoi": {
+    "name": "Borzoi",
+    "id": 684740365,
+    "entries": {
+      "890a2e6103279587f8": "setup-borzoi_calico-remote-tool"
+    }
+  },
+  "johahi/borzoi-pytorch": {
+    "name": "Borzoi PyTorch",
+    "id": 688038495,
+    "entries": {
+      "080ff9eca9a77a3751": "setup-borzoi-remote-tool"
+    }
+  },
+  "build123d/build123d": {
+    "name": "build123d",
+    "id": 510925389,
+    "entries": {
+      "b8f17eef0dd0efc21d": "lab-hardware-cad"
+    }
+  },
+  "Cantera/cantera": {
+    "name": "Cantera",
+    "id": 32940327,
+    "entries": {
+      "9f411017ebe10f6d1a": "cantera"
+    }
+  },
+  "BayraktarLab/cell2location": {
+    "name": "cell2location",
+    "id": 262895342,
+    "entries": {
+      "75533723d4a77c42d3": "setup-cell2location-remote-tool"
+    }
+  },
+  "MouseLand/cellpose": {
+    "name": "Cellpose",
+    "id": 237686847,
+    "entries": {
+      "5e4f6b6716d0e84b40": "cell-detection"
+    }
+  },
+  "CellProfiler/CellProfiler": {
+    "name": "CellProfiler",
+    "id": 1571820,
+    "entries": {
+      "de8005f0e1c51cc171": "cellprofiler"
+    }
+  },
+  "scverse/cellrank": {
+    "name": "CellRank",
+    "id": 246868751,
+    "entries": {
+      "6f65a37484d45e92f9": "setup-cellrank-remote-tool"
+    }
+  },
+  "Teichlab/celltypist": {
+    "name": "CellTypist",
+    "id": 368993696,
+    "entries": {
+      "9f23c4a55295f56d6a": "cell-type-annotation",
+      "7d39826b699cadc0c4": "setup-celltypist-remote-tool"
+    }
+  },
+  "chanzuckerberg/cellxgene": {
+    "name": "CELLxGENE",
+    "id": 105615409,
+    "entries": {
+      "59a79c060787337403": "cellxgene-skill",
+      "532150c839b8b787ea": "cellxgene-skill"
+    }
+  },
+  "chanzuckerberg/cellxgene-census": {
+    "name": "CELLxGENE Census",
+    "id": 549834349,
+    "entries": {
+      "9341f172ab9efafe7f": "cellxgene-census"
+    }
+  },
+  "chaidiscovery/chai-lab": {
+    "name": "Chai-1",
+    "id": 854372212,
+    "entries": {
+      "5557d11726ef47f1fe": "chai",
+      "5a8558a6f3b230072c": "chai",
+      "6543517baa9ecf8416": "chai1-validation",
+      "b02c045f1964fe7d24": "molclaw-chai1-predict",
+      "6cac042f4370720087": "setup-chai1-remote-tool"
+    }
+  },
+  "seyonechithrananda/bert-loves-chemistry": {
+    "name": "ChemBERTa",
+    "id": 252310686,
+    "entries": {
+      "peptide-chemberta": "peptide-chemberta"
+    }
+  },
+  "chembl/chembl_webservices_2": {
+    "name": "ChEMBL Web Services",
+    "id": 28823148,
+    "entries": {
+      "4c1f2587ebd8a478a3": "chembl",
+      "314d0fffa1c4900834": "chembl-database",
+      "f01a6eaa56eb563c36": "chembl-query",
+      "2934594a68dc404865": "chembl-skill",
+      "64c4b8788e290ee99f": "chembl-skill",
+      "9a3cae429d3cc32434": "chembl_database"
+    }
+  },
+  "generatebio/chroma": {
+    "name": "Chroma",
+    "id": 677412046,
+    "entries": {
+      "f48e0edad49ba4d224": "chroma-backbone",
+      "54196ba8671455b007": "molclaw-chroma-toolkit"
+    }
+  },
+  "kundajelab/chrombpnet": {
+    "name": "ChromBPNet",
+    "id": 388665623,
+    "entries": {
+      "bc10c83ea390ba16b0": "setup-chrombpnet-remote-tool"
+    }
+  },
+  "quantumlib/Cirq": {
+    "name": "Cirq",
+    "id": 114306758,
+    "entries": {
+      "5526783c99def8d419": "cirq"
+    }
+  },
+  "griffithlab/civic-v2": {
+    "name": "CIViC",
+    "id": 329154719,
+    "entries": {
+      "ce509358f37070e2c9": "civic-skill",
+      "a44438f58c4aad80c5": "civic-skill"
+    }
+  },
+  "FabianSievers/clustal-omega": {
+    "name": "Clustal Omega",
+    "id": 199858839,
+    "entries": {
+      "4504849a4533bbcf3f": "clustalo_msa",
+      "84d50e801894abaf5e": "protein-sequence-msa"
+    }
+  },
+  "opencobra/cobrapy": {
+    "name": "COBRApy",
+    "id": 6510063,
+    "entries": {
+      "e016c6ebe7354e7296": "cobrapy"
+    }
+  },
+  "NVIDIA-BioNeMo/CodonFM": {
+    "name": "CodonFM",
+    "id": 1075662227,
+    "entries": {
+      "3ff711abd25870d9e1": "codonfm-embed",
+      "201ceffb5be0dc30a0": "codonfm-finetune",
+      "5ecf5255c77735cbcf": "codonfm-score",
+      "94b98419c9f35bc586": "codonfm-setup"
+    }
+  },
+  "sokrypton/ColabDesign": {
+    "name": "ColabDesign",
+    "id": 454633690,
+    "entries": {
+      "6503030dcc9fe7ef32": "colabdesign-workflow",
+      "3eec33aa50fecec7c1": "setup-colabdesign-remote-tool"
+    }
+  },
+  "sokrypton/ColabFold": {
+    "name": "ColabFold",
+    "id": 387617756,
+    "entries": {
+      "8beb9288d5568b9b7b": "colabfold-alternative",
+      "8e93f3ff88f8ca1ffb": "msa-search-nim",
+      "d0c5887b8942436ae5": "setup-colabfold-remote-tool"
+    }
+  },
+  "cp2k/cp2k": {
+    "name": "CP2K",
+    "id": 151238791,
+    "entries": {
+      "afac99148aef1f41a0": "dft-cp2k",
+      "0b9bb51be3bfa05aaa": "electronic",
+      "905fa4c59b9e3f4e53": "md",
+      "9b5f0526f8feb15571": "relax",
+      "4cab8e3712f08bdf63": "static"
+    }
+  },
+  "NVIDIA/cuEquivariance": {
+    "name": "cuEquivariance",
+    "id": 876809949,
+    "entries": {
+      "dc73102491f14b63ca": "cuequivariance",
+      "9793b708f95ea357ed": "cuequivariance-jax",
+      "6121ea0ffb49cf73ea": "cuequivariance-torch"
+    }
+  },
+  "NVIDIA/cuPotential": {
+    "name": "cuPotential",
+    "id": 1427652401,
+    "entries": {
+      "a61680b9eb1d452b29": "cupotential-benchmark",
+      "52987fd51ec03d9142": "cupotential-custom-potentials",
+      "4f69ba480981c64a8b": "cupotential-install",
+      "6b27c2f8817dba6892": "cupotential-openmm",
+      "77b7552186969c5057": "cupotential-validate"
+    }
+  },
+  "marcelm/cutadapt": {
+    "name": "Cutadapt",
+    "id": 4577614,
+    "entries": {
+      "3d34e9713d283d74be": "claw-amplicon-qc"
+    }
+  },
+  "dfwlab/cyclicpeptide": {
+    "name": "Cyclicpeptide",
+    "id": 829335848,
+    "entries": {
+      "peptide-cyclicpeptide": "peptide-cyclicpeptide"
+    }
+  },
+  "benjjneb/dada2": {
+    "name": "DADA2",
+    "id": 28114218,
+    "entries": {
+      "3d34e9713d283d74be": "claw-amplicon-qc"
+    }
+  },
+  "dask/dask": {
+    "name": "Dask",
+    "id": 28782747,
+    "entries": {
+      "796726c715739b2b61": "dask"
+    }
+  },
+  "datagrok-ai/public": {
+    "name": "Datagrok",
+    "id": 219339638,
+    "entries": {
+      "peptide-datagrok": "peptide-datagrok"
+    }
+  },
+  "datalad/datalad": {
+    "name": "DataLad",
+    "id": 14052034,
+    "entries": {
+      "93b04c2727f9f7dd80": "datalad"
+    }
+  },
+  "datamol-io/datamol": {
+    "name": "Datamol",
+    "id": 341603042,
+    "entries": {
+      "af2065e0bdc2e58b5d": "datamol",
+      "db457e89855e1240ae": "datamol"
+    }
+  },
+  "deepchem/deepchem": {
+    "name": "DeepChem",
+    "id": 43098215,
+    "entries": {
+      "bf62e32769c853da01": "deepchem",
+      "5b5d9d6a72a20c1955": "deepchem"
+    }
+  },
+  "deepmodeling/deepmd-kit": {
+    "name": "DeePMD-kit",
+    "id": 114006193,
+    "entries": {
+      "475ba595fce980a394": "deepmd-finetune-dpa3",
+      "68c809f53e861b6e9e": "deepmd-python-inference",
+      "1098d248eefb38a9d4": "deepmd-train",
+      "75b24a778b2d5eadf2": "lammps-deepmd"
+    }
+  },
+  "ratschlab/DeepSpotM": {
+    "name": "DeepSpot-M",
+    "id": 1268116731,
+    "entries": {
+      "d21c69bb8a58820fd5": "deepspot-m",
+      "2f73d5e0a1fca28064": "deepspot-m"
+    }
+  },
+  "deeptools/deepTools": {
+    "name": "deepTools",
+    "id": 11253779,
+    "entries": {
+      "28af027fb3236f7c26": "deeptools"
+    }
+  },
+  "broadinstitute/depmap-portal": {
+    "name": "DepMap Portal",
+    "id": 830062055,
+    "entries": {
+      "b6738afe313ce0fd05": "depmap",
+      "ae6a0434081552a627": "depmap"
+    }
+  },
+  "thelovelab/DESeq2": {
+    "name": "DESeq2",
+    "id": 110294400,
+    "entries": {
+      "94d32ec022f36daee5": "bulk-rnaseq",
+      "111a06207281c8ab2a": "bulk-rnaseq",
+      "15b16145d9e6f5d225": "tooluniverse-rnaseq-deseq2"
+    }
+  },
+  "dftbplus/dftbplus": {
+    "name": "DFTB+",
+    "id": 93144454,
+    "entries": {
+      "a77f421cf08439cb56": "dftbplus",
+      "9e965e8a9e1743ffb6": "electronic",
+      "faf522822be83c6028": "md",
+      "03fd515f7e8a42ddfc": "relax",
+      "5f2a9631e5e84e7bd8": "static"
+    }
+  },
+  "dgidb/dgidb": {
+    "name": "DGIdb",
+    "id": 4630567,
+    "entries": {
+      "9ee919ecd15dc28191": "16_DGIdb"
+    }
+  },
+  "gcorso/DiffDock": {
+    "name": "DiffDock",
+    "id": 545595027,
+    "entries": {
+      "58ef28ccf7a2c486de": "diffdock",
+      "1ca74965b5f424f95f": "diffdock",
+      "cddeb9fb268b00f9a7": "diffdock-ligand",
+      "e26695ba4bde8f0f85": "diffdock-nim",
+      "46ee4cf99b019272c5": "molclaw-diffdock-auto"
+    }
+  },
+  "YuzheWangPKU/DiffPepBuilder": {
+    "name": "DiffPepBuilder",
+    "id": 832022625,
+    "entries": {
+      "40c3bb0b0c59ed544e": "diffpepbuilder-design"
+    }
+  },
+  "MeshchaninovViacheslav/DiMA": {
+    "name": "DiMA",
+    "id": 1015905213,
+    "entries": {
+      "79d4a5620ba21a60b1": "dima-workflow"
+    }
+  },
+  "nrbennet/dl_binder_design": {
+    "name": "DL Binder Design",
+    "id": 556954604,
+    "entries": {
+      "4c1bb4eda9ba408d47": "setup-af2ig-remote-tool"
+    }
+  },
+  "dnanexus/dx-toolkit": {
+    "name": "DNAnexus SDK",
+    "id": 4802269,
+    "entries": {
+      "f46fae25c0b9607d7d": "dnanexus-integration"
+    }
+  },
+  "deepmodeling/dpgen": {
+    "name": "DP-GEN",
+    "id": 191752255,
+    "entries": {
+      "4c79361f8670630f5a": "dpgen-simplify"
+    }
+  },
+  "deepmodeling/dpdata": {
+    "name": "dpdata",
+    "id": 181013071,
+    "entries": {
+      "83747dc2758d1953ab": "dpdata-cli",
+      "92be12a213b11ee6e4": "dpdata-driver",
+      "9c2c0b771dc1d52061": "dpdata-minimizer"
+    }
+  },
+  "deepmodeling/dpdispatcher": {
+    "name": "DPDispatcher",
+    "id": 319533487,
+    "entries": {
+      "12769e5ec705f0bfbb": "dpdisp-submit"
+    }
+  },
+  "gnn4dr/DRKG": {
+    "name": "Drug Repurposing KG",
+    "id": 254278386,
+    "entries": {
+      "ca809c20c2d4237c2b": "drkg-query"
+    }
+  },
+  "SuLab/DrugMechDB": {
+    "name": "DrugMechDB",
+    "id": 216676041,
+    "entries": {
+      "ea467408004e823401": "drugmechdb-query"
+    }
+  },
+  "Profluent-AI/E1": {
+    "name": "E1",
+    "id": 1081695507,
+    "entries": {
+      "59335d3dafc80decea": "setup-e1-remote-tool"
+    }
+  },
+  "EBISPOT/efo": {
+    "name": "EFO",
+    "id": 93400523,
+    "entries": {
+      "7ae33aa59e4722e76f": "efo-ontology-skill",
+      "a272ca797de9dc7843": "efo-ontology-skill"
+    }
+  },
+  "ENCODE-DCC/encoded": {
+    "name": "ENCODE · encoded",
+    "id": 7045549,
+    "entries": {
+      "291ac19afb926d58e4": "encode-ccres-database",
+      "48bffe91b725623edc": "encode-skill",
+      "518ddcd7e4c28a6289": "encode-skill"
+    }
+  },
+  "lucidrains/enformer-pytorch": {
+    "name": "Enformer PyTorch",
+    "id": 420505474,
+    "entries": {
+      "06ed99d3d14e50db28": "setup-enformer-remote-tool"
+    }
+  },
+  "Ensembl/ensembl-rest": {
+    "name": "Ensembl REST",
+    "id": 15151390,
+    "entries": {
+      "c90e98f451bdccf78a": "ensembl-database",
+      "23222f75506f930407": "ensembl-skill",
+      "ad352906ec97d6d3fa": "ensembl-skill"
+    }
+  },
+  "Ensembl/ensembl-vep": {
+    "name": "Ensembl VEP",
+    "id": 55504797,
+    "entries": {
+      "f66a04584c36206ea7": "vcf-annotator"
+    }
+  },
+  "MRCIEU/epigraphdb_api": {
+    "name": "EpiGraphDB API",
+    "id": 348333714,
+    "entries": {
+      "d66ca6c7aa222eae0a": "epigraphdb-skill",
+      "c42d6785f6cffe6ec8": "epigraphdb-skill",
+      "bb6d93c7ea92f877d8": "tooluniverse-mendelian-randomization"
+    }
+  },
+  "Intelligent-Drug-Discovery-Lab/EquiScore": {
+    "name": "EquiScore",
+    "id": 654449793,
+    "entries": {
+      "b567449f1855a44917": "molclaw-equiscore-docking",
+      "9a6474cb2dc9ee5753": "molclaw-equiscore-tool"
+    }
+  },
+  "Biohub/esm": {
+    "name": "ESM · ESM3 / ESMC / ESMFold2",
+    "id": 819771555,
+    "entries": {
+      "69f72d9f482b49c4e9": "esm",
+      "9d13090253a483192d": "esm",
+      "3d9e62b7c61c5fecd7": "esm",
+      "f8d95795dcbab94921": "esm3-generative",
+      "23e5ddc2af9302d10f": "esmfold2",
+      "c795015d2dac0d4757": "proteinbase-esm",
+      "eb2a3b3a96f2660e57": "setup-ef2inv-remote-tool",
+      "1c745cb753d43b301e": "setup-esm-remote-tool",
+      "747f1e9ff1ba2494c1": "setup-esmc-remote-tool",
+      "3b5fdcb087dcb2b75d": "setup-esmfold2-remote-tool"
+    }
+  },
+  "Biohub/esm-archive": {
+    "name": "ESM-2 / ESMFold",
+    "id": 291783502,
+    "entries": {
+      "ff9b4a8fb58b4cc0bd": "esm-if1-design",
+      "2a431af77a5c24a5f8": "esmfold-validation",
+      "545f647b91e7dd0305": "molclaw-esmfold",
+      "peptide-esm": "peptide-esm",
+      "610613b7124dc7c765": "setup-esm_if1-remote-tool",
+      "4b0948c9a8f290f04a": "tooluniverse-protein-structure-prediction"
+    }
+  },
+  "etetoolkit/ete": {
+    "name": "ETE",
+    "id": 1077612,
+    "entries": {
+      "ab28b0dc40f33ac085": "etetoolkit"
+    }
+  },
+  "EBIvariation/eva-ws": {
+    "name": "European Variation Archive",
+    "id": 15966677,
+    "entries": {
+      "5e5b161cb7d69cb4d5": "eva-skill",
+      "156539b50aafdaf55c": "eva-skill"
+    }
+  },
+  "ArcInstitute/evo2": {
+    "name": "Evo 2",
+    "id": 932443361,
+    "entries": {
+      "72e768fad126815380": "evo2-nim",
+      "b7d2cc00986e7bd746": "setup-evo2-remote-tool"
+    }
+  },
+  "microsoft/evodiff": {
+    "name": "EvoDiff",
+    "id": 500969679,
+    "entries": {
+      "18b77785694fe25918": "evodiff-sequence"
+    }
+  },
+  "westlake-repl/Evolla": {
+    "name": "Evolla",
+    "id": 912662230,
+    "entries": {
+      "272c0647988177059f": "evolla-llm"
+    }
+  },
+  "exa-labs/exa-py": {
+    "name": "Exa Python SDK",
+    "id": 662334952,
+    "entries": {
+      "bdc5e0c83eb062ef3b": "exa-search"
+    }
+  },
+  "aim-uofa/FADiff": {
+    "name": "FADiff",
+    "id": 809258626,
+    "entries": {
+      "de38bf52e388405553": "fadiff-multimotif"
+    }
+  },
+  "OpenGene/fastp": {
+    "name": "fastp",
+    "id": 108945912,
+    "entries": {
+      "c3d76b1698d138a4bc": "ngs-quality-control",
+      "c947cfa4252add4c04": "tooluniverse-fastq-qc"
+    }
+  },
+  "s-andrews/FastQC": {
+    "name": "FastQC",
+    "id": 115000206,
+    "entries": {
+      "c3d76b1698d138a4bc": "ngs-quality-control",
+      "c947cfa4252add4c04": "tooluniverse-fastq-qc"
+    }
+  },
+  "gkanogiannis/fastreeR": {
+    "name": "fastreeR",
+    "id": 471814730,
+    "entries": {
+      "9ec8979a4a2c0c1532": "fastreer"
+    }
+  },
+  "whitews/FlowIO": {
+    "name": "FlowIO",
+    "id": 14634514,
+    "entries": {
+      "62beef3f4c4c70a14a": "flowio"
+    }
+  },
+  "whitews/FlowKit": {
+    "name": "FlowKit",
+    "id": 138655889,
+    "entries": {
+      "a57374a51bc4a58389": "flowkit"
+    }
+  },
+  "fluiddyn/fluidsim": {
+    "name": "Fluidsim",
+    "id": 96229393,
+    "entries": {
+      "2016bc07476f9307be": "fluidsim"
+    }
+  },
+  "DreamFold/FoldFlow": {
+    "name": "FoldFlow",
+    "id": 706822384,
+    "entries": {
+      "9692418a175cb1d547": "foldflow-backbone"
+    }
+  },
+  "steineggerlab/foldseek": {
+    "name": "Foldseek",
+    "id": 166769317,
+    "entries": {
+      "c29c64d5a42de18615": "foldseek",
+      "2cef4fad564c90756f": "foldseek",
+      "3342c8584237355588": "foldseek-structural-search",
+      "c4778522d86a6d232e": "foldseek_structural_similarity"
+    }
+  },
+  "helena-bioinformatics/folklore-mcp": {
+    "name": "folklore-mcp",
+    "id": 1331454884,
+    "entries": {
+      "a31362d0be12a35a89": "folklore-variant-evidence"
+    }
+  },
+  "Discngine/fpocket": {
+    "name": "fpocket",
+    "id": 85796452,
+    "entries": {
+      "069271f2d4928cd678": "binding-site-analysis",
+      "ee5a98fa0031b28230": "molclaw-fpocket",
+      "1be37fbf3cf7885111": "molclaw-fpocket-toolkit-base"
+    }
+  },
+  "jasonkyuyim/se3_diffusion": {
+    "name": "FrameDiff",
+    "id": 598602837,
+    "entries": {
+      "9f2524bdfb6042029e": "framediff-backbone"
+    }
+  },
+  "instadeepai/FrameDiPT": {
+    "name": "FrameDiPT",
+    "id": 722961639,
+    "entries": {
+      "f508eb556ad75a3981": "framedipt-inpainting"
+    }
+  },
+  "galaxyproject/galaxy": {
+    "name": "Galaxy",
+    "id": 31211061,
+    "entries": {
+      "98c190cadb0bb37baf": "galaxy-bridge"
+    }
+  },
+  "broadinstitute/gatk": {
+    "name": "GATK",
+    "id": 27452807,
+    "entries": {
+      "c6f4e017758907742c": "variant-calling"
+    }
+  },
+  "aqlaboratory/genie3": {
+    "name": "Genie 3",
+    "id": 1231302969,
+    "entries": {
+      "3a6f2c4e74754a1bcc": "genie3-backbone",
+      "ebdc34bcd1070a0b73": "setup-genie3-remote-tool"
+    }
+  },
+  "databio/geniml": {
+    "name": "geniml",
+    "id": 672327040,
+    "entries": {
+      "0c1167c789679f48a0": "geniml"
+    }
+  },
+  "NVIDIA-BioNeMo/genmol": {
+    "name": "GenMol",
+    "id": 991572377,
+    "entries": {
+      "b42018698b3410cd57": "genmol-nim"
+    }
+  },
+  "geopandas/geopandas": {
+    "name": "GeoPandas",
+    "id": 11002815,
+    "entries": {
+      "f1914db76dbd4ca6d6": "geopandas"
+    }
+  },
+  "SantiagoMille/germinal": {
+    "name": "Germinal",
+    "id": 1059762723,
+    "entries": {
+      "dfe644badaccf25ec8": "germinal",
+      "8164b54b54146cf415": "germinal"
+    }
+  },
+  "scverse/gget": {
+    "name": "gget",
+    "id": 488684164,
+    "entries": {
+      "aadf8bdbb4558e2f2e": "gget"
+    }
+  },
+  "light-cyan/gjf-flux": {
+    "name": "gjf-flux",
+    "id": 1180886749,
+    "entries": {
+      "7bcc9f128abc1ed6fe": "gjf-flux"
+    }
+  },
+  "broadinstitute/gnomad-browser": {
+    "name": "gnomAD Browser",
+    "id": 93670948,
+    "entries": {
+      "e533c74ecfbcd4ca97": "gnomad-database",
+      "072127605413dd7dab": "gnomad-graphql-skill",
+      "ac13d0817412201883": "gnomad-graphql-skill"
+    }
+  },
+  "songlab-cal/gpn": {
+    "name": "GPN · GPN-Star",
+    "id": 462508804,
+    "entries": {
+      "a3442a3926b080cee3": "setup-gpnstar-remote-tool"
+    }
+  },
+  "keaven/gsDesign": {
+    "name": "gsDesign",
+    "id": 97702094,
+    "entries": {
+      "ef54f7952f35cd672d": "group-sequential-design"
+    }
+  },
+  "eric-zhang16/gsDose": {
+    "name": "gsDose",
+    "id": 943049711,
+    "entries": {
+      "b4b250050dae7bc822": "gsdose"
+    }
+  },
+  "zqfang/GSEApy": {
+    "name": "GSEApy",
+    "id": 49308559,
+    "entries": {
+      "531d2bdcf13e389618": "pathway-enrichment"
+    }
+  },
+  "databio/gtars": {
+    "name": "GTARS",
+    "id": 715269074,
+    "entries": {
+      "626410237aa49f9077": "gtars"
+    }
+  },
+  "immunogenomics/harmony": {
+    "name": "Harmony",
+    "id": 137140168,
+    "entries": {
+      "fc409c60e78e329d75": "setup-harmony-remote-tool"
+    }
+  },
+  "PistoiaHELM/HELM2NotationToolkit": {
+    "name": "HELM Toolkit",
+    "id": 52795890,
+    "entries": {
+      "peptide-helm": "peptide-helm"
+    }
+  },
+  "charlesxu90/helm-gpt": {
+    "name": "HELM-GPT",
+    "id": 745805767,
+    "entries": {
+      "peptide-helm-gpt": "peptide-helm-gpt"
+    }
+  },
+  "histolab/histolab": {
+    "name": "HistoLab",
+    "id": 262516632,
+    "entries": {
+      "3937024e4f8dca1bc3": "histolab"
+    }
+  },
+  "EddyRivasLab/hmmer": {
+    "name": "HMMER",
+    "id": 41615141,
+    "entries": {
+      "peptide-hmm": "peptide-hmm"
+    }
+  },
+  "biobakery/humann": {
+    "name": "HUMAnN",
+    "id": 241470543,
+    "entries": {
+      "f14c804ffee5cecd2c": "claw-metagenomics"
+    }
+  },
+  "ChicagoHAI/hypothesis-generation": {
+    "name": "HypoGeniC",
+    "id": 782002932,
+    "entries": {
+      "f3b13cccb388b71ce7": "hypogenic"
+    }
+  },
+  "ImagingDataCommons/idc-index": {
+    "name": "IDC Index",
+    "id": 716718400,
+    "entries": {
+      "794c28105bf1e935da": "imaging-data-commons"
+    }
+  },
+  "amelie-iska/IgDiff": {
+    "name": "IgDiff",
+    "id": 845404437,
+    "entries": {
+      "fac13359b65c2fdd5c": "igdiff-antibody"
+    }
+  },
+  "DunbrackLab/IPSAE": {
+    "name": "ipSAE",
+    "id": 929587148,
+    "entries": {
+      "999d100246623b257e": "ipsae",
+      "daac0e051e8a8dc9f4": "ipsae"
+    }
+  },
+  "iqtree/iqtree2": {
+    "name": "IQ-TREE 2",
+    "id": 272864622,
+    "entries": {
+      "c3117a676502656efe": "phylogenetics-builder"
+    }
+  },
+  "dna-seq/just-prs-mcp": {
+    "name": "just-prs MCP",
+    "id": 1276028238,
+    "entries": {
+      "d388e53fcf1c302780": "just-prs-mcp"
+    }
+  },
+  "schrojunzhang/KarmaDock": {
+    "name": "KarmaDock",
+    "id": 621776471,
+    "entries": {
+      "4606eadb9cf5c5fcd9": "molclaw-karmadock-tool"
+    }
+  },
+  "NVIDIA-BioNeMo/KERMT": {
+    "name": "KERMT",
+    "id": 1034733976,
+    "entries": {
+      "9e26056ef4f5d44c74": "kermt-add-cmim-pretrain",
+      "489d5c8e3af6afd6a7": "kermt-continue-pretrain",
+      "c54a232747847d18fc": "kermt-embed",
+      "27ca456e138d6bd668": "kermt-finetune",
+      "629d839baa88eda46b": "kermt-infer",
+      "b2af5b4b8fd055a581": "kermt-monitor",
+      "a850c13a3caed26bf6": "kermt-pretrain-scratch",
+      "fa17087ab0ef8e663c": "kermt-setup"
+    }
+  },
+  "DerrickWood/kraken2": {
+    "name": "Kraken 2",
+    "id": 138782431,
+    "entries": {
+      "f14c804ffee5cecd2c": "claw-metagenomics"
+    }
+  },
+  "NVIDIA-BioNeMo/la-proteina": {
+    "name": "La-Proteina",
+    "id": 1045268023,
+    "entries": {
+      "b7721fb6b652110ecc": "la-proteina-backbone"
+    }
+  },
+  "laminlabs/lamindb": {
+    "name": "LaminDB",
+    "id": 481955061,
+    "entries": {
+      "4454ec091a3f592632": "lamindb"
+    }
+  },
+  "lammps/lammps": {
+    "name": "LAMMPS",
+    "id": 12007030,
+    "entries": {
+      "75b24a778b2d5eadf2": "lammps-deepmd",
+      "81c35d9189fdccc4b5": "lammps-reaxff"
+    }
+  },
+  "latchbio/latch": {
+    "name": "Latch SDK",
+    "id": 447480758,
+    "entries": {
+      "0ac62aa9cf4f2fb823": "latchbio-integration"
+    }
+  },
+  "bulik/ldsc": {
+    "name": "LDSC",
+    "id": 19922399,
+    "entries": {
+      "146dcc22d4d9e4210e": "setup-ldsc-remote-tool"
+    }
+  },
+  "scverse/liana": {
+    "name": "LIANA",
+    "id": 539992330,
+    "entries": {
+      "d5adcddbca48313fd8": "setup-liana-remote-tool"
+    }
+  },
+  "dauparas/LigandMPNN": {
+    "name": "LigandMPNN",
+    "id": 724711360,
+    "entries": {
+      "342e2d4dbcf9fc1c81": "ligandmpnn",
+      "43618499129d153beb": "ligandmpnn",
+      "880c21804c493fdb7a": "ligandmpnn-design"
+    }
+  },
+  "lightdock/lightdock": {
+    "name": "LightDock",
+    "id": 211269077,
+    "entries": {
+      "34205ff6c1083fd9c4": "protein-docking-lightdock"
+    }
+  },
+  "run-llama/liteparse": {
+    "name": "LiteParse",
+    "id": 1153982569,
+    "entries": {
+      "b001651eee78d7a11b": "liteparse"
+    }
+  },
+  "haiping1010/New_peptide_iteration": {
+    "name": "LSTM_Pep",
+    "id": 501861237,
+    "entries": {
+      "peptide-lstm-pep": "peptide-lstm-pep"
+    }
+  },
+  "ACEsuit/mace": {
+    "name": "MACE",
+    "id": 505964914,
+    "entries": {
+      "3f6b3d418dde4ecf00": "mace"
+    }
+  },
+  "macs3-project/MACS": {
+    "name": "MACS3",
+    "id": 1432099,
+    "entries": {
+      "8abc6d1ad3fd49628e": "setup-macs3-remote-tool"
+    }
+  },
+  "ur-whitelab/peptide-dashboard": {
+    "name": "MahLooL",
+    "id": 127961086,
+    "entries": {
+      "peptide-mahlool": "peptide-mahlool"
+    }
+  },
+  "reymond-group/map4": {
+    "name": "MAP4",
+    "id": 245474418,
+    "entries": {
+      "peptide-map4": "peptide-map4"
+    }
+  },
+  "markusorsi/mapchiral": {
+    "name": "MAP4C · MAPchiral",
+    "id": 710324882,
+    "entries": {
+      "peptide-map4c": "peptide-map4c"
+    }
+  },
+  "microsoft/markitdown": {
+    "name": "MarkItDown",
+    "id": 888092115,
+    "entries": {
+      "1cd71c1f4a11c8c370": "markitdown"
+    }
+  },
+  "matchms/matchms": {
+    "name": "matchms",
+    "id": 265598917,
+    "entries": {
+      "ae877970b8ddb37ed7": "matchms"
+    }
+  },
+  "matplotlib/matplotlib": {
+    "name": "Matplotlib",
+    "id": 1385122,
+    "entries": {
+      "0575595ae9d6f68624": "matplotlib",
+      "32098afcefb60d9a9a": "matplotlib",
+      "e4bb90fe8b6f4c0474": "scientific-visualization"
+    }
+  },
+  "MDAnalysis/mdanalysis": {
+    "name": "MDAnalysis",
+    "id": 33389183,
+    "entries": {
+      "c27400e71dc60abf17": "molecular-dynamics",
+      "911dd159b04745b9a4": "molecular-dynamics"
+    }
+  },
+  "mdtraj/mdtraj": {
+    "name": "MDTraj",
+    "id": 6604361,
+    "entries": {
+      "1be239d9bf07f67679": "md-analyze"
+    }
+  },
+  "datamol-io/medchem": {
+    "name": "Medchem",
+    "id": 653814138,
+    "entries": {
+      "d126321958c433dbc0": "medchem",
+      "1a346c403e9f990c39": "medchem"
+    }
+  },
+  "mermaid-js/mermaid": {
+    "name": "Mermaid",
+    "id": 26066727,
+    "entries": {
+      "80422ed965332210ec": "markdown-mermaid-writing"
+    }
+  },
+  "fumiomatsuda/mfapy": {
+    "name": "mfapy",
+    "id": 137216431,
+    "entries": {
+      "537f4696b2b32539b2": "13c-metabolic-flux"
+    }
+  },
+  "EBI-Metagenomics/emgapi": {
+    "name": "MGnify",
+    "id": 94818923,
+    "entries": {
+      "ef543724a998992c29": "mgnify-skill",
+      "00b15ecaa7721a27b7": "mgnify-skill"
+    }
+  },
+  "reymond-group/mhfp": {
+    "name": "MHFP",
+    "id": 151718387,
+    "entries": {
+      "peptide-mhfp": "peptide-mhfp"
+    }
+  },
+  "soedinglab/MMseqs2": {
+    "name": "MMseqs2",
+    "id": 63755587,
+    "entries": {
+      "c9d38fb13ff21c2cf7": "protein-sequence-similarity-search",
+      "5f1482ada6a7d9e690": "protein_sequence_similarity_search"
+    }
+  },
+  "modal-labs/modal-client": {
+    "name": "Modal SDK",
+    "id": 553878560,
+    "entries": {
+      "819258aa5c6436ff09": "modal"
+    }
+  },
+  "bioFAM/mofapy2": {
+    "name": "MOFA+ · mofapy2",
+    "id": 326810051,
+    "entries": {
+      "d5b8f8746a8d39f1f5": "setup-mofa-remote-tool"
+    }
+  },
+  "molstar/molstar": {
+    "name": "Mol*",
+    "id": 117818549,
+    "entries": {
+      "7048b27a0863d5b802": "structure-viewer"
+    }
+  },
+  "datamol-io/molfeat": {
+    "name": "Molfeat",
+    "id": 613548667,
+    "entries": {
+      "67cba872ac103a3a5d": "molfeat",
+      "9de830dfc4300ca457": "molfeat"
+    }
+  },
+  "IBM-Labs/molformer": {
+    "name": "MoLFormer",
+    "id": 563024131,
+    "entries": {
+      "peptide-molformer": "peptide-molformer"
+    }
+  },
+  "p1acemker/MomdTDSRL": {
+    "name": "MomdTDSRL",
+    "id": 739643838,
+    "entries": {
+      "peptide-momdtdsrl": "peptide-momdtdsrl"
+    }
+  },
+  "cole-trapnell-lab/monocle3": {
+    "name": "Monocle 3",
+    "id": 167440342,
+    "entries": {
+      "7b1269478fd55c7e54": "setup-monocle3-remote-tool"
+    }
+  },
+  "escalante-bio/mosaic": {
+    "name": "Mosaic",
+    "id": 915831620,
+    "entries": {
+      "da3b646bd207d533a8": "mosaic",
+      "1f3215cd430673ba85": "mosaic",
+      "b91035630c5ea09e23": "setup-mosaic-remote-tool"
+    }
+  },
+  "jasonkyuyim/multiflow": {
+    "name": "MultiFlow",
+    "id": 753673364,
+    "entries": {
+      "e5357cc9751dc4405c": "multiflow-codesign"
+    }
+  },
+  "MultiQC/MultiQC": {
+    "name": "MultiQC",
+    "id": 40187375,
+    "entries": {
+      "68903e3934c3292aeb": "multiqc-reporter",
+      "c3d76b1698d138a4bc": "ngs-quality-control",
+      "c947cfa4252add4c04": "tooluniverse-fastq-qc"
+    }
+  },
+  "ncbi/datasets": {
+    "name": "NCBI Datasets",
+    "id": 253874799,
+    "entries": {
+      "15b8b39e40f9452092": "ncbi-datasets",
+      "3dcfac894039e49f2e": "ncbi-datasets-skill",
+      "5621bfe7971078db0d": "ncbi-datasets-skill"
+    }
+  },
+  "networkx/networkx": {
+    "name": "NetworkX",
+    "id": 890377,
+    "entries": {
+      "dd8e21e1703e0f2b40": "networkx"
+    }
+  },
+  "catalystneuro/neuroconv": {
+    "name": "NeuroConv",
+    "id": 515668556,
+    "entries": {
+      "730023d584899b38a3": "nwb-conversion"
+    }
+  },
+  "neuropsychology/NeuroKit": {
+    "name": "NeuroKit2",
+    "id": 218212111,
+    "entries": {
+      "85343b49373c1bf4f4": "neurokit2"
+    }
+  },
+  "nextflow-io/nextflow": {
+    "name": "Nextflow",
+    "id": 9052236,
+    "entries": {
+      "aa576cc851820bfc51": "nextflow",
+      "0380d6f00e987e2ece": "nextflow-development",
+      "0ed3051b651177c354": "tooluniverse-nfcore-pipelines"
+    }
+  },
+  "Australian-Protein-Design-Initiative/nf-binder-design": {
+    "name": "nf-binder-design",
+    "id": 921968505,
+    "entries": {
+      "a2f665b610cc0f20fd": "nf-binder-design"
+    }
+  },
+  "nf-core/pacsomatic": {
+    "name": "nf-core/pacsomatic",
+    "id": 1059686280,
+    "entries": {
+      "e5b83e4cefcb427ee0": "pacsomatic"
+    }
+  },
+  "nf-core/rnaseq": {
+    "name": "nf-core/rnaseq",
+    "id": 127293091,
+    "entries": {
+      "a7f6b45a711c867ee8": "nfcore-rnaseq-wrapper"
+    }
+  },
+  "nf-core/rnastructurome": {
+    "name": "nf-core/rnastructurome",
+    "id": 1154622816,
+    "entries": {
+      "d99d9ab16d1e60ded3": "nfcore-rnastructurome-wrapper"
+    }
+  },
+  "nf-core/sarek": {
+    "name": "nf-core/sarek",
+    "id": 184289291,
+    "entries": {
+      "7a803025632ef1d67c": "nfcore-sarek-wrapper"
+    }
+  },
+  "nf-core/scrnaseq": {
+    "name": "nf-core/scrnaseq",
+    "id": 180151993,
+    "entries": {
+      "6785c8d4cb24764a12": "nfcore-scrnaseq-wrapper"
+    }
+  },
+  "nipy/nibabel": {
+    "name": "NiBabel",
+    "id": 791352,
+    "entries": {
+      "5242ac6d75e5e90260": "dicom-processing"
+    }
+  },
+  "jjhelmus/nmrglue": {
+    "name": "nmrglue",
+    "id": 3732632,
+    "entries": {
+      "dae467695a5e6e4dc3": "nmrglue"
+    }
+  },
+  "dahvida/NP_Fingerprints": {
+    "name": "NP Fingerprints",
+    "id": 609555659,
+    "entries": {
+      "peptide-np-fingerprints": "peptide-np-fingerprints"
+    }
+  },
+  "NVIDIA-BioNeMo/nvMolKit": {
+    "name": "nvMolKit",
+    "id": 1045828828,
+    "entries": {
+      "e55ce17c0df4cfc982": "nvmolkit-usage"
+    }
+  },
+  "EBISPOT/ols4": {
+    "name": "OLS",
+    "id": 496402151,
+    "entries": {
+      "aa1e84909d06a54532": "embl-ebi-ols"
+    }
+  },
+  "HeliXonProtein/OmegaFold": {
+    "name": "OmegaFold",
+    "id": 516457982,
+    "entries": {
+      "32a8db1d1a5ba89901": "omegafold-validation"
+    }
+  },
+  "ome/omero-server": {
+    "name": "OMERO.server",
+    "id": 161612880,
+    "entries": {
+      "f13df0da317333bc01": "omero-integration"
+    }
+  },
+  "openbabel/openbabel": {
+    "name": "Open Babel",
+    "id": 96813,
+    "entries": {
+      "45118d87be699136ea": "openbabel"
+    }
+  },
+  "lfnovo/open-notebook": {
+    "name": "Open Notebook",
+    "id": 876286167,
+    "entries": {
+      "ff1c1e164458c20bba": "open-notebook"
+    }
+  },
+  "opentargets/platform-api": {
+    "name": "Open Targets Platform API",
+    "id": 202172970,
+    "entries": {
+      "af818c156c31987cc9": "open-targets",
+      "80b19c779469ea8ba3": "open-targets-platform",
+      "d89a21b91a0d5b89b3": "opentargets-database",
+      "49c68393c51a2bbff7": "opentargets-skill",
+      "fb54c62ee69b28e1d6": "opentargets-skill"
+    }
+  },
+  "ourresearch/openalex-api": {
+    "name": "OpenAlex API",
+    "id": 373313044,
+    "entries": {
+      "9ead306bf4feaa4c9a": "literature-search-openalex",
+      "c1cbb65e2f60db7555": "openalex"
+    }
+  },
+  "npschafer/openawsem": {
+    "name": "OpenAWSEM",
+    "id": 97730424,
+    "entries": {
+      "eabdb57ae358b36a1d": "molclaw-openawsem-tool"
+    }
+  },
+  "aurekaresearch/OpenDDE": {
+    "name": "OpenDDE",
+    "id": 1281283803,
+    "entries": {
+      "4eaee5b06d1705821c": "opendde",
+      "969ee240fb3842ef6c": "setup-opendde-remote-tool"
+    }
+  },
+  "FDA/openfda": {
+    "name": "openFDA",
+    "id": 20379117,
+    "entries": {
+      "ab3b5d4e08b57b2193": "openfda",
+      "25e1c6ae410b08ae6a": "openfda-database",
+      "fa1825315f1337c32b": "openfda-human-drug"
+    }
+  },
+  "OpenFreeEnergy/openfe": {
+    "name": "OpenFE",
+    "id": 451581388,
+    "entries": {
+      "3263f2aa0311101d8f": "free-energy-perturbation"
+    }
+  },
+  "aqlaboratory/openfold": {
+    "name": "OpenFold",
+    "id": 406555580,
+    "entries": {
+      "a8fd40c62473906a57": "openfold2-nim"
+    }
+  },
+  "aqlaboratory/openfold-3": {
+    "name": "OpenFold3",
+    "id": 1080448022,
+    "entries": {
+      "1f84fbc279f3dbb645": "openfold-validation",
+      "94fba72819fe10e037": "openfold3-nim",
+      "5cd3835b9e4e171c7f": "setup-openfold3-remote-tool",
+      "a6d310914fba1c5580": "setup-openfold3_ob0-remote-tool",
+      "ef67c00e6bac5f2ee8": "struct-predictor"
+    }
+  },
+  "openmm/openmm": {
+    "name": "OpenMM",
+    "id": 10178188,
+    "entries": {
+      "2553acedd4f21d155e": "custom-forces-integrators",
+      "ee33e71e41dab68191": "development-extensions",
+      "df620a43037eef2786": "force-fields-modeling",
+      "ad198ea66e39ad3db8": "md-abfe",
+      "61c3bb793316c37fce": "md-fep",
+      "31208bfa905401bc8e": "md-prepare",
+      "4c8d9e6e705d71e9d2": "md-production",
+      "71049793e2f8c8412d": "md-we",
+      "3756482cfe3dd9597f": "molclaw-protein-openmm",
+      "c27400e71dc60abf17": "molecular-dynamics",
+      "911dd159b04745b9a4": "molecular-dynamics",
+      "b0e3bd23ffaef3e653": "openmm",
+      "4852bf7bcc2cbb88d5": "platforms-performance",
+      "ab070254ef3d213bf5": "simulation-workflows"
+    }
+  },
+  "OpenMS/OpenMS": {
+    "name": "OpenMS",
+    "id": 15763403,
+    "entries": {
+      "5991526d9d5d6b6372": "pyopenms"
+    }
+  },
+  "OpenPIV/openpiv-python": {
+    "name": "OpenPIV",
+    "id": 1661589,
+    "entries": {
+      "5ec77dba60d72649a0": "openpiv"
+    }
+  },
+  "Opentrons/opentrons": {
+    "name": "Opentrons",
+    "id": 38644841,
+    "entries": {
+      "7d7300511c339e65c6": "opentrons-integration"
+    }
+  },
+  "ludgergoeminne/organAging": {
+    "name": "organAging",
+    "id": 850871926,
+    "entries": {
+      "c4c1e45cb0e98c5f53": "organ-aging-studio",
+      "0d1cc2f158259e4ceb": "proteomics-clock"
+    }
+  },
+  "rdk/p2rank": {
+    "name": "P2Rank",
+    "id": 69197321,
+    "entries": {
+      "3e9c2dca583a719e82": "molclaw-p2rank"
+    }
+  },
+  "m3g/packmol": {
+    "name": "Packmol",
+    "id": 53621173,
+    "entries": {
+      "b76f821be0dd689b5c": "packmol-generate-mixture"
+    }
+  },
+  "thoughtworks/antiviral-peptide-predictions-using-gan": {
+    "name": "PandoraGAN",
+    "id": 333379337,
+    "entries": {
+      "peptide-pandoragan": "peptide-pandoragan"
+    }
+  },
+  "paperzilla-ai/pz": {
+    "name": "Paperzilla",
+    "id": 1157264479,
+    "entries": {
+      "82ad8336d84a0d82d1": "paperzilla"
+    }
+  },
+  "Dana-Farber-AIOS/pathml": {
+    "name": "PathML",
+    "id": 199872628,
+    "entries": {
+      "9c6a07a0899b7a0c4f": "pathml"
+    }
+  },
+  "jaidevjoshi83/pdaug": {
+    "name": "PDAUG",
+    "id": 219013166,
+    "entries": {
+      "peptide-pdaug": "peptide-pdaug"
+    }
+  },
+  "openmm/pdbfixer": {
+    "name": "PDBFixer",
+    "id": 12472664,
+    "entries": {
+      "d6a40d592b3afd9f3c": "molclaw-fix-pdb",
+      "894ddd137e86934fa5": "molclaw-pdbfixer",
+      "ac55a234344022489a": "structure-preprocessing"
+    }
+  },
+  "reymond-group/PeptideDesignGA": {
+    "name": "PDGA",
+    "id": 216847311,
+    "entries": {
+      "peptide-mxfp": "peptide-mxfp",
+      "peptide-pdga": "peptide-pdga"
+    }
+  },
+  "PennyLaneAI/pennylane": {
+    "name": "PennyLane",
+    "id": 129936360,
+    "entries": {
+      "7f766e86e01e14701f": "pennylane"
+    }
+  },
+  "abelavit/PepCNN": {
+    "name": "PepCNN",
+    "id": 678185875,
+    "entries": {
+      "peptide-pepcnn": "peptide-pepcnn"
+    }
+  },
+  "Wangyj2023/PepDiffusion": {
+    "name": "PepDiffusion",
+    "id": 693668530,
+    "entries": {
+      "peptide-pepdiffusion": "peptide-pepdiffusion"
+    }
+  },
+  "novonordisk-research/pepfunn": {
+    "name": "PepFuNN",
+    "id": 800930169,
+    "entries": {
+      "peptide-pepfunn": "peptide-pepfunn"
+    }
+  },
+  "MolecularAI/PepINVENT": {
+    "name": "PepINVENT",
+    "id": 900879510,
+    "entries": {
+      "peptide-chuckles": "peptide-chuckles",
+      "peptide-pepinvent": "peptide-pepinvent"
+    }
+  },
+  "zhangruochi/pepland": {
+    "name": "PepLand",
+    "id": 735031259,
+    "entries": {
+      "peptide-pepland": "peptide-pepland"
+    }
+  },
+  "programmablebio/pepmlm": {
+    "name": "PepMLM",
+    "id": 713695666,
+    "entries": {
+      "0886624068927e2e82": "ml-peptide-generation"
+    }
+  },
+  "danielgarzonotero/PepMNet": {
+    "name": "PepMNet",
+    "id": 813822690,
+    "entries": {
+      "peptide-pepmnet": "peptide-pepmnet"
+    }
+  },
+  "Merck/PepSeA": {
+    "name": "PepSeA",
+    "id": 421962143,
+    "entries": {
+      "peptide-pepsea": "peptide-pepsea"
+    }
+  },
+  "aayush-shah14/PeptideGPT": {
+    "name": "Peptide-GPT",
+    "id": 794330321,
+    "entries": {
+      "peptide-peptide-gpt": "peptide-peptide-gpt"
+    }
+  },
+  "ChakradharG/PeptideBERT": {
+    "name": "PeptideBERT",
+    "id": 667932174,
+    "entries": {
+      "peptide-peptidebert": "peptide-peptidebert"
+    }
+  },
+  "AaronFeller/PeptideCLM": {
+    "name": "PeptideCLM",
+    "id": 839491867,
+    "entries": {
+      "peptide-peptideclm": "peptide-peptideclm"
+    }
+  },
+  "programmablebio/peptune": {
+    "name": "PepTune",
+    "id": 957443738,
+    "entries": {
+      "peptide-peptune": "peptide-peptune"
+    }
+  },
+  "scverse/pertpy": {
+    "name": "pertpy · Milo",
+    "id": 379626476,
+    "entries": {
+      "96c056ffdc707e0f56": "setup-milo-remote-tool"
+    }
+  },
+  "phonopy/phonopy": {
+    "name": "Phonopy",
+    "id": 7108011,
+    "entries": {
+      "411ccf1624017286bb": "phonopy"
+    }
+  },
+  "earendil-works/pi": {
+    "name": "Pi",
+    "id": 1035029907,
+    "entries": {
+      "6baec9fc7bd75b1cf2": "pi-agent"
+    }
+  },
+  "AstraZeneca/peptide-tools": {
+    "name": "pIChemiSt",
+    "id": 397856189,
+    "entries": {
+      "peptide-pichemist": "peptide-pichemist"
+    }
+  },
+  "erckesv/PICKAPEP": {
+    "name": "PICKAPEP",
+    "id": 817875496,
+    "entries": {
+      "peptide-pickapep": "peptide-pickapep"
+    }
+  },
+  "A4Bio/PiFold": {
+    "name": "PiFold",
+    "id": 538405150,
+    "entries": {
+      "706344b2637f4b9456": "pifold-sequence-design"
+    }
+  },
+  "mims-harvard/PINNACLE": {
+    "name": "PINNACLE",
+    "id": 664823212,
+    "entries": {
+      "aac2a31ca92c5a1113": "setup-pinnacle-remote-tool"
+    }
+  },
+  "chrchang/plink-ng": {
+    "name": "PLINK 2",
+    "id": 5641064,
+    "entries": {
+      "80187fc27812eba3e8": "gwas-pipeline",
+      "9b60c0c6b26f7ce848": "ld-1000g-region-compute"
+    }
+  },
+  "plotly/plotly.py": {
+    "name": "Plotly.py",
+    "id": 14579099,
+    "entries": {
+      "e4bb90fe8b6f4c0474": "scientific-visualization"
+    }
+  },
+  "zaixizhang/PocketGen": {
+    "name": "PocketGen",
+    "id": 715860035,
+    "entries": {
+      "3c1aa54c2ae0f84431": "pocketgen-ligand"
+    }
+  },
+  "pola-rs/polars": {
+    "name": "Polars",
+    "id": 263727855,
+    "entries": {
+      "87aaafde4c1aeca89c": "polars"
+    }
+  },
+  "biodatageeks/polars-bio": {
+    "name": "Polars Bio",
+    "id": 894611596,
+    "entries": {
+      "bf07fc064a9327dbdf": "polars-bio",
+      "f5968aa61cdcbcef87": "polars-bio"
+    }
+  },
+  "maabuu/posebusters": {
+    "name": "PoseBusters",
+    "id": 665988422,
+    "entries": {
+      "posebusters": "posebusters"
+    }
+  },
+  "PRIDE-Archive/archive-web-service": {
+    "name": "PRIDE Archive Web Service",
+    "id": 32979480,
+    "entries": {
+      "5a2ea064f1aac95cf0": "pride-fetch",
+      "36ab63f36f48d77599": "pride-skill",
+      "c6d628b77880b688c1": "pride-skill"
+    }
+  },
+  "mims-harvard/PrimeKG": {
+    "name": "PrimeKG",
+    "id": 482717861,
+    "entries": {
+      "92dcd28093dca03d42": "primekg",
+      "902d50e312556084b5": "primekg"
+    }
+  },
+  "AzusaXuan/PRO-LDM": {
+    "name": "PRO-LDM",
+    "id": 979378549,
+    "entries": {
+      "fd17a0df7cc050bc5d": "pro-ldm-workflow"
+    }
+  },
+  "ddofer/ProFET": {
+    "name": "ProFET",
+    "id": 29345102,
+    "entries": {
+      "peptide-profet": "peptide-profet"
+    }
+  },
+  "salesforce/progen": {
+    "name": "ProGen2",
+    "id": 493025361,
+    "entries": {
+      "ef6999f2bd55a0fe9c": "progen2-sequence",
+      "48e851e8df9b87e6e5": "setup-progen2-remote-tool"
+    }
+  },
+  "chemosim-lab/ProLIF": {
+    "name": "ProLIF",
+    "id": 232564899,
+    "entries": {
+      "5a086b3625b90fa65e": "molclaw-prolif-docking",
+      "600dc609ee65207997": "molclaw-prolif-md",
+      "0d27ebbad60d24cc8b": "molclaw-prolif-pdb",
+      "a7efb992cd8ab25ee9": "molclaw-prolif-protein-protein",
+      "c3827a868aeaf2eade": "molclaw-prolif-tool"
+    }
+  },
+  "NVlabs/protcomposer": {
+    "name": "ProtComposer",
+    "id": 845126465,
+    "entries": {
+      "94a44da2e2368c5d18": "protcomposer-workflow"
+    }
+  },
+  "RosettaCommons/protein_generator": {
+    "name": "Protein Generator",
+    "id": 636898539,
+    "entries": {
+      "a9a9a5431574a1ed9f": "protein-generator"
+    }
+  },
+  "NVIDIA-BioNeMo/Proteina-Complexa": {
+    "name": "Proteina-Complexa",
+    "id": 1177324743,
+    "entries": {
+      "3955a6cf8439f1bfd6": "complexa-binder-design",
+      "a3104e3b630a05693a": "complexa-design",
+      "cf3ca95486998c8db0": "complexa-evaluate-pdbs",
+      "427a795a23c360f699": "complexa-setup",
+      "b56dacd240f639341f": "complexa-sweep",
+      "20f65c2cebd1a5ac20": "complexa-target",
+      "5f78e6d1302425edd3": "proteina-complexa-binder",
+      "e2a16cb0caeac6d020": "setup-complexa-remote-tool"
+    }
+  },
+  "chao1224/ProteinDT": {
+    "name": "ProteinDT",
+    "id": 597606944,
+    "entries": {
+      "41641bc69b31e842f1": "proteindt-workflow"
+    }
+  },
+  "dauparas/ProteinMPNN": {
+    "name": "ProteinMPNN",
+    "id": 496457253,
+    "entries": {
+      "0a88f332566b617433": "molclaw-proteinmpnn-tool",
+      "f1a318552516af8ead": "protein-binder-design",
+      "0644db070da86fbd93": "protein-binder-design",
+      "cf021d26274edbaa62": "proteinmpnn",
+      "d783b936ab719b1d1b": "proteinmpnn",
+      "39658b68fb10fad6a3": "proteinmpnn-nim",
+      "03e9c17811d97da2ec": "proteinmpnn_design_workflow",
+      "d35425689e5f6b8d18": "score-first-screening",
+      "d18056764223ccd6f2": "sequence-design",
+      "866a4313e662418642": "setup-proteinmpnn-remote-tool",
+      "b5ba903bf3c22e0cd7": "solublempnn",
+      "84d136481d66a2d48c": "solublempnn",
+      "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design"
+    }
+  },
+  "bytedance/Protenix": {
+    "name": "Protenix",
+    "id": 885346783,
+    "entries": {
+      "4deedddff77148700f": "protenix",
+      "c7d21b55b46f0778d3": "protenix",
+      "79e04c678875f50e63": "protenix-training",
+      "56e147737021a0eb9e": "protenix-validation",
+      "6b96d8e881407cfb72": "setup-protenix_v1-remote-tool"
+    }
+  },
+  "ProteinDesignLab/protpardelle-1c": {
+    "name": "Protpardelle-1c",
+    "id": 1010996225,
+    "entries": {
+      "fffd0fed83a3036daf": "protpardelle-allatom"
+    }
+  },
+  "agemagician/ProtTrans": {
+    "name": "ProtTrans",
+    "id": 263028569,
+    "entries": {
+      "peptide-protbert": "peptide-protbert",
+      "peptide-prott5": "peptide-prott5"
+    }
+  },
+  "rinatrizvanov/prsguard-demo": {
+    "name": "PRSGuard",
+    "id": 1388015963,
+    "entries": {
+      "636b0f9a7306275e03": "prs-applicability-gate"
+    }
+  },
+  "ur-whitelab/pu-peptides": {
+    "name": "Pu-Peptides",
+    "id": 490415055,
+    "entries": {
+      "peptide-pu-peptides": "peptide-pu-peptides"
+    }
+  },
+  "PufferAI/PufferLib": {
+    "name": "PufferLib",
+    "id": 537666394,
+    "entries": {
+      "3594e3d6b2b79cb43b": "pufferlib"
+    }
+  },
+  "pybamm-team/PyBaMM": {
+    "name": "PyBaMM",
+    "id": 155538761,
+    "entries": {
+      "859178e2b9a92175c1": "pybamm"
+    }
+  },
+  "pycalphad/pycalphad": {
+    "name": "pycalphad",
+    "id": 15923295,
+    "entries": {
+      "37f9f7c4f319061e9a": "pycalphad"
+    }
+  },
+  "mvdh7/PyCO2SYS": {
+    "name": "PyCO2SYS",
+    "id": 237243120,
+    "entries": {
+      "804bc445aa8c254462": "marine-carbonate-chemistry"
+    }
+  },
+  "scverse/PyDESeq2": {
+    "name": "PyDESeq2",
+    "id": 569371342,
+    "entries": {
+      "2f99ca1b3cab79c24d": "pydeseq2",
+      "be2ccf0ff208456ab8": "rnaseq-de"
+    }
+  },
+  "pydicom/pydicom": {
+    "name": "pydicom",
+    "id": 14006067,
+    "entries": {
+      "5242ac6d75e5e90260": "dicom-processing",
+      "d2221ee4b4b13b8a03": "pydicom"
+    }
+  },
+  "RafsanjaniHub/PyFeat": {
+    "name": "PyFeat",
+    "id": 131823183,
+    "entries": {
+      "peptide-pyfeat": "peptide-pyfeat"
+    }
+  },
+  "sunlabuiuc/PyHealth": {
+    "name": "PyHealth",
+    "id": 284780206,
+    "entries": {
+      "c2c01f784f4b11b18e": "pyhealth"
+    }
+  },
+  "PyLabRobot/pylabrobot": {
+    "name": "PyLabRobot",
+    "id": 524145041,
+    "entries": {
+      "c6b693ac1fa01c1d18": "pylabrobot"
+    }
+  },
+  "materialsproject/pymatgen": {
+    "name": "pymatgen",
+    "id": 2629302,
+    "entries": {
+      "fd38acbe699e975d9e": "pymatgen",
+      "4045016dfbc1eac5df": "pymatgen-structure"
+    }
+  },
+  "pymc-devs/pymc": {
+    "name": "PyMC",
+    "id": 192904,
+    "entries": {
+      "61a535e4484cc888b9": "pymc"
+    }
+  },
+  "schrodinger/pymol-open-source": {
+    "name": "PyMOL",
+    "id": 137930516,
+    "entries": {
+      "3b3511c87c64781f4c": "protein-figure-skill",
+      "16b0a3f5acd6f7ecf0": "pymol",
+      "9c6f1e9c9415ba3b61": "pymol",
+      "911f86adc2e0cfdb62": "pymol-figure",
+      "6d3443dabe68c518b0": "pymol-structure-visualization",
+      "91a4eacbcfc12b9d06": "tooluniverse-structure-figure"
+    }
+  },
+  "the-dual-space/pymoo": {
+    "name": "pymoo",
+    "id": 104132965,
+    "entries": {
+      "4ad4fe0b46c749175e": "pymoo"
+    }
+  },
+  "Boehringer-Ingelheim/pyPept": {
+    "name": "pyPept",
+    "id": 590348490,
+    "entries": {
+      "peptide-pypept": "peptide-pypept"
+    }
+  },
+  "pysam-developers/pysam": {
+    "name": "PySAM",
+    "id": 16557526,
+    "entries": {
+      "5d821a99469dd9732b": "igv-validator",
+      "8239b9fd8ca4055e89": "pysam"
+    }
+  },
+  "pyg-team/pytorch_geometric": {
+    "name": "PyTorch Geometric",
+    "id": 106024057,
+    "entries": {
+      "208533c3b48d9253bf": "torch-geometric"
+    }
+  },
+  "Lightning-AI/pytorch-lightning": {
+    "name": "PyTorch Lightning",
+    "id": 178626720,
+    "entries": {
+      "6a1b58b9d7b4c8c182": "pytorch-lightning"
+    }
+  },
+  "urschrei/pyzotero": {
+    "name": "PyZotero",
+    "id": 1423403,
+    "entries": {
+      "b7507c4d572235c6ca": "pyzotero"
+    }
+  },
+  "rachis-org/rachis": {
+    "name": "QIIME 2 · Rachis",
+    "id": 50697819,
+    "entries": {
+      "5c80adbc7762248ceb": "qiime2-amplicon"
+    }
+  },
+  "Qiskit/qiskit": {
+    "name": "Qiskit",
+    "id": 83821669,
+    "entries": {
+      "a1576b16688f347e96": "qiskit"
+    }
+  },
+  "QVina/qvina": {
+    "name": "QuickVina",
+    "id": 43193281,
+    "entries": {
+      "9c5aebe21b55fcc36c": "molclaw-quickvina-docking"
+    }
+  },
+  "qutip/qutip": {
+    "name": "QuTiP",
+    "id": 6136261,
+    "entries": {
+      "0dabdf17c8db20f893": "qutip"
+    }
+  },
+  "amkozlov/raxml-ng": {
+    "name": "RAxML-NG",
+    "id": 75947982,
+    "entries": {
+      "c3117a676502656efe": "phylogenetics-builder"
+    }
+  },
+  "rdkit/rdkit": {
+    "name": "RDKit",
+    "id": 10009991,
+    "entries": {
+      "f90ee51debd49258bf": "cheminformatics",
+      "5f078393a92e3351d3": "molclaw-drug-likeness",
+      "44a6e5446317a9cd3c": "molclaw-mol-basic-metrics",
+      "2e82528e52a684acd8": "molclaw-mol-charge-metrics",
+      "334ce656fc109e3edc": "molclaw-mol-complexity-metrics",
+      "3a16d8978b0f92f4ec": "molclaw-mol-hbond-metrics",
+      "de7e736b05d60350b0": "molclaw-mol-hydrophobicity-metrics",
+      "4ccaa9f864198d623c": "molclaw-mol-structure-metrics",
+      "13cd753dc7457289fd": "molclaw-mol-topology-metrics",
+      "78c272734b9a4fae45": "molclaw-smiles-valid-check",
+      "peptide-atom-pair": "peptide-atom-pair",
+      "peptide-ecfp": "peptide-ecfp",
+      "peptide-maccs": "peptide-maccs",
+      "peptide-rdkit": "peptide-rdkit",
+      "peptide-smiles": "peptide-smiles",
+      "b6a6c52c22e10332b2": "rdkit",
+      "2971d422c80d214a59": "rdkit",
+      "972a84cfa26ac1bc3d": "rdkit",
+      "346e198895cddec3c6": "rdkit-conf",
+      "c4bd4c2f1d18ed966d": "rdkit-repr"
+    }
+  },
+  "deepmodeling/reacnetgenerator": {
+    "name": "ReacNetGenerator",
+    "id": 128410412,
+    "entries": {
+      "3cb6fdb9cbafa95045": "reacnetgenerator"
+    }
+  },
+  "reactome/content-service": {
+    "name": "Reactome Content Service",
+    "id": 93154239,
+    "entries": {
+      "12f2a471dd58f731c2": "reactome-database",
+      "5ed70e17d256a3ab2d": "reactome-skill",
+      "b5883673141326baed": "reactome-skill"
+    }
+  },
+  "rgcgithub/regenie": {
+    "name": "REGENIE",
+    "id": 263152515,
+    "entries": {
+      "80187fc27812eba3e8": "gwas-pipeline"
+    }
+  },
+  "MolecularAI/REINVENT4": {
+    "name": "REINVENT4",
+    "id": 707552952,
+    "entries": {
+      "b99500061673644a32": "generative-design",
+      "peptide-reinvent": "peptide-reinvent"
+    }
+  },
+  "3dem/relion": {
+    "name": "RELION",
+    "id": 80126162,
+    "entries": {
+      "29328238d4aed5678f": "relion"
+    }
+  },
+  "mytalbot/RELSA": {
+    "name": "RELSA",
+    "id": 187634230,
+    "entries": {
+      "0966db7edacd29cee6": "relsa-severity-assessment"
+    }
+  },
+  "KrishnaswamyLab/ReLSO-Guided-Generative-Protein-Design-using-Regularized-Transformers": {
+    "name": "ReLSO",
+    "id": 436740631,
+    "entries": {
+      "a6aa81039aeb80e858": "relso-sequence-optimization"
+    }
+  },
+  "RosettaCommons/RFD4-Proteina": {
+    "name": "RFD4-Proteina",
+    "id": 1388179146,
+    "entries": {
+      "d7d74f161ce257b0ba": "rfd4-proteina",
+      "4cfe3eff6fbcc736ae": "rfd4-proteina-annotated-cif",
+      "811b219f41c1c63e20": "rfd4-proteina-autoresearch",
+      "3d6158987b524c387e": "rfd4-proteina-campaign",
+      "8d32963334de6fc299": "rfd4-proteina-commitment-curves",
+      "28e3643713ad58afa6": "rfd4-proteina-evaluate",
+      "03ee1a0c515612a74a": "rfd4-proteina-generate",
+      "d25bdb88295d827ccf": "rfd4-proteina-nim",
+      "a29e31de93ff5df0a0": "rfd4-proteina-package",
+      "292559ad13e0304f5c": "rfd4-proteina-search",
+      "73a051295f30688a7e": "rfd4-proteina-setup",
+      "2cb32fb6e18736b22a": "setup-rfd4_proteina-remote-tool"
+    }
+  },
+  "RosettaCommons/RFdiffusion": {
+    "name": "RFdiffusion",
+    "id": 620471484,
+    "entries": {
+      "f1a318552516af8ead": "protein-binder-design",
+      "0644db070da86fbd93": "protein-binder-design",
+      "167f4f2980c2ce652a": "rfdiffusion",
+      "6b3d191514b41fb577": "rfdiffusion",
+      "345fcc40cecb434a0e": "rfdiffusion-nim",
+      "ad420c47fa2b274ad7": "rfpeptides-macrocycle",
+      "dde39e4f56139a07f7": "structure-generation",
+      "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design"
+    }
+  },
+  "baker-laboratory/rf_diffusion_all_atom": {
+    "name": "RFdiffusion All-Atom",
+    "id": 767760347,
+    "entries": {
+      "fcf0f0d02f5c8a576b": "rfdiffusion-all-atom"
+    }
+  },
+  "RosettaCommons/foundry": {
+    "name": "RFdiffusion3 · Foundry",
+    "id": 1037755418,
+    "entries": {
+      "049eedb93fcd0baa82": "rfdiffusion3",
+      "e9d03129d140dd29a9": "rfdiffusion3-workflow",
+      "ad3da5c0447cf5d6fe": "setup-rfdiffusion3-remote-tool"
+    }
+  },
+  "RosettaCommons/RFDpoly": {
+    "name": "RFDpoly",
+    "id": 927315706,
+    "entries": {
+      "45f72baa504d30042e": "rfdpoly-multipolymer"
+    }
+  },
+  "RosettaCommons/rosetta": {
+    "name": "Rosetta · PyRosetta",
+    "id": 720133645,
+    "entries": {
+      "9b1c0c95aba8bde294": "pyrosetta-setup"
+    }
+  },
+  "baker-laboratory/RoseTTAFold-All-Atom": {
+    "name": "RoseTTAFold All-Atom",
+    "id": 733656469,
+    "entries": {
+      "bfcd215dc2b56d9e93": "rosettafold-all-atom"
+    }
+  },
+  "rxn4chemistry/rxn-sandbox": {
+    "name": "RXN Sandbox",
+    "id": 1325298115,
+    "entries": {
+      "8e8fa7184c856a937c": "setup-rxn-sandbox-remote-tool"
+    }
+  },
+  "COMBINE-lab/salmon": {
+    "name": "Salmon",
+    "id": 32549942,
+    "entries": {
+      "111a06207281c8ab2a": "bulk-rnaseq",
+      "4e5950126e668a1684": "rna-seq-analysis"
+    }
+  },
+  "scverse/scanpy": {
+    "name": "Scanpy",
+    "id": 80342493,
+    "entries": {
+      "b617ed9fbb8877b779": "scanpy",
+      "1b67f5a0dc5fc43376": "scrna-orchestrator",
+      "75d9edbd5790464cc4": "scrna-seq-pipeline",
+      "fe7f109d8153fbff2a": "setup-paga-remote-tool",
+      "af9a9e1ed8b53d51be": "single-cell-rna-qc",
+      "ca24c36080eac985ff": "single-cell-rnaseq",
+      "cbcc575021d9525703": "tooluniverse-single-cell",
+      "417ad0a14975fa4060": "trajectory-analysis"
+    }
+  },
+  "scikit-bio/scikit-bio": {
+    "name": "scikit-bio",
+    "id": 15168264,
+    "entries": {
+      "fac723de96f5b28519": "scikit-bio"
+    }
+  },
+  "scikit-learn/scikit-learn": {
+    "name": "scikit-learn",
+    "id": 843222,
+    "entries": {
+      "peptide-kmeans": "peptide-kmeans",
+      "peptide-pca": "peptide-pca",
+      "peptide-tsne": "peptide-tsne",
+      "9bc55c4d8c29474b27": "scikit-learn"
+    }
+  },
+  "sebp/scikit-survival": {
+    "name": "scikit-survival",
+    "id": 77409504,
+    "entries": {
+      "aa7e5ae2bba22621e5": "scikit-survival"
+    }
+  },
+  "screenpipe/screenpipe": {
+    "name": "Screenpipe",
+    "id": 817326197,
+    "entries": {
+      "4643ce569071c51263": "autoskill"
+    }
+  },
+  "swolock/scrublet": {
+    "name": "Scrublet",
+    "id": 124017666,
+    "entries": {
+      "c4ffd517401044c553": "setup-scrublet-remote-tool"
+    }
+  },
+  "theislab/scvelo": {
+    "name": "scVelo",
+    "id": 145459109,
+    "entries": {
+      "c3a160dfc0151e9a09": "scvelo",
+      "f9fa4e04a0ec6b324d": "setup-scvelo-remote-tool"
+    }
+  },
+  "scverse/scvi-tools": {
+    "name": "scvi-tools",
+    "id": 102567256,
+    "entries": {
+      "5391a6a8d8d1f3c50b": "scrna-embedding",
+      "5f2f64822fc2d69984": "scvi-tools",
+      "5dfc3aa714ac5c781e": "scvi-tools",
+      "71ffd9fe0fa56e6ca9": "setup-scanvi-remote-tool",
+      "76cf8d7c8bead87d59": "setup-scvi-remote-tool",
+      "ec98249745084ce24b": "tooluniverse-scvi-tools"
+    }
+  },
+  "pharmaverse/sdtm.oak": {
+    "name": "sdtm.oak",
+    "id": 638197316,
+    "entries": {
+      "5589d9a9b29adf9ca1": "sdtm-oak"
+    }
+  },
+  "mwaskom/seaborn": {
+    "name": "Seaborn",
+    "id": 4704710,
+    "entries": {
+      "e4bb90fe8b6f4c0474": "scientific-visualization",
+      "3cb258e1ead0046290": "seaborn",
+      "c77318e25c569522db": "seaborn"
+    }
+  },
+  "jinzhezenggroup/search-species": {
+    "name": "search-species",
+    "id": 1178439447,
+    "entries": {
+      "7457fe7f334abffbfa": "search-species"
+    }
+  },
+  "the-matter-lab/selfies": {
+    "name": "SELFIES",
+    "id": 189626307,
+    "entries": {
+      "peptide-selfies": "peptide-selfies"
+    }
+  },
+  "lh3/seqtk": {
+    "name": "seqtk",
+    "id": 3813593,
+    "entries": {
+      "985b1a95a81952dbe2": "seqtk-downsample"
+    }
+  },
+  "satijalab/seurat": {
+    "name": "Seurat",
+    "id": 35927665,
+    "entries": {
+      "ca24c36080eac985ff": "single-cell-rnaseq"
+    }
+  },
+  "shap/shap": {
+    "name": "SHAP",
+    "id": 74505259,
+    "entries": {
+      "1c356e46fbfa15fed0": "shap"
+    }
+  },
+  "SimpleITK/SimpleITK": {
+    "name": "SimpleITK",
+    "id": 1069177,
+    "entries": {
+      "98d9e873e07708dedc": "radiology-preprocessing"
+    }
+  },
+  "SingleR-inc/SingleR": {
+    "name": "SingleR",
+    "id": 192816918,
+    "entries": {
+      "9f23c4a55295f56d6a": "cell-type-annotation",
+      "0cafc91ae62c6509d3": "setup-singler-remote-tool"
+    }
+  },
+  "kstreet13/slingshot": {
+    "name": "Slingshot",
+    "id": 53689067,
+    "entries": {
+      "2d1cb15d8da633e4f7": "setup-slingshot-remote-tool"
+    }
+  },
+  "SpikeInterface/spikeinterface": {
+    "name": "SpikeInterface",
+    "id": 196581117,
+    "entries": {
+      "5d7912849c2d1dc7ea": "neuropixels-analysis"
+    }
+  },
+  "scverse/squidpy": {
+    "name": "Squidpy",
+    "id": 289306932,
+    "entries": {
+      "d8ce5624aa0f669e58": "setup-squidpy-remote-tool",
+      "f65d6f4acede67dcd9": "spatial-transcriptomics"
+    }
+  },
+  "DLR-RM/stable-baselines3": {
+    "name": "Stable-Baselines3",
+    "id": 261372860,
+    "entries": {
+      "7b7128742a4b0d000f": "stable-baselines3"
+    }
+  },
+  "dahuilangda/stapep_package": {
+    "name": "StaPep",
+    "id": 660552157,
+    "entries": {
+      "peptide-stapep": "peptide-stapep"
+    }
+  },
+  "alexdobin/STAR": {
+    "name": "STAR",
+    "id": 17778869,
+    "entries": {
+      "111a06207281c8ab2a": "bulk-rnaseq",
+      "4e5950126e668a1684": "rna-seq-analysis"
+    }
+  },
+  "statsmodels/statsmodels": {
+    "name": "statsmodels",
+    "id": 1885237,
+    "entries": {
+      "84f1e137ee9ffd7f53": "statsmodels"
+    }
+  },
+  "stephenslab/susieR": {
+    "name": "susieR",
+    "id": 129108423,
+    "entries": {
+      "9aae0a38268a161ae7": "fine-mapping",
+      "4f699c4d3e6269c2df": "tooluniverse-gwas-finemapping"
+    }
+  },
+  "sympy/sympy": {
+    "name": "SymPy",
+    "id": 640534,
+    "entries": {
+      "8b88817c57daa7619e": "sympy"
+    }
+  },
+  "broadinstitute/Tangram": {
+    "name": "Tangram",
+    "id": 289328207,
+    "entries": {
+      "6ddeebb6c08314fa06": "setup-tangram-remote-tool"
+    }
+  },
+  "mims-harvard/TDC": {
+    "name": "TDC · PyTDC",
+    "id": 296442136,
+    "entries": {
+      "d861c7e5d4b8f39c93": "pytdc",
+      "1227af6c017752b128": "pytdc"
+    }
+  },
+  "sys-bio/tellurium": {
+    "name": "Tellurium",
+    "id": 16783593,
+    "entries": {
+      "171afcf9c55c7a2189": "tellurium"
+    }
+  },
+  "TissueImageAnalytics/tiatoolbox": {
+    "name": "TIAToolbox",
+    "id": 267705904,
+    "entries": {
+      "074a6677a0415d53ce": "digital-pathology"
+    }
+  },
+  "TileDB-Inc/TileDB-VCF": {
+    "name": "TileDB-VCF",
+    "id": 206372614,
+    "entries": {
+      "9ecd445873a5ea59fe": "tiledbvcf"
+    }
+  },
+  "google-research/timesfm": {
+    "name": "TimesFM",
+    "id": 793784055,
+    "entries": {
+      "bfef3e06baa10d62b8": "timesfm-forecasting"
+    }
+  },
+  "meneshail/TopoDiff": {
+    "name": "TopoDiff",
+    "id": 866435201,
+    "entries": {
+      "bdfa83fa5d70d27b87": "topodiff-workflow"
+    }
+  },
+  "DeepGraphLearning/torchdrug": {
+    "name": "TorchDrug",
+    "id": 394517440,
+    "entries": {
+      "8a9586aa5a1ec19d43": "torchdrug"
+    }
+  },
+  "raghavagps/toxinpred3": {
+    "name": "ToxinPred 3.0",
+    "id": 653076913,
+    "entries": {
+      "peptide-toxinpred3": "peptide-toxinpred3"
+    }
+  },
+  "czi-ai/transcriptformer": {
+    "name": "TranscriptFormer",
+    "id": 963572318,
+    "entries": {
+      "7cce90248a51e0087d": "setup-transcriptformer-remote-tool"
+    }
+  },
+  "huggingface/transformers": {
+    "name": "Transformers",
+    "id": 155220641,
+    "entries": {
+      "b1bdb4a7a3309a736e": "transformers"
+    }
+  },
+  "zhangh12/TrialSimulator": {
+    "name": "TrialSimulator",
+    "id": 890550203,
+    "entries": {
+      "693cac54627d81bf95": "clinical-trial-simulation"
+    }
+  },
+  "turing-db/turingdb": {
+    "name": "TuringDB",
+    "id": 1030561848,
+    "entries": {
+      "3e390ce327e33d48e2": "turingdb-graph"
+    }
+  },
+  "lishensuo/UCSCXenaToolsPy": {
+    "name": "UCSCXenaToolsPy",
+    "id": 1213294301,
+    "entries": {
+      "ef95c559ce779a3650": "xena-tcga-gene-query"
+    }
+  },
+  "lmcinnes/umap": {
+    "name": "UMAP",
+    "id": 95995403,
+    "entries": {
+      "72e60e80495e3bc3de": "umap-learn"
+    }
+  },
+  "deepmodeling/Uni-Mol": {
+    "name": "Uni-Mol",
+    "id": 495067397,
+    "entries": {
+      "27dec51c33c7732fa1": "unimol"
+    }
+  },
+  "dzjxzyd/UniDL4BioPep": {
+    "name": "UniDL4BioPep",
+    "id": 585995364,
+    "entries": {
+      "peptide-unidl4biopep": "peptide-unidl4biopep"
+    }
+  },
+  "ebi-uniprot/uniprot-rest-api": {
+    "name": "UniProt API",
+    "id": 141429405,
+    "entries": {
+      "15d2d33b350c4f044c": "uniprot",
+      "0698061d2fbf7aa854": "uniprot",
+      "b022e7b8cf546f42ff": "uniprot-database",
+      "e57acdad1769deb14f": "uniprot-skill",
+      "4cb71df5bb7b7c9482": "uniprot-skill",
+      "992f660b903fd540ca": "uniprot_database"
+    }
+  },
+  "vaexio/vaex": {
+    "name": "Vaex",
+    "id": 24528468,
+    "entries": {
+      "a3463173784a9d5868": "vaex"
+    }
+  },
+  "Outpost-Bio/waypoint": {
+    "name": "Waypoint",
+    "id": 1210222614,
+    "entries": {
+      "df27997c1926898f34": "waypoint-bio"
+    }
+  },
+  "martin-majlis/Wikipedia-API": {
+    "name": "Wikipedia-API",
+    "id": 113841580,
+    "entries": {
+      "66bf8901cf8c912af9": "wikipedia-search"
+    }
+  },
+  "Shenggan/xfold": {
+    "name": "xfold",
+    "id": 891461970,
+    "entries": {
+      "302055f7b40083600d": "setup-af3_torch-remote-tool"
+    }
+  },
+  "grimme-lab/xtb": {
+    "name": "xTB",
+    "id": 211856832,
+    "entries": {
+      "570d830bb9c8532f87": "xtb"
+    }
+  },
+  "jinzhezenggroup/xtbloom": {
+    "name": "xTBloom",
+    "id": 1319863254,
+    "entries": {
+      "d2f65fc70dad9858f1": "xtbloom-integrate-ase-dpdata",
+      "fd0f173a7eabd3b815": "xtbloom-run-python-inference"
+    }
+  },
+  "zarr-developers/zarr-python": {
+    "name": "Zarr",
+    "id": 48049137,
+    "entries": {
+      "d18ea9161867df1316": "zarr-python"
+    }
+  },
+  "zotero/zotero": {
+    "name": "Zotero",
+    "id": 2656556,
+    "entries": {
+      "591ae2c6c8c293db8c": "Zotero"
+    }
+  }
+}

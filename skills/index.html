@@ -16,9 +16,9 @@
 
   <link rel="stylesheet" href="../assets/css/site.css?v=10">
   <link rel="stylesheet" href="../assets/css/collection.css?v=26">
-  <link rel="stylesheet" href="../assets/css/skills.css?v=2">
+  <link rel="stylesheet" href="../assets/css/skills.css?v=3">
   <script src="../assets/js/appearance.js?v=7" defer></script>
-  <script src="../assets/js/skills.js?v=3" defer></script>
+  <script src="../assets/js/skills.js?v=4" defer></script>
 </head>
 <body id="top">
   <main>
@@ -52,6 +52,15 @@
         <button id="reset" data-zh="重置筛选">Reset filters</button>
       </div>
     </div>
+    <section id="leaderboard" hidden aria-labelledby="rank-title">
+      <div class="rank-header">
+        <h2 id="rank-title"></h2>
+        <button id="rank-toggle" aria-controls="ranking"></button>
+      </div>
+      <p id="rank-note"></p>
+      <div id="ranking"></div>
+      <button id="rank-collapse" hidden data-zh="收起榜单">Collapse rankings</button>
+    </section>
     <p id="status" role="status" data-zh="正在加载技能目录…">Loading skills…</p>
     <noscript><a href="./directory.json">Skill directory (JSON)</a></noscript>
     <div id="grid"></div>

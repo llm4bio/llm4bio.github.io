@@ -26,6 +26,9 @@ let groups, sources, entries, results;
 let group = 'research';
 let tag = '';
 let limit = pageSize;
+let expanded = false;
+let starsUpdated = '';
+const starFormat = new Intl.NumberFormat('en-US');
 
 function element(type, value, className) {
   const el = document.createElement(type);
@@ -73,6 +76,7 @@ function labels() {
 
 function readFilters() {
   const params = new URLSearchParams(location.search);
+  expanded = params.get('rank') === 'stars';
   for (const [name, input] of Object.entries(inputs)) {
     if (name === 'primary') input.checked = params.get(name) === '1';
     else {
@@ -91,6 +95,7 @@ function readFilters() {
 
 function update() {
   const params = new URLSearchParams();
+  if (expanded) params.set('rank', 'stars');
   if (tag) params.set('tag', tag);
   else if (group !== 'research') params.set('group', group);
   for (const [name, input] of Object.entries(inputs)) {
@@ -103,7 +108,7 @@ function update() {
 }
 
 function reset() {
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', location.pathname + (expanded ? '?rank=stars' : ''));
   readFilters();
 }
 
@@ -129,12 +134,16 @@ function topicPill(key, count) {
   }, isFilter ? tag === key : undefined);
 }
 
+function matchesQuery(entry, project, words) {
+  return words.every(word => entry.search.includes(word) || project?.search.includes(word));
+}
+
 function matchesFilters(a, words) {
   return (!inputs.source.value || String(a.source) === inputs.source.value)
     && (!inputs.license.value || a.license === inputs.license.value)
     && (!inputs.access.value || (a.file ? 'file' : 'reference') === inputs.access.value)
     && (!inputs.kind.value || a.kind === inputs.kind.value)
-    && words.every(word => a.search.includes(word));
+    && (matchesQuery(a, null, words) || a.projects.some(project => matchesQuery(a, project, words)));
 }
 
 function render() {
@@ -172,17 +181,111 @@ function render() {
     b.dataset.group = g.id;
     return b;
   }));
-  const current = groups.find(g => g.id === group);
-  const tasks = current ? Object.keys(current.tags) : commonTopics;
+  const current = categories.find(g => g.id === group);
+  const tasks = current.tags ? Object.keys(current.tags) : commonTopics;
   const topicButtons = tasks.map(key => topicPill(key, counts.get('tag-' + key) || 0));
-  const topicLabel = current ? text('Tasks', '具体任务') : text('Quick filters', '常用任务');
+  const topicLabel = current.tags ? text('Tasks', '具体任务') : text('Quick filters', '常用任务');
   $('#topics').replaceChildren(element('strong', topicLabel), ...topicButtons);
   $('#count').textContent = results.length.toLocaleString('en-US');
   $('#empty').hidden = results.length !== 0;
-  $('#reset').disabled = !location.search;
+  $('#reset').disabled = !location.search || location.search === '?rank=stars';
   for (const select of document.querySelectorAll('select')) select.classList.toggle('active', !!select.value);
   $('#grid').replaceChildren();
+  renderRanking(tag ? text(...topicMap.get(tag).names) : text(current.en, current.zh), words);
   showCards(0);
+}
+
+async function loadStars() {
+  const response = await fetch('./stars.json', {cache: 'no-cache', signal: AbortSignal.timeout(12000)});
+  if (!response.ok) throw new Error(String(response.status));
+  const snapshot = await response.json();
+  const updated = new Date(snapshot.updatedAt).toISOString().slice(0, 10);
+  const byId = new Map(entries.map(a => [a.id, a]));
+  for (const project of snapshot.repositories) {
+    if (!Number.isSafeInteger(project.stars) || project.stars < 0
+        || !/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(project.repo)) continue;
+    project.search = normalize(project.name + ' ' + project.repo);
+    for (const id of project.entries) {
+      const entry = byId.get(id);
+      if (!entry) continue;
+      entry.projects.push(project);
+    }
+  }
+  starsUpdated = updated;
+}
+
+function rankRow(project, matches, place, maximum) {
+  const row = element('div', '', 'rank-row');
+  const title = element('div', '', 'rank-name');
+  title.append(element('span', String(place), 'rank-place'), element('strong', project.name));
+  const stars = element('span', '★ ' + starFormat.format(project.stars), 'rank-stars');
+  const repo = link(project.repo, 'https://github.com/' + project.repo);
+  const bar = element('div', '', 'rank-bar');
+  bar.setAttribute('aria-hidden', 'true');
+  bar.style.setProperty('--share', (maximum ? project.stars / maximum * 100 : 0) + '%');
+  const related = element('details', '', 'rank-links');
+  const label = text(matches.length === 1 ? 'entry' : 'entries', '条记录');
+  const summary = element('summary', matches.length + ' ' + label);
+  related.append(summary);
+  related.addEventListener('toggle', () => {
+    if (!related.open || related.childElementCount > 1) return;
+    for (const a of matches) {
+      const button = element('button', displayName(a) + ' · ' + sources[a.source].label);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.addEventListener('click', () => showDetail(a));
+      related.append(button);
+    }
+  });
+  row.append(title, stars, repo, bar, related);
+  return row;
+}
+
+function renderRanking(area, words) {
+  const section = $('#leaderboard');
+  section.hidden = !results.length;
+  if (section.hidden) return;
+  const grouped = new Map();
+  let covered = 0;
+  for (const entry of results) {
+    if (entry.projects.length) covered++;
+    for (const project of entry.projects) {
+      if (!matchesQuery(entry, project, words)) continue;
+      if (!grouped.has(project)) grouped.set(project, []);
+      grouped.get(project).push(entry);
+    }
+  }
+  const projects = [...grouped.keys()].sort((a, b) => b.stars - a.stars || compareTags(a.name, b.name));
+  const size = projects.length;
+  const board = $('#ranking');
+  const toggle = $('#rank-toggle');
+  const full = expanded && size > 3;
+  board.classList.toggle('expanded', full);
+  board.replaceChildren();
+  toggle.hidden = size <= 3;
+  toggle.setAttribute('aria-expanded', String(full));
+  toggle.textContent = full ? text('Show top 3', '收起榜单') : text('View all ' + size, '完整榜单 · ' + size);
+  $('#rank-collapse').hidden = !full || size < 12;
+  $('#rank-title').textContent = area + text(' · GitHub star rankings', ' · GitHub Star 排行榜');
+  const note = $('#rank-note');
+  if (!starsUpdated) {
+    note.textContent = text('Star counts unavailable. Reload to retry.', 'Star 数据加载失败，请刷新重试。');
+    return;
+  }
+  if (!size) {
+    note.textContent = text('No verified tool repository for these entries.', '当前条目尚未匹配到可核实的工具原仓库。');
+    return;
+  }
+  const fraction = starFormat.format(covered) + ' / ' + starFormat.format(results.length);
+  note.textContent = text(
+    size + (size === 1 ? ' original repository' : ' original repositories') + ' · ' + fraction + ' entries linked',
+    size + ' 个工具原仓库 · 已匹配 ' + fraction + ' 条记录'
+  ) + ' · ' + starsUpdated + '\u00a0UTC';
+  let place = 0;
+  for (const [index, project] of projects.entries()) {
+    if (!full && index === 3) break;
+    if (!index || projects[index - 1].stars !== project.stars) place = index + 1;
+    board.append(rankRow(project, grouped.get(project), place, projects[0].stars));
+  }
 }
 
 function displayName(a) {
@@ -242,6 +345,10 @@ function showDetail(a) {
     related.append(...a.related.map(k => topicPill(k)));
     fact(text('Also covers', '辅助用途'), related);
   }
+  for (const project of a.projects) {
+    const value = project.repo + ' · ★ ' + starFormat.format(project.stars);
+    fact(text('Tool repository', '工具原仓库'), link(value, 'https://github.com/' + project.repo));
+  }
   fact(text('Access', '收录方式'), text(...accessTypes[a.file ? 'file' : 'reference']));
   if (source.project) {
     fact(text('Source', '来源'), link(source.project, source.home));
@@ -270,6 +377,7 @@ async function start() {
     }
   });
   for (const a of entries) {
+    a.projects = [];
     const s = sources[a.source];
     // A research tool can also have generic tags. Count it in the research view.
     const researchTags = a.tags.filter(key => topicMap.get(key).group !== 'tools');
@@ -278,6 +386,7 @@ async function start() {
     const topics = a.tags.flatMap(k => topicMap.get(k).names);
     a.search = normalize([a.name, a.context, a.en, a.zh, s.label, s.project, a.license, ...topics].join(' '));
   }
+  await loadStars().catch(error => console.warn('Skills leaderboard:', error));
   setupAppearance(() => {
     labels();
     readFilters();
@@ -293,6 +402,16 @@ async function start() {
     select.addEventListener('change', update);
   }
   $('#reset').addEventListener('click', reset);
+  $('#rank-toggle').addEventListener('click', () => {
+    expanded = !expanded;
+    update();
+  });
+  $('#rank-collapse').addEventListener('click', () => {
+    expanded = false;
+    update();
+    $('#leaderboard').scrollIntoView();
+    $('#rank-toggle').focus({preventScroll: true});
+  });
   $('#show-all').addEventListener('click', reset);
   $('#more').addEventListener('click', () => {
     const offset = limit;
