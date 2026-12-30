@@ -36,7 +36,8 @@ def unique_keys(pairs):
 
 def read_mapping():
     catalog = json.loads(CATALOG.read_text(encoding='utf-8'))
-    entries = {item['id']: item['name'] for item in catalog['entries']}
+    entries = {item['id']: item for item in catalog['entries']}
+    tasks = {task for group in catalog['groups'] for task in group['tags']}
     if not entries or len(entries) != len(catalog['entries']):
         raise ValueError('Expected a non-empty directory with distinct entry IDs')
     mapping = json.loads(MAPPING.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)
@@ -52,9 +53,18 @@ def read_mapping():
             raise ValueError(f'Repeated repository ID: {repo}')
         ids.add(tool['id'])
         for entry_id, expected_name in tool['entries'].items():
-            if entries.get(entry_id) != expected_name:
+            if entry_id not in entries or entries[entry_id]['name'] != expected_name:
                 raise ValueError(f'Review changed entry: {repo} / {entry_id} / {expected_name}')
             mapped.add(entry_id)
+        for entry_id, roles in tool.get('roles', {}).items():
+            if entry_id not in tool['entries'] or not isinstance(roles, dict) or not roles:
+                raise ValueError(f'Invalid role mapping: {repo} / {entry_id}')
+            allowed = tasks.intersection(entries[entry_id]['tags'])
+            for model, tags in roles.items():
+                if (not model.strip() or not isinstance(tags, list) or not tags
+                        or not all(isinstance(tag, str) and tag in allowed for tag in tags)
+                        or len(tags) != len(set(tags))):
+                    raise ValueError(f'Review model tasks: {repo} / {entry_id} / {model}')
     if not mapping:
         raise ValueError('Repository list is empty')
     print(f'{len(mapping)} repositories · {len(mapped)}/{len(entries)} entries', flush=True)
@@ -102,7 +112,10 @@ def fetch(repo, tool):
         raise ValueError('Invalid count')
     if name != repo:
         print(f'Renamed: {repo} → {name}', flush=True)
-    return {'name': tool['name'], 'repo': name, 'stars': stars, 'entries': list(tool['entries'])}
+    record = {'name': tool['name'], 'repo': name, 'stars': stars, 'entries': list(tool['entries'])}
+    if 'roles' in tool:
+        record['roles'] = tool['roles']
+    return record
 
 
 def collect(mapping):

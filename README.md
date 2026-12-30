@@ -34,6 +34,8 @@ Select a title to find the paper, code, datasets, and related reading collected 
 
 The public [directory.json](skills/directory.json) is a copy of [the repository catalog](https://github.com/llm4bio/BioSkills/blob/main/directory.json). To refresh the site, copy that file into `skills/` and check the source and license links. [Third-party notices](https://github.com/llm4bio/BioSkills/blob/main/THIRD_PARTY_NOTICES.md) describe the license for each collection.
 
+Classify a guide by the inputs and outputs it covers. A sequence can yield [embeddings](https://llm4bio.github.io/skills/?tag=embedding) or a [predicted structure](https://llm4bio.github.io/skills/?tag=fold). A fixed backbone can yield a sequence through [inverse folding](https://llm4bio.github.io/skills/?tag=inverse). Supplying both the sequence and the backbone allows [compatibility scoring](https://llm4bio.github.io/skills/?tag=compat). Select **Primary only** to focus on the main uses of each guide.
+
 ### [GitHub star rankings](https://llm4bio.github.io/skills/?group=all&rank=stars)
 
 Choose an area or task to rank the original tool repositories linked to the filtered entries. Each repository has one position per view, even when several guides use it. Equal counts share a rank. A workflow can cover several tools. The coverage line counts each linked directory entry once. Guides without a verified public tool repository stay in the directory. [Binder design](https://llm4bio.github.io/skills/?tag=bind&rank=stars) shows BindCraft and BindCraft2 separately.
@@ -41,6 +43,8 @@ Choose an area or task to rank the original tool repositories linked to the filt
 On macOS, double-click [Update-Skills-Stars.command](scripts/Update-Skills-Stars.command) in a local checkout with Python 3.9+ and Git push access. It checks out the latest site in a temporary folder, refreshes [stars.json](skills/stars.json), pushes just the snapshot to `main` and checks the deployed file. For a local refresh, run `python3 scripts/update_skill_stars.py` in this repository.
 
 The updater reads GitHub’s exact repository counts from the public page or uses the REST API when `GITHUB_TOKEN` or `GH_TOKEN` is set. A failed request, fork or repository ID mismatch stops publication. For new tools, add the canonical `owner/repository`, display name, numeric GitHub repository ID and directory entry IDs with their exact names to [skill_repositories.json](scripts/skill_repositories.json). Check the original software and version against the source guide first. For example, the two `alphafold` guides use different versions.
+
+For repositories with several models or guides covering several tools, use `roles` to map each entry ID to model names and their task keys. For example, in the ESM archive, ESM-2 provides sequence representations, ESMFold predicts coordinates and ESM-IF1 predicts sequences from backbone coordinates. The updater checks each role against the tasks in that guide. Star counts belong to the repository and each matching guide is counted once.
 
 ## Search the collections
 

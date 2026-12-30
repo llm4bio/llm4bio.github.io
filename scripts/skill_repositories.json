@@ -99,7 +99,25 @@
     "name": "AlphaFold 2",
     "id": 377851948,
     "entries": {
-      "be3541829868b44ab2": "alphafold"
+      "be3541829868b44ab2": "alphafold",
+      "f1a318552516af8ead": "protein-binder-design"
+    },
+    "roles": {
+      "be3541829868b44ab2": {
+        "AlphaFold 2": [
+          "fold",
+          "quality"
+        ],
+        "AlphaFold-Multimer": [
+          "cofold",
+          "quality"
+        ]
+      },
+      "f1a318552516af8ead": {
+        "AlphaFold 2": [
+          "quality"
+        ]
+      }
     }
   },
   "google-deepmind/alphafold3": {
@@ -134,6 +152,13 @@
     "entries": {
       "2902965f9dd64abee2": "anndata",
       "cbcc575021d9525703": "tooluniverse-single-cell"
+    },
+    "roles": {
+      "cbcc575021d9525703": {
+        "AnnData": [
+          "sc"
+        ]
+      }
     }
   },
   "RTXteam/RTX": {
@@ -142,13 +167,6 @@
     "entries": {
       "b1d8a2682bde0d8132": "ncats-arax",
       "d7a728a781d17bcfcc": "ncats-arax"
-    }
-  },
-  "arbor-sim/arbor": {
-    "name": "Arbor",
-    "id": 69863074,
-    "entries": {
-      "495e16a1c9083230d1": "arbor"
     }
   },
   "aertslab/arboreto": {
@@ -231,6 +249,13 @@
       "7a1c5469b81f0f17d2": "bindcraft",
       "c855951384a419e185": "bindcraft-workflow",
       "f1a318552516af8ead": "protein-binder-design"
+    },
+    "roles": {
+      "f1a318552516af8ead": {
+        "BindCraft": [
+          "bind"
+        ]
+      }
     }
   },
   "PacesaLab/BindCraft2": {
@@ -319,7 +344,81 @@
       "2d3a5b872998316069": "molclaw-boltz2-affinity",
       "c38e37868aa4dff997": "proteinbase-boltz",
       "9f500063f880c9016d": "setup-boltz-remote-tool",
-      "ef67c00e6bac5f2ee8": "struct-predictor"
+      "ef67c00e6bac5f2ee8": "struct-predictor",
+      "0644db070da86fbd93": "protein-binder-design",
+      "a97a7ea9a408acfb1b": "drug-discovery-pipeline"
+    },
+    "roles": {
+      "400fcea614affb905e": {
+        "Boltz-2": [
+          "fold",
+          "cofold",
+          "affinity"
+        ]
+      },
+      "0f198cd7703ca4482b": {
+        "Boltz-2": [
+          "cofold",
+          "affinity",
+          "quality"
+        ]
+      },
+      "97433e3469fcab4046": {
+        "Boltz-2": [
+          "fold",
+          "cofold",
+          "affinity"
+        ]
+      },
+      "9879fa9316f8145064": {
+        "Boltz-2": [
+          "cofold",
+          "affinity"
+        ]
+      },
+      "2d3a5b872998316069": {
+        "Boltz-2": [
+          "affinity"
+        ]
+      },
+      "9f500063f880c9016d": {
+        "Boltz-2": [
+          "env"
+        ]
+      },
+      "ef67c00e6bac5f2ee8": {
+        "Boltz-2": [
+          "fold",
+          "cofold",
+          "quality"
+        ]
+      },
+      "5d7badc43b844ebdc1": {
+        "Boltz-1": [
+          "fold",
+          "cofold"
+        ]
+      },
+      "c38e37868aa4dff997": {
+        "Boltz-1": [
+          "cofold"
+        ],
+        "Boltz-2": [
+          "cofold",
+          "affinity"
+        ]
+      },
+      "0644db070da86fbd93": {
+        "Boltz-2": [
+          "cofold",
+          "quality"
+        ]
+      },
+      "a97a7ea9a408acfb1b": {
+        "Boltz-2": [
+          "affinity"
+        ]
+      }
     }
   },
   "boltz-bio/boltz-api-cli": {
@@ -631,6 +730,13 @@
       "68c809f53e861b6e9e": "deepmd-python-inference",
       "1098d248eefb38a9d4": "deepmd-train",
       "75b24a778b2d5eadf2": "lammps-deepmd"
+    },
+    "roles": {
+      "75b24a778b2d5eadf2": {
+        "DeePMD-kit": [
+          "mlff"
+        ]
+      }
     }
   },
   "ratschlab/DeepSpotM": {
@@ -691,7 +797,15 @@
       "1ca74965b5f424f95f": "diffdock",
       "cddeb9fb268b00f9a7": "diffdock-ligand",
       "e26695ba4bde8f0f85": "diffdock-nim",
-      "46ee4cf99b019272c5": "molclaw-diffdock-auto"
+      "46ee4cf99b019272c5": "molclaw-diffdock-auto",
+      "a97a7ea9a408acfb1b": "drug-discovery-pipeline"
+    },
+    "roles": {
+      "a97a7ea9a408acfb1b": {
+        "DiffDock": [
+          "dock"
+        ]
+      }
     }
   },
   "YuzheWangPKU/DiffPepBuilder": {
@@ -824,7 +938,7 @@
     }
   },
   "Biohub/esm": {
-    "name": "ESM · ESM3 / ESMC / ESMFold2",
+    "name": "ESM",
     "id": 819771555,
     "entries": {
       "69f72d9f482b49c4e9": "esm",
@@ -836,11 +950,104 @@
       "eb2a3b3a96f2660e57": "setup-ef2inv-remote-tool",
       "1c745cb753d43b301e": "setup-esm-remote-tool",
       "747f1e9ff1ba2494c1": "setup-esmc-remote-tool",
-      "3b5fdcb087dcb2b75d": "setup-esmfold2-remote-tool"
+      "3b5fdcb087dcb2b75d": "setup-esmfold2-remote-tool",
+      "544e9f28d0d0769a2a": "tooluniverse-protein-sae-variant-interpretation"
+    },
+    "roles": {
+      "69f72d9f482b49c4e9": {
+        "ESM": [
+          "embedding",
+          "seqscore",
+          "plm"
+        ]
+      },
+      "9d13090253a483192d": {
+        "ESM3": [
+          "plm",
+          "seqgen",
+          "fold"
+        ],
+        "ESMC": [
+          "plm",
+          "embedding"
+        ],
+        "ESMFold2": [
+          "fold"
+        ]
+      },
+      "3d9e62b7c61c5fecd7": {
+        "ESM3": [
+          "plm",
+          "seqgen",
+          "embedding",
+          "fold",
+          "inverse"
+        ],
+        "ESMC": [
+          "plm",
+          "embedding"
+        ],
+        "ESMFold2": [
+          "fold"
+        ]
+      },
+      "f8d95795dcbab94921": {
+        "ESM3": [
+          "seqgen",
+          "plm",
+          "fold",
+          "inverse"
+        ]
+      },
+      "23e5ddc2af9302d10f": {
+        "ESMFold2": [
+          "cofold",
+          "quality"
+        ]
+      },
+      "eb2a3b3a96f2660e57": {
+        "ESMFold2": [
+          "env"
+        ]
+      },
+      "3b5fdcb087dcb2b75d": {
+        "ESMFold2": [
+          "env"
+        ]
+      },
+      "c795015d2dac0d4757": {
+        "ESMC": [
+          "plm",
+          "embedding",
+          "seqscore",
+          "mut"
+        ],
+        "ESMFold2": [
+          "fold",
+          "cofold",
+          "bind"
+        ]
+      },
+      "1c745cb753d43b301e": {
+        "ESMC": [
+          "env"
+        ]
+      },
+      "747f1e9ff1ba2494c1": {
+        "ESMC": [
+          "env"
+        ]
+      },
+      "544e9f28d0d0769a2a": {
+        "ESMC": [
+          "mut",
+          "plm"
+        ]
+      }
     }
   },
   "Biohub/esm-archive": {
-    "name": "ESM-2 / ESMFold",
+    "name": "ESM archive",
     "id": 291783502,
     "entries": {
       "ff9b4a8fb58b4cc0bd": "esm-if1-design",
@@ -848,7 +1055,58 @@
       "545f647b91e7dd0305": "molclaw-esmfold",
       "peptide-esm": "peptide-esm",
       "610613b7124dc7c765": "setup-esm_if1-remote-tool",
-      "4b0948c9a8f290f04a": "tooluniverse-protein-structure-prediction"
+      "4b0948c9a8f290f04a": "tooluniverse-protein-structure-prediction",
+      "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design",
+      "c795015d2dac0d4757": "proteinbase-esm"
+    },
+    "roles": {
+      "ff9b4a8fb58b4cc0bd": {
+        "ESM-IF1": [
+          "inverse",
+          "compat"
+        ]
+      },
+      "610613b7124dc7c765": {
+        "ESM-IF1": [
+          "env"
+        ]
+      },
+      "2a431af77a5c24a5f8": {
+        "ESMFold": [
+          "fold"
+        ]
+      },
+      "545f647b91e7dd0305": {
+        "ESMFold": [
+          "fold"
+        ]
+      },
+      "4b0948c9a8f290f04a": {
+        "ESMFold": [
+          "fold"
+        ]
+      },
+      "25b4179ee0772dee44": {
+        "ESMFold": [
+          "fold",
+          "quality"
+        ]
+      },
+      "peptide-esm": {
+        "ESM-2": [
+          "embed",
+          "embedding",
+          "plm"
+        ]
+      },
+      "c795015d2dac0d4757": {
+        "ESM-2": [
+          "plm",
+          "embedding",
+          "seqscore",
+          "mut"
+        ]
+      }
     }
   },
   "etetoolkit/ete": {
@@ -1026,7 +1284,15 @@
     "name": "GenMol",
     "id": 991572377,
     "entries": {
-      "b42018698b3410cd57": "genmol-nim"
+      "b42018698b3410cd57": "genmol-nim",
+      "a97a7ea9a408acfb1b": "drug-discovery-pipeline"
+    },
+    "roles": {
+      "a97a7ea9a408acfb1b": {
+        "GenMol": [
+          "molgen"
+        ]
+      }
     }
   },
   "geopandas/geopandas": {
@@ -1178,6 +1444,13 @@
     "id": 272864622,
     "entries": {
       "c3117a676502656efe": "phylogenetics-builder"
+    },
+    "roles": {
+      "c3117a676502656efe": {
+        "IQ-TREE 2": [
+          "phylo"
+        ]
+      }
     }
   },
   "dna-seq/just-prs-mcp": {
@@ -1235,6 +1508,13 @@
     "entries": {
       "75b24a778b2d5eadf2": "lammps-deepmd",
       "81c35d9189fdccc4b5": "lammps-reaxff"
+    },
+    "roles": {
+      "75b24a778b2d5eadf2": {
+        "LAMMPS": [
+          "md"
+        ]
+      }
     }
   },
   "latchbio/latch": {
@@ -1352,6 +1632,18 @@
     "entries": {
       "c27400e71dc60abf17": "molecular-dynamics",
       "911dd159b04745b9a4": "molecular-dynamics"
+    },
+    "roles": {
+      "c27400e71dc60abf17": {
+        "MDAnalysis": [
+          "conf"
+        ]
+      },
+      "911dd159b04745b9a4": {
+        "MDAnalysis": [
+          "conf"
+        ]
+      }
     }
   },
   "mdtraj/mdtraj": {
@@ -1679,7 +1971,21 @@
     "name": "OpenFold",
     "id": 406555580,
     "entries": {
-      "a8fd40c62473906a57": "openfold2-nim"
+      "a8fd40c62473906a57": "openfold2-nim",
+      "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design"
+    },
+    "roles": {
+      "25b4179ee0772dee44": {
+        "OpenFold2": [
+          "fold",
+          "quality"
+        ]
+      },
+      "a8fd40c62473906a57": {
+        "OpenFold2": [
+          "fold"
+        ]
+      }
     }
   },
   "aqlaboratory/openfold-3": {
@@ -1690,7 +1996,22 @@
       "94fba72819fe10e037": "openfold3-nim",
       "5cd3835b9e4e171c7f": "setup-openfold3-remote-tool",
       "a6d310914fba1c5580": "setup-openfold3_ob0-remote-tool",
-      "ef67c00e6bac5f2ee8": "struct-predictor"
+      "ef67c00e6bac5f2ee8": "struct-predictor",
+      "668ace28345db8d49d": "msa-structure-prediction-pipeline",
+      "0644db070da86fbd93": "protein-binder-design"
+    },
+    "roles": {
+      "668ace28345db8d49d": {
+        "OpenFold3": [
+          "fold"
+        ]
+      },
+      "0644db070da86fbd93": {
+        "OpenFold3": [
+          "cofold",
+          "quality"
+        ]
+      }
     }
   },
   "openmm/openmm": {
@@ -1711,6 +2032,18 @@
       "b0e3bd23ffaef3e653": "openmm",
       "4852bf7bcc2cbb88d5": "platforms-performance",
       "ab070254ef3d213bf5": "simulation-workflows"
+    },
+    "roles": {
+      "c27400e71dc60abf17": {
+        "OpenMM": [
+          "md"
+        ]
+      },
+      "911dd159b04745b9a4": {
+        "OpenMM": [
+          "md"
+        ]
+      }
     }
   },
   "OpenMS/OpenMS": {
@@ -2087,7 +2420,52 @@
       "866a4313e662418642": "setup-proteinmpnn-remote-tool",
       "b5ba903bf3c22e0cd7": "solublempnn",
       "84d136481d66a2d48c": "solublempnn",
-      "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design"
+      "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design",
+      "4f77e7bdedaa5d612f": "molclaw-protein-sequence-design-validation"
+    },
+    "roles": {
+      "4f77e7bdedaa5d612f": {
+        "ProteinMPNN": [
+          "inverse",
+          "compat"
+        ]
+      },
+      "b5ba903bf3c22e0cd7": {
+        "SolubleMPNN": [
+          "review"
+        ]
+      },
+      "84d136481d66a2d48c": {
+        "SolubleMPNN": [
+          "inverse"
+        ]
+      },
+      "866a4313e662418642": {
+        "SolubleMPNN": [
+          "env"
+        ],
+        "ProteinMPNN": [
+          "env"
+        ]
+      },
+      "0644db070da86fbd93": {
+        "ProteinMPNN": [
+          "inverse",
+          "bind"
+        ]
+      },
+      "f1a318552516af8ead": {
+        "ProteinMPNN": [
+          "inverse",
+          "bind"
+        ]
+      },
+      "25b4179ee0772dee44": {
+        "ProteinMPNN": [
+          "inverse",
+          "bind"
+        ]
+      }
     }
   },
   "bytedance/Protenix": {
@@ -2114,6 +2492,22 @@
     "entries": {
       "peptide-protbert": "peptide-protbert",
       "peptide-prott5": "peptide-prott5"
+    },
+    "roles": {
+      "peptide-protbert": {
+        "ProtBERT": [
+          "embed",
+          "embedding",
+          "plm"
+        ]
+      },
+      "peptide-prott5": {
+        "ProtT5": [
+          "embed",
+          "embedding",
+          "plm"
+        ]
+      }
     }
   },
   "rinatrizvanov/prsguard-demo": {
@@ -2298,6 +2692,13 @@
     "id": 75947982,
     "entries": {
       "c3117a676502656efe": "phylogenetics-builder"
+    },
+    "roles": {
+      "c3117a676502656efe": {
+        "RAxML-NG": [
+          "phylo"
+        ]
+      }
     }
   },
   "rdkit/rdkit": {
@@ -2408,6 +2809,26 @@
       "ad420c47fa2b274ad7": "rfpeptides-macrocycle",
       "dde39e4f56139a07f7": "structure-generation",
       "25b4179ee0772dee44": "tooluniverse-protein-therapeutic-design"
+    },
+    "roles": {
+      "0644db070da86fbd93": {
+        "RFdiffusion": [
+          "backbone",
+          "bind"
+        ]
+      },
+      "f1a318552516af8ead": {
+        "RFdiffusion": [
+          "backbone",
+          "bind"
+        ]
+      },
+      "25b4179ee0772dee44": {
+        "RFdiffusion": [
+          "backbone",
+          "bind"
+        ]
+      }
     }
   },
   "baker-laboratory/rf_diffusion_all_atom": {
@@ -2569,13 +2990,6 @@
     "id": 3813593,
     "entries": {
       "985b1a95a81952dbe2": "seqtk-downsample"
-    }
-  },
-  "satijalab/seurat": {
-    "name": "Seurat",
-    "id": 35927665,
-    "entries": {
-      "ca24c36080eac985ff": "single-cell-rnaseq"
     }
   },
   "shap/shap": {

@@ -3,7 +3,7 @@ const repositoryName = 'llm4bio/BioSkills';
 const repository = 'https://github.com/' + repositoryName;
 const noticeURL = repository + '/blob/main/THIRD_PARTY_NOTICES.md';
 const pageSize = 36;
-const commonTopics = ['fold', 'cofold', 'search', 'msa', 'ab', 'pep', 'enz', 'bind'];
+const commonTopics = ['plm', 'fold', 'cofold', 'inverse', 'search', 'msa', 'ab', 'pep', 'enz', 'bind'];
 const hues = [242, 283, 348, 28, 159, 190, 313, 230, 64, 140, 300, 21, 204, 341, 75, 255, 178];
 const kinds = {
   skill: ['Skill', '技能'], workflow: ['Workflow', '工作流'],
@@ -22,6 +22,7 @@ const inputs = {
 };
 const detail = $('#detail');
 const topicMap = new Map();
+const modelNames = new Set();
 let groups, sources, entries, results;
 let group = 'research';
 let tag = '';
@@ -134,33 +135,101 @@ function topicPill(key, count) {
   }, isFilter ? tag === key : undefined);
 }
 
-function matchesQuery(entry, project, words) {
-  return words.every(word => entry.search.includes(word) || project?.search.includes(word));
+// Keep model identifiers together so the '2' in a query can't come from another model.
+function searchText(value) {
+  return normalize(value)
+    .replace(/([a-z0-9])(?=\p{Script=Han})|(\p{Script=Han})(?=[a-z0-9])/gu, '$& ')
+    .replace(/\besm *(if *1|fold(?: *2)?|[23c])\b/g, name => name.replaceAll(' ', ''))
+    .replace(/\b(alpha ?fold|open ?fold|boltz|rf ?diffusion) *(multimer|[123])\b/g, name => name.replaceAll(' ', ''))
+    .replace(/\b(protein|ligand|soluble) +mpnn\b/g, '$1mpnn');
 }
 
-function matchesFilters(a, words) {
+// Match compound task names before shorter terms such as "folding".
+const taskTerms = [
+  ['inverse', /\binverse(?: *folding)?\b|逆折叠/],
+  ['plm', /\b(?:protein language models?|plm)\b|蛋白(?:质)?语言模型/],
+  ['cofold', /\b(?:co *fold(?:ing)?|complex (?:structure )?prediction)\b|复合物结构预测|共折叠/],
+  ['codesign', /\bco *design\b|联合设计/],
+  ['backbone', /\bbackbone generation\b|(?:蛋白质)?骨架生成/],
+  ['seqgen', /\bsequence generation\b|序列生成/],
+  ['embedding', /\b(?:protein sequence )?embeddings?\b|(?:蛋白质)?序列嵌入/],
+  ['seqscore', /\bsequence likelihood(?: scoring)?\b|序列似然评分/],
+  ['compat', /\bsequence backbone scoring\b|序列与骨架匹配评分/],
+  ['md', /\b(?:md|molecular dynamics)\b|分子动力学/],
+  ['affinity', /\baffinity\b|亲和力/],
+  ['fold', /\bfold(?:ing)?\b|单链蛋白结构预测/],
+  ['structure', /\bstructure prediction\b|结构预测/]
+];
+
+function queryParts(value) {
+  const words = searchText(value).split(' ').filter(Boolean);
+  const models = new Set(words.filter(word => modelNames.has(word)));
+  const requested = [];
+  let rest = words.filter(word => !models.has(word)).join(' ');
+  for (const [key, pattern] of taskTerms) {
+    if (!pattern.test(rest)) continue;
+    if (!models.size && rest.replace(pattern, '').trim()) continue;
+    requested.push(key);
+    rest = rest.replace(pattern, ' ');
+  }
+  return {words: rest.split(' ').filter(Boolean), models, requested};
+}
+
+function matchesFilters(a) {
   return (!inputs.source.value || String(a.source) === inputs.source.value)
     && (!inputs.license.value || a.license === inputs.license.value)
     && (!inputs.access.value || (a.file ? 'file' : 'reference') === inputs.access.value)
-    && (!inputs.kind.value || a.kind === inputs.kind.value)
-    && (matchesQuery(a, null, words) || a.projects.some(project => matchesQuery(a, project, words)));
+    && (!inputs.kind.value || a.kind === inputs.kind.value);
+}
+
+function matchingTasks(entry, {words, models, requested}) {
+  const tasks = inputs.primary.checked ? entry.primary : entry.tags;
+  const matches = role => words.every(word => role.search.includes(word) || entry.search.includes(word));
+  const supports = keys => requested.every(key => key === 'structure'
+    ? keys.includes('fold') || keys.includes('cofold') : keys.includes(key));
+  if (requested.length && !supports(tasks)) return [];
+  if (models.size) {
+    entry.matches = entry.roles.filter(role => models.has(role.model) && matches(role) && supports(role.tags));
+    for (const model of models) {
+      if (entry.matches.some(role => role.model === model)) continue;
+      // An unranked guide can also mention the model as a source of data.
+      if (requested.length || !entry.search.includes(model) || !entry.search.split(' ').includes(model)) return [];
+    }
+    if (!entry.matches.length) return words.every(word => entry.search.includes(word)) ? tasks : [];
+    return tasks.filter(key => entry.matches.some(role => role.tags.includes(key)));
+  }
+  if (requested.length) {
+    entry.matches = entry.roles.filter(role => supports(role.tags));
+    return tasks.filter(key => supports([key]));
+  }
+  entry.matches = words.length ? entry.roles.filter(matches) : entry.roles;
+  return entry.matches.length || words.every(word => entry.search.includes(word)) ? tasks : [];
+}
+
+function inArea(key) {
+  return group === 'research' || group === 'all' || topicMap.get(key).group === group;
 }
 
 function render() {
-  const q = normalize(inputs.q.value);
-  const words = q.split(' ').filter(Boolean);
+  const query = queryParts(inputs.q.value);
   const counts = new Map();
   const increment = key => counts.set(key, (counts.get(key) || 0) + 1);
   results = [];
   for (const entry of entries) {
-    if (!matchesFilters(entry, words)) continue;
-    const tasks = inputs.primary.checked ? entry.primary : entry.tags;
+    if (!matchesFilters(entry)) continue;
+    const tasks = matchingTasks(entry, query);
+    if (!tasks.length) continue;
     const areas = new Set(tasks.map(key => topicMap.get(key).group));
     if (!areas.has('tools')) areas.add('research');
     areas.add('all');
     areas.forEach(increment);
     tasks.forEach(key => increment('tag-' + key));
-    if (areas.has(group) && (!tag || tasks.includes(tag))) results.push(entry);
+    if (areas.has(group) && (!tag || tasks.includes(tag))) {
+      entry.visibleTags = tag ? [tag, ...tasks.filter(key => key !== tag)] : tasks;
+      entry.matches = entry.matches.filter(role => role.tags.some(key =>
+        tag ? key === tag : tasks.includes(key) && inArea(key)));
+      results.push(entry);
+    }
   }
   const categories = [
     {id: 'research', en: 'Research', zh: '全部科研', hue: 250},
@@ -183,20 +252,24 @@ function render() {
   }));
   const current = categories.find(g => g.id === group);
   const tasks = current.tags ? Object.keys(current.tags) : commonTopics;
-  const topicButtons = tasks.map(key => topicPill(key, counts.get('tag-' + key) || 0));
+  const topicButtons = tasks.filter(key => topicMap.get(key).used || tag === key)
+    .map(key => topicPill(key, counts.get('tag-' + key) || 0));
   const topicLabel = current.tags ? text('Tasks', '具体任务') : text('Quick filters', '常用任务');
   $('#topics').replaceChildren(element('strong', topicLabel), ...topicButtons);
+  const description = topicMap.get(tag)?.description;
+  $('#task-description').hidden = !description;
+  $('#task-description').textContent = description ? text(...description) : '';
   $('#count').textContent = results.length.toLocaleString('en-US');
   $('#empty').hidden = results.length !== 0;
   $('#reset').disabled = !location.search || location.search === '?rank=stars';
   for (const select of document.querySelectorAll('select')) select.classList.toggle('active', !!select.value);
   $('#grid').replaceChildren();
-  renderRanking(tag ? text(...topicMap.get(tag).names) : text(current.en, current.zh), words);
+  renderRanking(tag ? text(...topicMap.get(tag).names) : text(current.en, current.zh));
   showCards(0);
 }
 
 async function loadStars() {
-  const response = await fetch('./stars.json', {cache: 'no-cache', signal: AbortSignal.timeout(12000)});
+  const response = await fetch('./stars.json?v=2', {cache: 'no-cache', signal: AbortSignal.timeout(12000)});
   if (!response.ok) throw new Error(String(response.status));
   const snapshot = await response.json();
   const updated = new Date(snapshot.updatedAt).toISOString().slice(0, 10);
@@ -204,11 +277,16 @@ async function loadStars() {
   for (const project of snapshot.repositories) {
     if (!Number.isSafeInteger(project.stars) || project.stars < 0
         || !/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(project.repo)) continue;
-    project.search = normalize(project.name + ' ' + project.repo);
     for (const id of project.entries) {
       const entry = byId.get(id);
       if (!entry) continue;
-      entry.projects.push(project);
+      const roles = project.roles?.[id] || {[project.name]: entry.tags};
+      for (const [name, tags] of Object.entries(roles)) {
+        const model = searchText(name);
+        if (project.roles && !model.includes(' ') && model.length > 3) modelNames.add(model);
+        const search = model + ' ' + searchText(project.repo);
+        entry.roles.push({project, name, tags, model, search});
+      }
     }
   }
   starsUpdated = updated;
@@ -256,18 +334,19 @@ function rankRow(project, matches, place, maximum) {
   return row;
 }
 
-function renderRanking(area, words) {
+function renderRanking(area) {
   const section = $('#leaderboard');
   section.hidden = !results.length;
   if (section.hidden) return;
   const grouped = new Map();
   let covered = 0;
   for (const entry of results) {
-    if (entry.projects.length) covered++;
-    for (const project of entry.projects) {
-      if (!matchesQuery(entry, project, words)) continue;
-      if (!grouped.has(project)) grouped.set(project, []);
-      grouped.get(project).push(entry);
+    if (entry.matches.length) covered++;
+    for (const {project, name} of entry.matches) {
+      if (!grouped.has(project)) grouped.set(project, {names: new Set(), entries: new Set()});
+      const row = grouped.get(project);
+      row.names.add(name);
+      row.entries.add(entry);
     }
   }
   const projects = [...grouped.keys()].sort((a, b) => b.stars - a.stars || compareTags(a.name, b.name));
@@ -304,7 +383,9 @@ function renderRanking(area, words) {
   for (const [index, project] of projects.entries()) {
     if (!full && index === 3) break;
     if (!index || projects[index - 1].stars !== project.stars) place = index + 1;
-    board.append(rankRow(project, grouped.get(project), place, projects[0].stars));
+    const row = grouped.get(project);
+    const name = [...row.names].sort(compareTags).join(' / ');
+    board.append(rankRow({...project, name}, [...row.entries], place, projects[0].stars));
   }
 }
 
@@ -320,8 +401,7 @@ function card(a) {
   open.addEventListener('click', () => showDetail(a));
   box.querySelector('p').textContent = text(a.en, a.zh);
   const tags = box.querySelector('.tags');
-  const keys = tag ? [tag, ...a.tags.filter(key => key !== tag)] : a.tags;
-  for (const key of keys.slice(0, 2)) tags.append(topicPill(key));
+  for (const key of a.visibleTags.slice(0, 2)) tags.append(topicPill(key));
   const publisher = box.querySelector('.source');
   publisher.textContent = source.label;
   publisher.href = source.home;
@@ -365,10 +445,17 @@ function showDetail(a) {
     related.append(...a.related.map(k => topicPill(k)));
     fact(text('Also covers', '辅助用途'), related);
   }
-  for (const project of a.projects) {
+  const projects = new Set(a.roles.map(role => role.project));
+  for (const project of projects) {
     const repo = link(project.repo, 'https://github.com/' + project.repo);
     repo.append(' ', starCount(project.stars));
-    fact(text('Tool repository', '工具原仓库'), repo);
+    const info = document.createDocumentFragment();
+    info.append(repo);
+    for (const [name, keys] of Object.entries(project.roles?.[a.id] || {})) {
+      const tasks = keys.map(k => text(...topicMap.get(k).names));
+      info.append(element('div', name + ' · ' + tasks.join(text(', ', '、')), 'model-tasks'));
+    }
+    fact(text('Tool repository', '工具原仓库'), info);
   }
   fact(text('Access', '收录方式'), text(...accessTypes[a.file ? 'file' : 'reference']));
   if (source.project) {
@@ -388,24 +475,25 @@ function showDetail(a) {
 }
 
 async function start() {
-  const response = await fetch('./directory.json?v=2');
+  const response = await fetch('./directory.json?v=3', {cache: 'no-cache'});
   if (!response.ok) throw new Error(String(response.status));
   ({entries, sources, groups} = await response.json());
   groups.forEach((g, i) => {
     g.hue = hues[i];
     for (const [key, names] of Object.entries(g.tags)) {
-      topicMap.set(key, {key, names, group: g.id, hue: g.hue});
+      topicMap.set(key, {key, names, group: g.id, hue: g.hue, description: g.descriptions?.[key]});
     }
   });
   for (const a of entries) {
-    a.projects = [];
+    a.roles = [];
     const s = sources[a.source];
     // A research tool can also have generic tags. Count it in the research view.
     const researchTags = a.tags.filter(key => topicMap.get(key).group !== 'tools');
     if (researchTags.length) a.tags = researchTags;
+    for (const key of a.tags) topicMap.get(key).used = true;
     a.primary = a.tags.filter(key => !a.related?.includes(key));
     const topics = a.tags.flatMap(k => topicMap.get(k).names);
-    a.search = normalize([a.name, a.context, a.en, a.zh, s.label, s.project, a.license, ...topics].join(' '));
+    a.search = searchText([a.name, a.context, a.en, a.zh, s.label, s.project, a.license, ...topics].join(' '));
   }
   await loadStars().catch(error => console.warn('Skills leaderboard:', error));
   setupAppearance(() => {
