@@ -1,5 +1,23 @@
 [
   {
+    "id": "df8297d0ed9a",
+    "date": "2026-12-27",
+    "title": "General-Zero: Towards Unified Biological World Models",
+    "source": "LiteFold Research",
+    "tags": [],
+    "url": "https://www.litefold.ai/research/general-4b-zero",
+    "links": [],
+    "related": [
+      {
+        "url": "https://www.litefold.ai/research/general-4b-zero/data/folding-64.csv",
+        "label": "Folding scores for 64 proteins (CSV)"
+      }
+    ],
+    "credit": {
+      "LiteFold Research · General-Zero structure predictions": "https://www.litefold.ai/research/general-4b-zero"
+    }
+  },
+  {
     "id": "e6b3a3ec8976",
     "date": "2026-12-26",
     "title": "Hyra AI4Science: Models, Tools and Research Results",
