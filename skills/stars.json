@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T03:33:22+00:00",
+  "updatedAt": "2026-12-30T03:40:28+00:00",
   "repositories": [
     {"name": "RELION", "repo": "3dem/relion", "stars": 574, "entries": ["29328238d4aed5678f"]},
     {"name": "PiFold", "repo": "A4Bio/PiFold", "stars": 183, "entries": ["706344b2637f4b9456"]},
@@ -197,7 +197,7 @@
     {"name": "BioEmu", "repo": "microsoft/bioemu", "stars": 900, "entries": ["3015ef78ce0e2d266b", "cf035c4c8ee2e36d51", "66b1a1e0c411c0157c"]},
     {"name": "BioEmu-2", "repo": "microsoft/bioemu2", "stars": 588, "entries": ["ce1bb46c990f237cfc"]},
     {"name": "EvoDiff", "repo": "microsoft/evodiff", "stars": 690, "entries": ["18b77785694fe25918"]},
-    {"name": "MarkItDown", "repo": "microsoft/markitdown", "stars": 205409, "entries": ["1cd71c1f4a11c8c370"]},
+    {"name": "MarkItDown", "repo": "microsoft/markitdown", "stars": 205412, "entries": ["1cd71c1f4a11c8c370"]},
     {"name": "PINNACLE", "repo": "mims-harvard/PINNACLE", "stars": 113, "entries": ["aac2a31ca92c5a1113"]},
     {"name": "PrimeKG", "repo": "mims-harvard/PrimeKG", "stars": 847, "entries": ["92dcd28093dca03d42", "902d50e312556084b5"]},
     {"name": "TDC · PyTDC", "repo": "mims-harvard/TDC", "stars": 1313, "entries": ["d861c7e5d4b8f39c93", "1227af6c017752b128"]},
@@ -339,7 +339,7 @@
     {"name": "SymPy", "repo": "sympy/sympy", "stars": 15256, "entries": ["8b88817c57daa7619e"]},
     {"name": "Tellurium", "repo": "sys-bio/tellurium", "stars": 152, "entries": ["171afcf9c55c7a2189"]},
     {"name": "CellTypist", "repo": "Teichlab/celltypist", "stars": 517, "entries": ["9f23c4a55295f56d6a", "7d39826b699cadc0c4"]},
-    {"name": "pymoo", "repo": "the-dual-space/pymoo", "stars": 3031, "entries": ["4ad4fe0b46c749175e"]},
+    {"name": "pymoo", "repo": "the-dual-space/pymoo", "stars": 3032, "entries": ["4ad4fe0b46c749175e"]},
     {"name": "SELFIES", "repo": "the-matter-lab/selfies", "stars": 867, "entries": ["peptide-selfies"]},
     {"name": "scVelo", "repo": "theislab/scvelo", "stars": 520, "entries": ["c3a160dfc0151e9a09", "f9fa4e04a0ec6b324d"]},
     {"name": "DESeq2", "repo": "thelovelab/DESeq2", "stars": 503, "entries": ["94d32ec022f36daee5", "111a06207281c8ab2a", "15b16145d9e6f5d225"]},
