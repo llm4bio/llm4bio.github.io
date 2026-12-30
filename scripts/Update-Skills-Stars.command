@@ -20,8 +20,10 @@ git add -- skills/stars.json
 git -c user.name=llm4bio -c user.email=19902238+llm4bio@users.noreply.github.com commit --quiet -m 'Refresh upstream repository stars for Skills' -- skills/stars.json
 git push origin HEAD:main
 print '已推送榜单。正在等待 GitHub Pages 发布…'
+revision=$(git rev-parse --short HEAD)
 for attempt in {1..40}; do
-  if curl -fsSL --max-time 12 "${page}stars.json?rev=$(git rev-parse --short HEAD)" | cmp -s skills/stars.json -; then
+  if curl -fsSL --max-time 12 -o deployed.json "${page}stars.json?rev=$revision&check=$attempt" &&
+      cmp -s skills/stars.json deployed.json; then
     print "已核对线上数据。打开 ${page}?rank=stars 查看。"
     exit 0
   fi
