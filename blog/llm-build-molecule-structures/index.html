@@ -17,10 +17,10 @@
   <link rel="preload" href="../../assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css?v=10">
   <link rel="stylesheet" href="../../assets/css/collection.css?v=26">
-  <link rel="stylesheet" href="../../assets/css/blog.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/blog.css?v=4">
   <script src="../../assets/js/appearance.js?v=7" defer></script>
-  <script src="cases.js?v=3" defer></script>
-  <script src="../../assets/js/blog.js?v=3" defer></script>
+  <script src="cases.js?v=4" defer></script>
+  <script src="../../assets/js/blog.js?v=4" defer></script>
 </head>
 <body id="top">
   <main>
@@ -38,6 +38,7 @@
       <time datetime="2026-12-31" data-zh="2026 年 12 月 31 日">December 31, 2026</time>
       <h1 data-zh="用大语言模型构建超出 AlphaFold 3 输入能力的分子结构">Building Molecular Structures Beyond AlphaFold 3’s Input Limits with Large Language Models</h1>
       <div class="story-links">
+        <a href="#af3-limits" data-zh="AF3 的预测边界">AF3 limits</a>
         <a href="#atlas" data-zh="按分子筛选">Filter cases</a>
         <a href="#geometry" data-zh="查看几何核验">Geometry checks</a>
         <a href="https://github.com/llm4bio/LLMPDB">GitHub</a>
@@ -46,7 +47,7 @@
     </article>
     <figure class="overview">
       <div id="overview"></div>
-      <figcaption><span data-zh="80 个案例各取一个代表视图，按各自尺寸取景。点选任一结构查看旋转与分析。">One independently scaled view per case. Select any structure for its rotation and analysis.</span>
+      <figcaption><span data-zh="80 个案例各取一个代表视图，按各自尺寸取景。点选任一结构查看旋转、AF3 的预测边界和结构分析。">One independently scaled view per case. Select a structure for its rotation, AF3 limitations and structural analysis.</span>
         <button id="poster" type="button" data-zh="下载透明总览图">Download transparent overview</button>
       </figcaption>
     </figure>
@@ -85,7 +86,11 @@
           <div class="citations"><a href="#case-02" data-zh="查看重建模型">Reconstruction</a><a href="https://www.rcsb.org/structure/7KI0">PDB 7KI0</a><a href="https://doi.org/10.1016/j.celrep.2021.109374" data-zh="冷冻电镜论文">Cryo-EM study</a></div>
         </div>
       </div>
-      <h2 data-zh="AlphaFold 3 的输入能指定什么？">What can we specify in AlphaFold 3?</h2>
+      <h2 id="af3-limits" data-zh="为什么 AF3 难以直接给出这些结构？">What limits a direct AlphaFold 3 prediction?</h2>
+      <p data-zh="先看规模。AlphaFold Server 每次最多接收 5,000 个 token。每个标准氨基酸或核苷酸计 1 个，配体和修饰残基则按原子计。案例 42 的 AAV2 衣壳来自 1LP3 实验归档，60 个亚基各有 519 个已解析残基，合计至少 31,140 个 token。本地 AF3 可以在硬件允许时处理更大的输入。">Scale is the first constraint. AlphaFold Server accepts up to 5,000 tokens per job. Each standard amino acid or nucleotide costs one token. Ligands and modified residues count by atom. In case 42, the archived AAV2 capsid (1LP3) has 60 subunits with 519 resolved residues each, requiring at least 31,140 tokens. Local AF3 can process larger inputs with sufficient hardware.</p>
+      <div class="citations"><a href="#case-42" data-zh="查看 AAV2 衣壳">AAV2 capsid</a><a href="https://www.ebi.ac.uk/training/online/courses/alphafold/alphafold-3-and-alphafold-server/alphafold-server-your-gateway-to-alphafold-3/" data-zh="Server 计数规则">Server token limits</a><a href="https://github.com/google-deepmind/alphafold3/blob/82deea9e84e04eec0f48c82ea18a9e02ccac29db/docs/performance.md" data-zh="本地版规模与硬件">Local capacity</a></div>
+      <p data-zh="再看化学结构。AlphaFold Server 只接受清单中的修饰。案例 02 的司美格鲁肽在第 8 位含非天然氨基酸 Aib，清单中没有这一项，也无法自定义 Lys26 上的脂链。本地 AF3 可以用自定义化学组分描述这些修饰。即便连接方式已确定，7KI0 仍只解析出侧臂的一部分，脂链远端可取多种构象。">Chemical identity poses a different problem. AlphaFold Server supports a fixed list of modifications. In case 02, semaglutide contains the noncanonical amino acid Aib at position 8, absent from that list, and a custom lipid arm at Lys26. Local AF3 can describe both with custom chemical components. Even with the connectivity specified, 7KI0 resolves only part of the arm, leaving multiple plausible poses for its distal end.</p>
+      <div class="citations"><a href="#case-02" data-zh="查看司美格鲁肽">Semaglutide</a><a href="https://github.com/google-deepmind/alphafold/blob/c77e5d2a8961d1a353632c462914ff0a32a950f6/server/README.md" data-zh="Server 修饰清单">Server modification list</a><a href="https://github.com/google-deepmind/alphafold3/blob/b29605a1e58b4134fd1cbe410b7bc3746c69cf8a/docs/input.md#user-provided-ccd" data-zh="本地版自定义化学组分">Local user CCD</a></div>
       <p data-zh="公开本地版 AlphaFold 3 可以接收蛋白质、DNA、RNA、配体和离子，也能用 bondedAtomPairs 指定共价配体的连接。当前输入规范限制了手工指定聚合物链内及链间共价键的做法。以利那洛肽为例，预测时让模型推断二硫键，和在输入时锁定三组指定配对，是两个不同的问题。把整个分子描述为一个自定义化学组分，还需要重新考虑如何保留肽链编号。">The public local implementation of AlphaFold 3 accepts proteins, DNA, RNA, ligands and ions. Its bondedAtomPairs field can specify covalent ligand attachments. The input specification currently excludes manually assigned covalent bonds within or between polymer chains. For linaclotide, asking the model to infer disulfides differs from fixing three exact pairs in the input. Encoding the whole molecule as one custom chemical component also changes how we track peptide residue numbers.</p>
       <p data-zh="我们从 9 个案例的 PDB 里读出 24 条指定连接。其中 7 条跨越两条聚合物链。比如在分支泛素 7NBB 里，C 链和 E 链的 Gly76 分别连接到 A 链的 Lys48 和 Lys63。保留三条蛋白链的身份时，当前输入格式无法要求这两条键必须形成。另有 14 条属于可指定的聚合物与配体连接，利那洛肽的 3 条二硫键则写在同一个化学组分内。">We read 24 selected connections from nine cases. Seven join two polymers. In branched ubiquitin (7NBB), Gly76 on chains C and E attaches to Lys48 and Lys63 on chain A, respectively. Keeping all three proteins as polymers prevents a user from requiring these two bonds in the current input format. Fourteen other links use a ligand endpoint, a supported class of attachment. The three linaclotide disulfides are internal to one chemical component.</p>
       <div class="citations"><a href="#case-36" data-zh="分支泛素">Branched ubiquitin</a><a href="#case-69" data-zh="依特卡肽与 CaSR">Etelcalcetide and CaSR</a><a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/links.csv" data-zh="24 条键的原子编号与距离">24 atom pairs and distances</a><a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/links.py" data-zh="复算脚本">Analysis script</a></div>
@@ -186,6 +191,10 @@
       <select id="variant"></select>
       <div class="note" id="coordinates" aria-live="polite"></div>
       <div class="resources"></div>
+      <div class="af3-note">
+        <h3 data-zh="为什么 AF3 难以直接给出这个结构？">What limits a direct AF3 prediction?</h3>
+        <p id="af3"></p>
+      </div>
       <h3 data-zh="研究背景">Background</h3>
       <p id="background"></p>
       <h3 data-zh="构建难点">What makes it difficult?</h3>

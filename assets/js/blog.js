@@ -182,7 +182,7 @@
   const searchable = new Map(cases.map(item => [item, normalize([
     item.folder, ...item.title, ...item.category, ...item.group, ...item.question,
     item.aliases, ...Object.keys(item.sources), ...item.views.map(view => view.file),
-    ...item.views.flatMap(view => view.label || []), ...item.scope
+    ...item.views.flatMap(view => view.label || []), ...item.scope, ...item.af3
   ].join(' '))]));
 
   function renderGrid() {
@@ -321,7 +321,7 @@
   function displayCase(index) {
     find('#kind').textContent = [current.id, text(...current.category), text(...current.question)].join(' · ');
     find('#paper-title').textContent = text(...current.title);
-    for (const field of ['background','limit','scope','check']) {
+    for (const field of ['af3','background','limit','scope','check']) {
       find('#' + field).textContent = text(...current[field]);
     }
     find('#sources').replaceChildren(...Object.entries(current.sources).map(([key, url]) => externalLink(url, key)));
