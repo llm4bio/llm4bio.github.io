@@ -44,6 +44,123 @@
     return 'previews/' + stem(view) + '.webp';
   }
 
+  let rotating = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let showMovie = rotating;
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+      syncTurn(target);
+    }
+  }, {threshold: 0.1});
+
+  function videoPath(name) {
+    return 'turns/' + name + '.mp4';
+  }
+
+  function syncTurn(host) {
+    const video = host.querySelector('video');
+    const canPlay = rotating && !detail?.open && !document.hidden && visible.has(host);
+    if (!canPlay) {
+      video?.remove();
+      return;
+    }
+    if (video) return;
+    const player = make('video');
+    player.loop = player.muted = player.playsInline = true;
+    player.setAttribute('aria-hidden', 'true');
+    player.src = videoPath(host.dataset.stem);
+    host.append(player);
+    player.play().catch(() => player.remove());
+  }
+
+  function observeTurns(images) {
+    for (const image of images) {
+      const host = make('span', 'turntable');
+      host.dataset.stem = image.dataset.stem || image.getAttribute('src').split('/').pop().split('.')[0];
+      image.replaceWith(host);
+      host.append(image);
+      observer.observe(host);
+    }
+  }
+
+  function updateMotion() {
+    find('#motion').textContent = rotating ? text('Show stills', '切换静态图') : text('Play rotations', '播放旋转');
+    visible.forEach(syncTurn);
+  }
+
+  function overview() {
+    for (const link of document.querySelectorAll('#overview a')) visible.delete(link);
+    find('#overview').replaceChildren(...cases.map(item => {
+      const link = make('a');
+      link.href = '#case-' + item.id;
+      link.title = item.id + ' · ' + text(...item.title);
+      const image = make('img');
+      image.src = imagePath(item.views[0]);
+      image.alt = link.title;
+      link.className = 'turntable';
+      link.dataset.stem = stem(item.views[0]);
+      const preview = () => {
+        visible.add(link);
+        syncTurn(link);
+      };
+      const stop = () => {
+        visible.delete(link);
+        syncTurn(link);
+      };
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') preview();
+      });
+      link.addEventListener('pointerleave', stop);
+      link.addEventListener('focus', preview);
+      link.addEventListener('blur', stop);
+      link.append(image);
+      return link;
+    }));
+  }
+
+  async function savePoster() {
+    const button = find('#poster');
+    button.disabled = true;
+    try {
+      const canvas = make('canvas');
+      canvas.width = 4000;
+      canvas.height = 4000;
+      const ctx = canvas.getContext('2d');
+      const images = Array.from(document.querySelectorAll('#overview img'));
+      ctx.font = '500 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#405879';
+      for (const [i, image] of images.entries()) {
+        await image.decode();
+        const x = (i % 10) * 400, y = Math.floor(i / 10) * 500;
+        ctx.drawImage(image, x + 24, y, 352, 440);
+        const label = text(...cases[i].title).split(' · ')[0];
+        ctx.fillText(cases[i].id + '  ' + label, x + 200, y + 466, 382);
+      }
+      const link = make('a');
+      link.href = URL.createObjectURL(await new Promise(resolve => canvas.toBlob(resolve)));
+      link.download = 'LLMPDB-80-' + root.lang + '.png';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch {
+      button.textContent = text('Retry download', '重新下载');
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function switchPreview() {
+    const player = find('#turn');
+    const button = find('#change-view');
+    find('#full-image').hidden = showMovie;
+    player.hidden = !showMovie;
+    button.textContent = showMovie ? text('View transparent still', '查看透明静态图') : text('Play rotation', '播放旋转');
+    if (showMovie) player.play().catch(() => {});
+    else player.pause();
+  }
+
   function caseCard(item) {
     const link = make('a', 'card');
     link.href = '#case-' + item.id;
@@ -53,6 +170,7 @@
     image.width = 720;
     image.height = 900;
     image.src = imagePath(item.views[0]);
+    image.dataset.stem = stem(item.views[0]);
     const body = make('div', 'card-body');
     const meta = make('div', 'meta');
     meta.append(make('span', '', text(...item.group)), make('span', '', item.id));
@@ -74,7 +192,12 @@
     const matches = cases.filter(item => (!category || category === item.category[0])
       && (!group || group === item.group[0]) && (!question || question === item.question[0])
       && words.every(term => searchable.get(item).includes(term)));
+    for (const host of document.querySelectorAll('#grid .turntable')) {
+      observer.unobserve(host);
+      visible.delete(host);
+    }
     find('#grid').replaceChildren(...matches.map(caseCard));
+    observeTurns(document.querySelectorAll('#grid img'));
     find('#empty').hidden = matches.length !== 0;
     find('#count').textContent = matches.length + ' / ' + cases.length;
     find('#reset').hidden = !(category || group || question || query.value);
@@ -173,6 +296,12 @@
     const preview = find('#preview');
     preview.alt = text(...current.title) + ' · ' + variantName(view, i);
     preview.src = imagePath(view);
+    const player = find('#turn');
+    player.poster = preview.src;
+    player.setAttribute('aria-label', preview.alt);
+    player.preload = showMovie ? 'auto' : 'none';
+    player.src = videoPath(name);
+    switchPreview();
     find('#full-image').href = png;
     find('#full-image').setAttribute('aria-label', text('Open full resolution PNG', '查看高清原图'));
     const stats = [view.file, view.points.toLocaleString('en-US') + text(' coordinate sites', ' 个坐标点')];
@@ -192,14 +321,19 @@
   function displayCase(index) {
     find('#kind').textContent = [current.id, text(...current.category), text(...current.question)].join(' · ');
     find('#paper-title').textContent = text(...current.title);
-    find('#scope').textContent = text(...current.scope);
+    for (const field of ['background','limit','scope','check']) {
+      find('#' + field).textContent = text(...current[field]);
+    }
     find('#sources').replaceChildren(...Object.entries(current.sources).map(([key, url]) => externalLink(url, key)));
+    find('#sources').prepend(externalLink(current.ref, text('Research article', '相关论文')));
     variant.replaceChildren(...current.views.map((view, i) => new Option(variantName(view, i), i)));
     variant.hidden = current.views.length < 2;
     variant.selectedIndex = index;
     displayView();
     if (!detail.open) detail.showModal();
+    updateMotion();
     detail.scrollTop = 0;
+    find('#detail .reading').scrollTop = 0;
   }
 
   function followHash() {
@@ -227,6 +361,8 @@
     variant.setAttribute('aria-label', text('Select structure', '选择结构'));
     populate('#group', text('All model types', '全部模型类型'), sources);
     populate('#question', text('All challenges', '全部问题'), challenges);
+    overview();
+    updateMotion();
     renderChoices();
     renderQuestions();
     renderGrid();
@@ -237,6 +373,18 @@
   language.addEventListener('click', () => find('#language').click());
   import('./counters.js?v=1').catch(() => {});
   if (!atlas) return;
+  observeTurns(document.querySelectorAll('.story figure img,.story .example img'));
+  find('#motion').onclick = () => {
+    rotating = !rotating;
+    showMovie = rotating;
+    updateMotion();
+  };
+  find('#poster').onclick = savePoster;
+  find('#change-view').onclick = () => {
+    showMovie = !showMovie;
+    switchPreview();
+  };
+  document.addEventListener('visibilitychange', updateMotion);
   query.addEventListener('input', renderGrid);
   for (const selector of ['#group', '#question']) find(selector).addEventListener('change', renderGrid);
   find('#reset').onclick = () => resetFilters();
@@ -246,6 +394,11 @@
     if (event.target === detail) detail.close();
   });
   detail.addEventListener('close', () => {
+    const player = find('#turn');
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    updateMotion();
     if (location.hash.startsWith('#case-')) history.replaceState(null, '', location.pathname + location.search + savedHash);
     focusTarget?.focus({preventScroll:true});
   });

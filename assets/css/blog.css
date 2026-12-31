@@ -55,7 +55,27 @@ select:focus-visible { border-color: var(--accent); }
 #grid .card-body .meta { padding-top: 0; margin: 0; }
 #grid .card-body .meta:last-child { margin-top: auto; }
 #grid .card:is(:hover, :focus-visible) h3 { color: var(--accent); }
-#detail { width: min(960px, calc(100% - 36px)); }
+#motion, #poster, #change-view { color: var(--accent); font: inherit; font-weight: 500; }
+#motion:hover, #poster:hover, #change-view:hover { text-decoration: underline; }
+.overview { margin: 0 auto 38px; max-width: 860px; }
+#overview { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 3px; }
+#overview img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: contain; }
+#overview a { border-radius: 6px; transition: transform .16s; }
+#overview a video { border-radius: 6px; }
+#overview a:hover, #overview a:focus-visible { z-index: 1; transform: scale(1.7); background: var(--bg); box-shadow: var(--elevation); }
+.overview figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: .93rem; color: var(--muted); margin-top: 12px; }
+.turntable { position: relative; display: block; padding: 0 !important; overflow: hidden; }
+.turntable video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0d0d0d; pointer-events: none; }
+.example .turntable { border-radius: 14px; }
+#detail { width: min(1080px, calc(100% - 36px)); }
+.viewer { align-self: center; min-width: 0; text-align: center; }
+#turn { display: block; width: 100%; max-height: 74dvh; height: auto; background: #0d0d0d; }
+#change-view { display: block; margin: 12px auto; font-size: .92rem; }
+#detail p { font-size: .98rem; margin: 0; line-height: 1.65; }
+#detail .close { z-index: 3; }
+@media (min-width: 741px) {
+  #detail .reading { max-height: 89dvh; overflow-y: auto; overscroll-behavior: contain; }
+}
 #detail[open] { display: grid; grid-template-columns: 47% 53%; }
 #detail .reading { align-self: center; min-width: 0; overflow-wrap: anywhere; padding-top: 48px; }
 #full-image { display: grid; place-items: center; background: transparent; cursor: zoom-in; }
@@ -77,6 +97,10 @@ select:focus-visible { border-color: var(--accent); }
 }
 @media (max-width: 740px) {
   #detail[open] { display: block; }
+  #overview { grid-template-columns: repeat(8, minmax(0,1fr)); gap: 1px; }
+  #turn { max-height: 44dvh; }
+  .example .turntable { max-width: 290px; margin: 0 auto 18px; }
+  .example .turntable img { margin: 0; }
   #detail .reading { padding-top: 20px; }
   #preview { max-height: 42dvh; }
   #detail .close { position: sticky; top: 12px; float: right; margin: 12px 12px -50px -54px; }

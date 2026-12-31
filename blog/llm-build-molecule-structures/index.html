@@ -17,10 +17,10 @@
   <link rel="preload" href="../../assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css?v=10">
   <link rel="stylesheet" href="../../assets/css/collection.css?v=26">
-  <link rel="stylesheet" href="../../assets/css/blog.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/blog.css?v=3">
   <script src="../../assets/js/appearance.js?v=7" defer></script>
-  <script src="cases.js?v=1" defer></script>
-  <script src="../../assets/js/blog.js?v=1" defer></script>
+  <script src="cases.js?v=3" defer></script>
+  <script src="../../assets/js/blog.js?v=3" defer></script>
 </head>
 <body id="top">
   <main>
@@ -37,12 +37,23 @@
     <article class="story">
       <time datetime="2026-12-31" data-zh="2026 年 12 月 31 日">December 31, 2026</time>
       <h1 data-zh="用大语言模型构建超出 AlphaFold 3 输入能力的分子结构">Building Molecular Structures Beyond AlphaFold 3’s Input Limits with Large Language Models</h1>
-      <p class="intro" data-zh="T-DM1 的说明书写着，每个抗体平均携带 3.5 个 DM1。如果请大语言模型把这种药物画成一个分子，第四个载荷该不该画？又该接在哪个赖氨酸上？">The T-DM1 label reports an average of 3.5 DM1 molecules per antibody. Ask a language model to draw a single molecule of the drug. Should it include a fourth payload? Which lysine would carry it?</p>
       <div class="story-links">
-        <a href="#atlas" data-zh="浏览 80 个案例">Explore 80 cases</a>
+        <a href="#atlas" data-zh="按分子筛选">Filter cases</a>
         <a href="#geometry" data-zh="查看几何核验">Geometry checks</a>
         <a href="https://github.com/llm4bio/LLMPDB">GitHub</a>
+        <button id="motion" type="button"></button>
       </div>
+    </article>
+    <figure class="overview">
+      <div id="overview"></div>
+      <figcaption><span data-zh="80 个案例各取一个代表视图，按各自尺寸取景。点选任一结构查看旋转与分析。">One independently scaled view per case. Select any structure for its rotation and analysis.</span>
+        <button id="poster" type="button" data-zh="下载透明总览图">Download transparent overview</button>
+      </figcaption>
+    </figure>
+    <article class="story">
+      <h2 data-zh="一个抗体怎么带 3.5 个载荷？">How can one antibody carry 3.5 payloads?</h2>
+      <p class="intro" data-zh="T-DM1 的说明书写着，每个抗体平均携带 3.5 个 DM1。如果请大语言模型把这种药物画成一个分子，第四个载荷该不该画？又该接在哪个赖氨酸上？">The T-DM1 label reports an average of 3.5 DM1 molecules per antibody. Ask a language model to draw a single molecule of the drug. Should it include a fourth payload? Which lysine would carry it?</p>
+
       <figure>
         <div class="comparison">
           <a href="#case-03">
@@ -164,15 +175,25 @@
     <button class="close" type="button" autofocus>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
     </button>
-    <a id="full-image" target="_blank" rel="noopener noreferrer"><img id="preview" width="720" height="900" alt=""></a>
+    <div class="viewer">
+      <video id="turn" width="480" height="600" muted playsinline loop controls></video>
+      <a id="full-image" target="_blank" rel="noopener noreferrer" hidden><img id="preview" width="720" height="900" alt=""></a>
+      <button id="change-view" type="button"></button>
+    </div>
     <div class="reading">
       <div class="meta" id="kind"></div>
       <h2 id="paper-title"></h2>
       <select id="variant"></select>
       <div class="note" id="coordinates" aria-live="polite"></div>
       <div class="resources"></div>
-      <h3 data-zh="案例范围">Case scope</h3>
+      <h3 data-zh="研究背景">Background</h3>
+      <p id="background"></p>
+      <h3 data-zh="构建难点">What makes it difficult?</h3>
+      <p id="limit"></p>
+      <h3 data-zh="结构与建模选择">Structure and modeling choices</h3>
       <p id="scope"></p>
+      <h3 data-zh="合理性与局限">Evidence and limitations</h3>
+      <p id="check"></p>
       <div id="sources" class="citations"></div>
     </div>
   </dialog>

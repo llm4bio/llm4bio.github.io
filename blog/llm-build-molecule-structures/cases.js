@@ -51,7 +51,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "MariTide couples GIPR blockade to GLP-1R activation for weight management.",
+      "MariTide 将阻断 GIPR 与激活 GLP-1R 两种作用组合起来，用于体重管理研究。"
+    ],
+    "limit": [
+      "The Fab–GIPR structure leaves the membrane orientation and the reach of the attached peptides toward GLP-1R unresolved.",
+      "Fab 与 GIPR 的复合物只显示局部界面。膜面朝向和两条肽能否触及 GLP-1R 仍待确定。"
+    ],
+    "check": [
+      "6DKJ supports the Fab interface. The discovery paper identifies conjugate 28 with engineered E384C and a (G₄S)₃K linker, so the Lys341 proxy here illustrates architecture only.",
+      "6DKJ 支持 Fab 的局部结合方式。发现论文将 AMG 133 列为 28 号偶联物，采用工程化 E384C 和 (G₄S)₃K 连接肽，本图采用 Lys341 占位，仅示意整体架构。"
+    ],
+    "ref": "https://doi.org/10.1021/acs.jmedchem.6c00032"
   },
   {
     "id": "02",
@@ -92,7 +105,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Semaglutide activates GLP-1R. Its fatty diacid promotes reversible albumin binding and prolongs exposure.",
+      "司美格鲁肽激活 GLP-1R，脂肪二酸侧臂有助于可逆结合白蛋白，延长体内暴露。"
+    ],
+    "limit": [
+      "7KI0 resolves 30 peptide residues and only part of the modification, labeled WF1. The lipid can adopt multiple poses around Lys26.",
+      "7KI0 中可见 30 个肽残基及部分修饰片段 WF1，Lys26 上的脂链还可以采取多种方向。"
+    ],
+    "check": [
+      "The nearest heavy atoms of the rebuilt arm and receptor are 3.77 Å apart. This pose fits beside the receptor, but its frequency and albumin-bound orientation remain unknown.",
+      "补建侧臂与受体之间最近的重原子相距 3.77 Å，这个构象能容纳在受体旁。它出现的频率及与白蛋白结合时的方向仍待确定。"
+    ],
+    "ref": "https://doi.org/10.1016/j.celrep.2021.109374"
   },
   {
     "id": "03",
@@ -135,7 +161,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "T-DM1 uses trastuzumab to deliver the microtubule inhibitor DM1 to HER2-positive cells.",
+      "T-DM1 通过曲妥珠单抗将微管抑制剂 DM1 递送至 HER2 阳性细胞。"
+    ],
+    "limit": [
+      "A mean drug-to-antibody ratio of 3.5 does not identify an integer load or which lysines carry payloads on the same molecule.",
+      "平均载药比 3.5 无法确定单个抗体携带的整数载荷，也无法确定哪些赖氨酸在同一分子上同时被修饰。"
+    ],
+    "check": [
+      "All four modeled lysine–MCC bonds measure 1.348–1.351 Å, consistent with amide links. Site co-occurrence requires independent evidence from the conjugate population.",
+      "模型中 4 条赖氨酸与 MCC 之间的键长为 1.348–1.351 Å，符合酰胺键的几何特征。四个位点能否在同一抗体上共存仍需样品证据。"
+    ],
+    "ref": "https://doi.org/10.1021/acsomega.9b00430"
   },
   {
     "id": "04",
@@ -178,7 +217,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "T-DXd delivers a topoisomerase I inhibitor to HER2-expressing cells through a cleavable linker.",
+      "T-DXd 利用可切割连接臂将拓扑异构酶 I 抑制剂递送至表达 HER2 的细胞。"
+    ],
+    "limit": [
+      "The HER2–Fab interface in 1N8Z leaves the hinge, the reduced interchain disulfides and eight mobile payloads to be specified.",
+      "1N8Z 只给出 HER2 与 Fab 的界面，还需确定铰链构象、链间二硫键的还原状态及 8 个可动载荷的位置。"
+    ],
+    "check": [
+      "The eight sulfur–carbon links measure 1.818–1.829 Å. Each site uses a separate cysteine with its former disulfide removed, while payload exposure remains pose-dependent.",
+      "8 条硫碳键长为 1.818–1.829 Å，每个接点使用一个已解除原二硫键的半胱氨酸。载荷暴露程度仍随构象变化。"
+    ],
+    "ref": "https://doi.org/10.1158/1078-0432.ccr-15-2822"
   },
   {
     "id": "05",
@@ -220,7 +272,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Pegcetacoplan inhibits complement C3 using two compstatin-derived peptides joined by PEG.",
+      "Pegcetacoplan 用 PEG 连接两条源自 compstatin 的肽，抑制补体 C3。"
+    ],
+    "limit": [
+      "The C3b complex in 7BAG constrains a local peptide interface. A flexible 40 kDa polymer permits many distances between the two ends.",
+      "7BAG 提供一处 C3b 与肽的局部结合界面。40 kDa 柔性聚合物的两端可以相隔很远，也可以靠近。"
+    ],
+    "check": [
+      "Peptide C comes within 2.71 Å of C3b, while peptide D stays more than 325 Å away in this pose. The structure illustrates single occupancy and leaves binding of a second target open.",
+      "该构象中 C 链肽与 C3b 的最近距离为 2.71 Å，D 链肽距它超过 325 Å。图中只有一端结合，另一端能否招募第二个靶分子仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1038/s41467-022-33003-7"
   },
   {
     "id": "06",
@@ -263,7 +328,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Mim8 mimics the cofactor role of factor VIIIa by bringing factor IXa and factor X together in hemophilia A.",
+      "Mim8 通过拉近凝血因子 IXa 与 X，模拟因子 VIIIa 的辅因子作用，用于甲型血友病研究。"
+    ],
+    "limit": [
+      "7AHV and 7AHU resolve separate arms. The latter contains activated factor Xa, leaving substrate factor X and membrane alignment unresolved.",
+      "7AHV 和 7AHU 分别解析两只抗体臂，后者含已活化的因子 Xa。底物因子 X 的姿态和膜面取向仍缺少约束。"
+    ],
+    "check": [
+      "The H/L arm approaches IXa to 2.60 Å and K/M approaches Xa to 2.59 Å. These local contacts support the assembled interfaces, while catalytic alignment of IXa and X remains untested.",
+      "H/L 臂与 IXa 最近相距 2.60 Å，K/M 臂与 Xa 最近相距 2.59 Å。这些局部接触支持两侧界面的摆放，IXa 与底物 X 能否形成催化所需的排列仍待检验。"
+    ],
+    "ref": "https://doi.org/10.1182/blood.2020010331"
   },
   {
     "id": "07",
@@ -314,7 +392,20 @@ const molecularCases = [
           "实验坐标局部修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Efanesoctocog alfa combines factor VIII with a von Willebrand factor fragment, Fc and flexible XTEN segments to extend replacement therapy in hemophilia A.",
+      "Efanesoctocog alfa 将凝血因子 VIII、血管性血友病因子片段、Fc 和柔性 XTEN 片段组合起来，延长甲型血友病替代治疗的作用时间。"
+    ],
+    "limit": [
+      "The two polymer entities in 7KWO lack coordinates at 1,933 of 3,611 positions. Several unresolved regions contribute to this count.",
+      "7KWO 两个聚合物实体的 3,611 个位置中有 1,933 个缺少坐标，这些缺口分布在多个片段。"
+    ],
+    "check": [
+      "Adjacent Cα sites along both reconstructed chains are 3.80–3.83 Å apart. This supports backbone continuity, while the positions of the flexible segments remain illustrative.",
+      "补建的两条链上，相邻 Cα 间距为 3.80–3.83 Å，支持骨架连续性。柔性片段的具体空间路径仍为示意。"
+    ],
+    "ref": "https://doi.org/10.1182/blood.2020009197"
   },
   {
     "id": "08",
@@ -364,7 +455,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "SpyTag and SpyCatcher create a spontaneous isopeptide linkage that can join protein modules covalently.",
+      "SpyTag 和 SpyCatcher 能自发形成异肽键，可用于共价连接蛋白模块。"
+    ],
+    "limit": [
+      "The public AlphaFold 3 input format cannot explicitly require a side-chain bond between the two partners while both retain polymer identities.",
+      "在保留两条聚合物链身份的条件下，公开版 AlphaFold 3 的输入格式无法直接指定这条跨链侧链键。"
+    ],
+    "check": [
+      "The two Lys31 NZ–Asp117 CG distances are 1.3475 and 1.3483 Å, compatible with the amide geometry at the 4MLI interface. The two bead linkers leave the overall ring shape uncertain.",
+      "两处 Lys31 NZ 与 Asp117 CG 间距分别为 1.3475 和 1.3483 Å，符合 4MLI 界面异肽键的酰胺几何特征。两个连接段采用粗粒度表示，完整环形仍有不确定性。"
+    ],
+    "ref": "https://doi.org/10.1016/j.jmb.2013.10.021"
   },
   {
     "id": "09",
@@ -424,7 +528,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Tirzepatide activates both GIPR and GLP-1R. The same lipidated peptide meets different receptor surfaces.",
+      "替尔泊肽能激活 GIPR 和 GLP-1R，同一条脂化肽在两种受体上面对不同的表面环境。"
+    ],
+    "limit": [
+      "The resolved cores in 7RBT and 7RGP leave a flexible C-terminal tail and much of the lipid arm unconstrained.",
+      "7RBT 和 7RGP 显示了结合核心，柔性 C 端尾部及大部分脂链仍缺少坐标约束。"
+    ],
+    "check": [
+      "The Lys20 NZ–arm C2 bond measures 1.35 Å in the GIPR model and 1.37 Å in the GLP-1R model. The consistent attachment permits a pose comparison, while receptor selectivity requires functional data.",
+      "GIPR 和 GLP-1R 模型中 Lys20 NZ 与侧臂 C2 的键长分别为 1.35 和 1.37 Å。相同接点便于比较构象，受体选择性还要结合功能数据判断。"
+    ],
+    "ref": "https://doi.org/10.1073/pnas.2116506119"
   },
   {
     "id": "10",
@@ -499,7 +616,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Retatrutide engages GLP-1R, GIPR and the glucagon receptor in separate binding events.",
+      "Retatrutide 可分别激活 GLP-1R、GIPR 和胰高血糖素受体 GCGR。"
+    ],
+    "limit": [
+      "The three deposits resolve different portions of the peptide. Inconsistent residue numbering would put the same chemical modification on different sites.",
+      "三份实验结构解析出的肽段长度不同。若未对齐残基编号，同一个修饰就可能被接到不同位置。"
+    ],
+    "check": [
+      "All three models attach the arm at Lys17. Its nearest heavy-atom distance to GLP-1R, GIPR and GCGR is 2.79, 3.20 and 2.98 Å respectively, a comparison of single poses with no potency ranking.",
+      "三份模型都从 Lys17 接出侧臂，分别与 GLP-1R、GIPR 和 GCGR 的最近重原子距离为 2.79、3.20 和 2.98 Å。每种受体只取了一个构象，无法据此排列激动活性。"
+    ],
+    "ref": "https://doi.org/10.1038/s41421-024-00700-0"
   },
   {
     "id": "11",
@@ -540,7 +670,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Insulin icodec uses reversible albumin binding as part of its once-weekly basal insulin design.",
+      "依柯胰岛素利用与白蛋白的可逆结合来延长作用时间，是每周一次的基础胰岛素。"
+    ],
+    "limit": [
+      "8RRP describes B29 acylation, but the deposited coordinates leave the fatty acid arm unresolved. Albumin and the insulin receptor impose different binding environments.",
+      "8RRP 的条目说明写明 B29 酰化，坐标中缺少脂肪酸臂。白蛋白与胰岛素受体又各自提供了不同的结合环境。"
+    ],
+    "check": [
+      "The model retains three insulin disulfides and places the LysB29 NZ–arm C2 bond at 1.37 Å. It supports inspection of the tether, while albumin pocket selection remains open.",
+      "模型保留胰岛素的 3 条二硫键，LysB29 NZ 与侧臂 C2 的键长为 1.37 Å。可以检查接点几何，白蛋白上的具体结合口袋仍待确定。"
+    ],
+    "ref": "https://doi.org/10.1021/acs.jmedchem.1c00257"
   },
   {
     "id": "12",
@@ -602,7 +745,20 @@ const molecularCases = [
           "连接或占位修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Insulin degludec can form chains of hexamers that contribute to slow release after subcutaneous injection.",
+      "德谷胰岛素可以形成串联的多六聚体，有助于皮下注射后缓慢释放。"
+    ],
+    "limit": [
+      "Ligands and zinc influence assembly. Crystal packing alone leaves the length distribution of the subcutaneous depot unknown.",
+      "配体和锌离子会影响组装。晶体堆积方式无法给出皮下储库中多六聚体的长度分布。"
+    ],
+    "check": [
+      "The 18 insulin molecules carry 54 disulfides, consistent with three per molecule. Only six acyl arms have coordinates in the repeat, which limits conclusions about contacts between hexamers.",
+      "18 份胰岛素共保留 54 条二硫键，符合每份 3 条的计量。整个重复单元中只有 6 条酰基侧臂有坐标，六聚体之间的接触仍有缺失。"
+    ],
+    "ref": "https://doi.org/10.1021/bi3008609"
   },
   {
     "id": "13",
@@ -644,7 +800,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Dulaglutide presents two GLP-1 analogs on an Fc dimer to prolong glucose-lowering activity.",
+      "度拉糖肽把两条 GLP-1 类似肽接在 Fc 二聚体上，延长降糖作用。"
+    ],
+    "limit": [
+      "The glycine-rich linkers allow many opening angles. A single GLP-1R complex cannot establish whether both arms can bind membrane receptors simultaneously.",
+      "富甘氨酸连接肽允许两臂以不同角度张开。单个 GLP-1R 复合物无法确定两臂能否同时接触膜上受体。"
+    ],
+    "check": [
+      "Two interchain disulfides hold the Fc together, while the two N-terminal Cα atoms are 159.6 Å apart in this open model. That value describes one linker arrangement and leaves receptor occupancy unresolved.",
+      "两条链间二硫键维系 Fc 二聚体，在这个开放构象中两端首个 Cα 相距 159.6 Å。该距离取决于连接肽的摆放，双受体占位仍待验证。"
+    ],
+    "ref": "https://doi.org/10.2337/dc13-2761"
   },
   {
     "id": "14",
@@ -686,7 +855,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Insulin efsitora alfa is a basal insulin fusion designed for weekly dosing.",
+      "Efsitora alfa 是一种按每周给药目标设计的基础胰岛素融合蛋白。"
+    ],
+    "limit": [
+      "Joining the insulin B and A segments into one chain and tethering it to Fc changes the accessible orientations relative to a free insulin template.",
+      "将胰岛素 B 段和 A 段连成单链，再接入 Fc，会改变它相对游离胰岛素模板可采取的方向。"
+    ],
+    "check": [
+      "The two N-terminal Cα atoms are separated by 92.7 Å, and two hinge disulfides connect the Fc chains. This defines one bivalent geometry, with receptor engagement still to be tested.",
+      "两条链首个 Cα 相距 92.7 Å，Fc 铰链由两条链间二硫键相连。这是一种可供检查的二价布局，结合受体时的姿态仍需验证。"
+    ],
+    "ref": "https://doi.org/10.1111/dom.14956"
   },
   {
     "id": "15",
@@ -727,7 +909,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Romiplostim stimulates platelet production by activating the thrombopoietin receptor MPL.",
+      "罗普司亭通过激活血小板生成素受体 MPL，促进血小板生成。"
+    ],
+    "limit": [
+      "Two tandem mimetic peptides on each Fc chain create four potential binding modules. Competition for space between receptor ectodomains can limit simultaneous binding.",
+      "每条 Fc 链末端串联两份模拟肽，共有 4 个潜在结合模块。受体胞外域之间的空间竞争会限制同时结合的数量。"
+    ],
+    "check": [
+      "The Fc chains retain two hinge disulfides and the terminal Cα atoms of the two tails are 37.1 Å apart. Occupancy of all four modules would require explicit MPL interfaces.",
+      "Fc 两条链保留两对铰链二硫键，两条尾部的末端 Cα 相距 37.1 Å。判断 4 个模块能否同时被占据，还需加入 MPL 的结合界面。"
+    ],
+    "ref": "https://doi.org/10.2147/dddt.s299591"
   },
   {
     "id": "16",
@@ -767,7 +962,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Icotrokinra is an oral macrocyclic peptide that targets IL-23R to inhibit IL-23 signaling.",
+      "Icotrokinra 是一种靶向 IL-23R、抑制 IL-23 信号的口服大环肽。"
+    ],
+    "limit": [
+      "An ordinary amino acid sequence omits noncanonical groups and stereochemical details. Even a complete chemical graph leaves the receptor-bound conformation open.",
+      "普通氨基酸序列会遗漏非天然基团和立体化学细节。即使给出完整化学结构，受体结合态仍有多种可能。"
+    ],
+    "check": [
+      "The modeled S–S distance is 2.06 Å and the 134 heavy atoms match the count from C₉₀H₁₂₀N₂₀O₂₂S₂. This checks ring closure and composition, while IL-23R contacts remain untested.",
+      "模型的硫硫间距为 2.06 Å，134 个重原子与分子式 C₉₀H₁₂₀N₂₀O₂₂S₂ 相符。这两项可以核查成环和组成，与 IL-23R 的接触仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1038/s41598-024-67371-5"
   },
   {
     "id": "17",
@@ -810,7 +1018,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Sacituzumab govitecan targets TROP2 to deliver SN-38, a topoisomerase I inhibitor.",
+      "戈沙妥珠单抗靶向 TROP2，将拓扑异构酶 I 抑制剂 SN-38 递送至靶细胞。"
+    ],
+    "limit": [
+      "9PI9 contains two Fab fragments on a TROP2 dimer. Whether a single loaded IgG can supply both arms depends on hinge reach and flexibility.",
+      "9PI9 显示两个 Fab 结合在一个 TROP2 二聚体上。一个带载荷的 IgG 能否贡献这两只臂，取决于铰链的长度和柔性。"
+    ],
+    "check": [
+      "In this model H/L contacts TROP2 at 2.62 Å, whereas K/M remains at least 67.7 Å away. The structure supports a one-arm binding scenario and leaves bivalent engagement open.",
+      "模型中 H/L 臂与 TROP2 最近相距 2.62 Å，K/M 臂距抗原至少 67.7 Å。该构象支持单臂结合的情形，双臂能否同时结合仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1016/j.str.2025.11.002"
   },
   {
     "id": "18",
@@ -863,7 +1084,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Del-desiran uses an anti-TfR1 antibody to deliver an RNA duplex targeting DMPK in myotonic dystrophy type 1.",
+      "Del-desiran 利用抗 TfR1 抗体递送靶向 DMPK 的双链 RNA，用于 1 型强直性肌营养不良的治疗研究。"
+    ],
+    "limit": [
+      "The antibody and RNA sequences alone leave the attachment chemistry, drug loading and duplex register uncertain. TfR1 recognition and intracellular RNA targeting occur in different settings.",
+      "仅凭抗体与 RNA 序列难以确定偶联化学、载量和双链配对位置。识别 TfR1 与靶向细胞内 RNA 还发生在不同环境中。"
+    ],
+    "check": [
+      "The closest RNA and antibody atoms are 9.0 Å apart with the five-bead tether in place. This separates the two components in the chosen pose, while TfR1 access and the partially paired duplex need independent checks.",
+      "在 5 个连接珠的设定下，RNA 与抗体最近的原子相距 9.0 Å，这一姿态给两个组分留出了间隔。TfR1 能否接近抗体以及局部未配对的双链仍需核查。"
+    ],
+    "ref": "https://doi.org/10.1056/nejmoa2407326"
   },
   {
     "id": "19",
@@ -915,7 +1149,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Inclisiran lowers LDL cholesterol by silencing hepatic PCSK9. Its GalNAc groups target the hepatocyte receptor ASGPR.",
+      "英克司兰通过沉默肝脏 PCSK9 降低 LDL 胆固醇，GalNAc 基团负责识别肝细胞受体 ASGPR。"
+    ],
+    "limit": [
+      "The 9G76 sugar-binding pocket anchors one branch. Three-way occupancy depends on the spacing and orientation of additional receptor domains.",
+      "9G76 的糖结合口袋能定位一个分支。三个分支能否同时结合，取决于其余受体识别域的间距与朝向。"
+    ],
+    "check": [
+      "The sense-strand O3′–P2 bond measures 1.60 Å in the free model, consistent with a phosphate linkage. The receptor view tests only one sugar alignment and leaves avidity unmeasured.",
+      "游离模型中正义链 O3′ 与 P2 相距 1.60 Å，符合磷酸酯键的几何特征。受体模型仅考察一个糖头的叠合，多价结合强度仍需测量。"
+    ],
+    "ref": "https://doi.org/10.3389/fphar.2023.1260921"
   },
   {
     "id": "20",
@@ -956,7 +1203,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "¹⁷⁷Lu–PSMA-617 directs a beta-emitting radionuclide to PSMA-expressing prostate cancer cells.",
+      "¹⁷⁷Lu–PSMA-617 将发射 β 射线的核素递送至表达 PSMA 的前列腺癌细胞。"
+    ],
+    "limit": [
+      "The inhibitor in 8BOW lacks Lu coordinates. Adding an ion requires a choice of donor atoms and coordination geometry at the DOTA end.",
+      "8BOW 中的抑制剂缺少 Lu 坐标，加入金属离子需要确定 DOTA 端的配位原子和配位几何。"
+    ],
+    "check": [
+      "The four modeled Lu–O distances are about 2.35 Å and the four Lu–N distances about 2.57 Å. They reproduce the imposed restraints, leaving metal-binding energetics and dosimetry untested.",
+      "模型中 4 条 Lu–O 距离约 2.35 Å，4 条 Lu–N 距离约 2.57 Å。结果符合施加的几何约束，金属结合能和辐射剂量仍需独立评估。"
+    ],
+    "ref": "https://doi.org/10.1056/nejmoa2107322"
   },
   {
     "id": "21",
@@ -997,7 +1257,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Certolizumab pegol neutralizes TNF through a Fab fragment. A branched PEG prolongs systemic exposure.",
+      "培塞利珠单抗通过 Fab 片段中和 TNF，分支 PEG 用于延长体内暴露。"
+    ],
+    "limit": [
+      "5WUX defines a Fab–TNF interface. The missing hinge and motion of two long PEG arms leave the space available to adjacent Fabs uncertain.",
+      "5WUX 给出了 Fab 与 TNF 的界面。缺失的铰链和两条长 PEG 臂的运动使相邻 Fab 可占据的空间难以确定。"
+    ],
+    "check": [
+      "Both arms contain 455 repeat beads, yet their end-to-end spans are 107 and 62 Å in this pose. The difference illustrates how equal polymer masses can occupy different regions, with shielding frequency still unknown.",
+      "两条臂各有 455 个重复单元珠，在这个构象中首尾间距分别为 107 和 62 Å。相同质量的链可以占据不同区域，遮挡邻近界面的频率仍需采样。"
+    ],
+    "ref": "https://doi.org/10.3390/ijms18010228"
   },
   {
     "id": "22",
@@ -1038,7 +1311,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Pegfilgrastim extends G-CSF exposure to support neutrophil recovery after chemotherapy.",
+      "聚乙二醇非格司亭延长 G-CSF 的体内暴露，帮助化疗后中性粒细胞恢复。"
+    ],
+    "limit": [
+      "A defined N-terminal attachment fixes one end of the PEG. Its remaining segments can sweep across different areas of the G-CSF receptor interface.",
+      "N 端接点只能固定 PEG 的一端，其余链段可以扫过 G-CSF 受体界面的不同区域。"
+    ],
+    "check": [
+      "The 455 repeat beads span 65 Å from first to last. The nearest bead center is 8.36 Å from the retained receptor domain in this snapshot, so estimating coverage requires additional poses.",
+      "455 个重复单元珠首尾相距 65 Å，该构象中最近的珠心距保留的受体域 8.36 Å。判断受体界面被遮挡的频率还需考察更多构象。"
+    ],
+    "ref": "https://doi.org/10.1007/s40259-015-0127-4"
   },
   {
     "id": "23",
@@ -1079,7 +1365,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Pegaspargase depletes asparagine in the treatment of acute lymphoblastic leukemia. Many PEG chains surround the enzyme tetramer.",
+      "培门冬酶通过消耗天冬酰胺治疗急性淋巴细胞白血病，多条 PEG 链包围酶四聚体。"
+    ],
+    "limit": [
+      "The product label gives approximately 69–82 PEG chains per tetramer. It leaves the particular occupied lysines and their distribution across subunits open.",
+      "说明书给出每个四聚体约 69–82 条 PEG，具体修饰哪些赖氨酸、如何分配到各亚基仍有多种可能。"
+    ],
+    "check": [
+      "The selected 72 arms fall within that range and account for all 8,208 repeat beads. Equal loading across the four subunits is an assumption that affects predicted access to the enzyme surface.",
+      "72 条臂落在说明书范围内，合计 8,208 个重复单元珠。四个亚基平均分配的假设会影响对酶表面可及性的判断。"
+    ],
+    "ref": "https://doi.org/10.1007/s40265-019-01120-1"
   },
   {
     "id": "24",
@@ -1120,7 +1419,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Pegvisomant antagonizes the growth hormone receptor to reduce excess IGF-1 in acromegaly.",
+      "培维索孟通过拮抗生长激素受体，降低肢端肥大症患者过高的 IGF-1 水平。"
+    ],
+    "limit": [
+      "The product contains several mass classes. The native hormone complex in 3HHR cannot specify which lysines carry PEG on an individual antagonist molecule.",
+      "制剂含多个分子量组分，3HHR 中天然激素与受体的复合物无法确定单个拮抗剂分子的 PEG 修饰位点。"
+    ],
+    "check": [
+      "The PEG arm at Lys38 comes within 4.9 Å of the receptor, while the other four arms stay more than 19 Å away by bead-center distance. Linker motion can change this ordering.",
+      "按珠心与受体原子的最近距离计算，Lys38 上的 PEG 臂可接近至 4.9 Å，其余 4 臂均超过 19 Å。链段运动可能改变这一顺序。"
+    ],
+    "ref": "https://doi.org/10.1007/s40618-017-0614-1"
   },
   {
     "id": "25",
@@ -1162,7 +1474,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Darbepoetin alfa extends erythropoietin exposure through additional glycosylation and stimulates red blood cell production.",
+      "达依泊汀 α 通过增加糖基化延长促红素的体内暴露，促进红细胞生成。"
+    ],
+    "limit": [
+      "The EPO–receptor structure 1EER constrains the protein interface. Glycan branching and sialylation vary across molecules at each site.",
+      "1EER 提供促红素与受体的蛋白界面，各位点的糖链分支和唾液酸修饰则会随分子而变化。"
+    ],
+    "check": [
+      "The five Asn–GlcNAc links measure 1.45–1.46 Å. The core at Asn24 comes within 2.61 Å of a receptor chain, and adding outer branches could change the contact surface.",
+      "5 条 Asn 与 GlcNAc 之间的键长为 1.45–1.46 Å。Asn24 的核心糖与受体链最近相距 2.61 Å，补入外侧分支可能改变接触面。"
+    ],
+    "ref": "https://doi.org/10.1371/journal.pone.0231830"
   },
   {
     "id": "26",
@@ -1203,7 +1528,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Avalglucosidase alfa replaces acid α-glucosidase in Pompe disease. Mannose 6-phosphate (M6P) promotes uptake through its receptor.",
+      "阿伐葡糖苷酶 α 用于庞贝病的酸性 α-葡糖苷酶替代治疗，甘露糖 6-磷酸（M6P）帮助受体介导的摄取。"
+    ],
+    "limit": [
+      "The label reports about 15 M6P groups per enzyme on average. The 5KZW scaffold leaves their site-specific distribution and receptor accessibility open.",
+      "说明书给出每个酶分子平均约 15 个 M6P。5KZW 骨架无法确定各个位点的修饰分布及受体能否接近这些糖头。"
+    ],
+    "check": [
+      "The restored Asn882–GlcNAc bond measures 1.46 Å. Five illustrative branches present ten M6P heads, below the product mean, so this model covers a subset of possible modifications.",
+      "恢复的 Asn882 与 GlcNAc 之间的键长为 1.46 Å。5 个示意分支共展示 10 个 M6P 糖头，低于制剂平均值，模型只覆盖部分可能的修饰。"
+    ],
+    "ref": "https://doi.org/10.1016/j.nmd.2018.12.004"
   },
   {
     "id": "27",
@@ -1243,7 +1581,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "IgG Fc glycans influence interactions with Fcγ receptors. The two heavy chains can carry different glycans.",
+      "IgG 的 Fc 糖链会影响与 Fcγ 受体的相互作用，两条重链可以携带不同的糖型。"
+    ],
+    "limit": [
+      "1E4K fixes a receptor-bound orientation. The prevalence of each left–right glycan combination requires measurements that preserve the pairing of the two chains.",
+      "1E4K 提供受体结合时的方向。要知道每种左右糖型组合的比例，测量时需要保留两条重链的配对信息。"
+    ],
+    "check": [
+      "Both Asn297–GlcNAc links measure about 1.45 Å. The shorter glycan E comes closer to the receptor than D in this pose (2.96 versus 6.46 Å), showing why chain position matters when interpreting proximity.",
+      "两处 Asn297 与 GlcNAc 之间的键长均约 1.45 Å。该构象中较短的 E 糖链反而更靠近受体，最近距离为 2.96 Å，D 糖链为 6.46 Å，判断接近程度还需考虑所在链的位置。"
+    ],
+    "ref": "https://doi.org/10.1038/35018508"
   },
   {
     "id": "28",
@@ -1284,7 +1635,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Emicizumab helps restore clotting in hemophilia A by bringing activated factor IX and factor X together.",
+      "艾美赛珠单抗让活化的凝血因子 IX 与凝血因子 X 靠近，帮助甲型血友病患者恢复凝血功能。"
+    ],
+    "limit": [
+      "The two targets are known. The epitopes and the orientation of the factors on a phospholipid surface determine whether the antibody can support catalysis.",
+      "两个靶点已知，但抗体能否促成催化还取决于表位位置及两个凝血因子在磷脂表面的朝向。"
+    ],
+    "check": [
+      "Chains L and M share an identical 214-residue sequence and H and K differ, consistent with a common-light-chain design. The catalytic alignment of FIXa and FX remains untested.",
+      "L 和 M 链的 214 个残基完全相同，H 和 K 链的长度与序列各异，符合共用轻链的设计。能否形成适合催化的相对位置仍需验证。"
+    ],
+    "ref": "https://doi.org/10.1160/th17-01-0030"
   },
   {
     "id": "29",
@@ -1325,7 +1689,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Teclistamab recruits CD3-positive T cells to BCMA-positive cells in multiple myeloma.",
+      "Teclistamab通过 CD3 招募 T 细胞，使其接近表达 BCMA 的多发性骨髓瘤细胞。"
+    ],
+    "limit": [
+      "The auxiliary Fab in 12ER helped resolve the BCMA interface. The antibody’s CD3 arm and the spacing between two cell surfaces still need separate constraints.",
+      "12ER 中的辅助 Fab 帮助解析了 BCMA 结合界面。药物的 CD3 结合臂以及两侧细胞膜的间距还需要独立的结构依据。"
+    ],
+    "check": [
+      "The model pairs H with L and K with M through two explicit heavy–light disulfides. This accounts for the two Fab arms, while simultaneous engagement of BCMA and CD3 remains open.",
+      "模型中的两条重轻链间二硫键分别连接 H 与 L、K 与 M，支持双臂配对。两臂能否同时结合 BCMA 和 CD3 仍待检验。"
+    ],
+    "ref": "https://doi.org/10.1182/bloodadvances.2026020381"
   },
   {
     "id": "30",
@@ -1365,7 +1742,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Blinatumomab redirects T cells toward CD19-positive B-cell precursors in acute lymphoblastic leukemia.",
+      "贝林妥欧单抗引导 T 细胞识别急性淋巴细胞白血病中表达 CD19 的 B 系前体细胞。"
+    ],
+    "limit": [
+      "The short junction between the two binding modules permits several angles. The heights of CD19 and CD3 above their membranes would narrow this range.",
+      "两个结合模块之间的短连接肽允许多种夹角。CD19 和 CD3 表位各自高出膜面的距离可进一步限制这些夹角。"
+    ],
+    "check": [
+      "The GGGGS junction is continuous, and the four variable domains each carry a disulfide. These checks support the tandem fold while leaving the cell-to-cell gap undetermined.",
+      "GGGGS 接头处的肽链连续，四个可变域各有一条二硫键，符合串联结构的预期。两细胞之间的间距仍无法由此确定。"
+    ],
+    "ref": "https://doi.org/10.1200/jco.2014.56.3247"
   },
   {
     "id": "31",
@@ -1406,7 +1796,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Glofitamab uses two binding sites for CD20 on B cells and one for CD3 on T cells in the treatment of B-cell lymphoma.",
+      "格菲妥单抗用于治疗 B 细胞淋巴瘤，两个位点结合 B 细胞上的 CD20，另一个位点结合 T 细胞上的 CD3。"
+    ],
+    "limit": [
+      "Binding two CD20 molecules constrains the tandem arm. The remaining reach toward CD3 depends on how far apart those CD20 molecules sit.",
+      "两个 CD20 分子同时结合会限制串联臂的姿态。第三个结合位点还能否够到 CD3，取决于两分子在膜上的间距。"
+    ],
+    "check": [
+      "The 674-residue K chain links to M at Cys222 and N at Cys447, consistent with two Fab modules on that chain. Triple occupancy remains a hypothesis.",
+      "674 个残基的 K 链分别通过 Cys222 和 Cys447 与 M、N 链连接，符合一条链上有两个 Fab 模块的设计。三个位点能否同时被占用仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1200/jco.20.03175"
   },
   {
     "id": "32",
@@ -1459,7 +1862,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Zanidatamab recognizes two distinct sites on HER2. Its ability to cluster receptors makes the relative positions of its binding domains important.",
+      "Zanidatamab识别 HER2 的两个不同表位。它能诱导受体聚集，因此两个结合域的相对位置尤其重要。"
+    ],
+    "limit": [
+      "The bound domains in 8FFJ leave flexible segments unresolved. Connecting them to Fc while preserving both interfaces constrains how neighboring receptors can be bridged.",
+      "8FFJ 中仍有柔性片段未解析。把两个结合域接回 Fc 时，需要同时保留两个局部界面，才能判断哪些相邻受体可以被桥接。"
+    ],
+    "check": [
+      "The H–L disulfide supports the Fab arm and two H–K links join the Fc-bearing chains. The arrangement of the free arms alone gives no receptor cluster size.",
+      "H–L 二硫键支持 Fab 配对，两条 H–K 二硫键连接带 Fc 的两条链。游离双臂的位置不足以确定受体簇大小。"
+    ],
+    "ref": "https://doi.org/10.1038/s41467-023-37029-3"
   },
   {
     "id": "33",
@@ -1501,7 +1917,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Etanercept captures TNF through soluble receptor domains and limits TNF-driven inflammation.",
+      "依那西普利用可溶性受体结构域捕获 TNF，抑制 TNF 驱动的炎症。"
+    ],
+    "limit": [
+      "The TNF–TNFR2 interface in 3ALQ leaves open whether both receptor arms on one Fc can reach the same TNF trimer. The flexible receptor stalk is critical.",
+      "3ALQ 给出了 TNF 与 TNFR2 的局部界面。同一 Fc 上的两个受体臂能否够到同一个 TNF 三聚体，取决于柔性受体柄段的姿态。"
+    ],
+    "check": [
+      "Identical chains linked by disulfides at positions 240, 246 and 249 support a dimeric scaffold. TNF binding stoichiometry requires solution measurements.",
+      "两链序列相同，第 240、246 和 249 位均形成链间二硫键，支持二聚体的连接方式。与 TNF 结合的化学计量还需溶液实验测定。"
+    ],
+    "ref": "https://doi.org/10.1038/s41598-017-04320-5"
   },
   {
     "id": "34",
@@ -1544,7 +1973,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Aflibercept sequesters VEGF through a hybrid receptor surface, limiting the signal for vascular growth and leakage.",
+      "阿柏西普通过嵌合受体表面捕获 VEGF，减少促进血管生长和渗漏的信号。"
+    ],
+    "limit": [
+      "The receptor domains come from different proteins. Their separate experimental structures leave the angle across the engineered junction undetermined.",
+      "两个受体结构域来自不同蛋白，各自的实验结构无法确定人工拼接处的夹角。"
+    ],
+    "check": [
+      "The two identical 430-residue chains are continuous and joined at Cys211 and Cys214. This supports the dimeric scaffold, while the geometry around a bound VEGF dimer remains to be tested.",
+      "两条相同的 430 残基多肽链均连续，在 Cys211 和 Cys214 处形成链间连接，支持二聚骨架。两个受体臂如何围合 VEGF 二聚体仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1007/s11912-013-0368-7"
   },
   {
     "id": "35",
@@ -1586,7 +2028,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Luspatercept traps selected TGF-β family ligands and promotes late-stage red blood cell maturation in some anemias.",
+      "罗特西普捕获部分 TGF-β 家族配体，在某些贫血中促进红细胞晚期成熟。"
+    ],
+    "limit": [
+      "The activin complex in 1S4Y provides a receptor reference. The engineered ActRIIB sequence and Fc tether alter the constraints on how a ligand can bind.",
+      "1S4Y 提供了激活素与受体的复合物参照。经过改造的 ActRIIB 序列和 Fc 连接方式会改变配体结合时的几何约束。"
+    ],
+    "check": [
+      "Disulfides at Cys114 and Cys117 hold the two receptor–Fc chains together in one modeled arrangement. Ligand selectivity requires binding data.",
+      "Cys114 和 Cys117 处的链间二硫键将两条受体–Fc 链连在一起。游离二聚体展示了一种姿态下的伸展范围，配体选择性需由结合实验判断。"
+    ],
+    "ref": "https://doi.org/10.1111/jcmm.15243"
   },
   {
     "id": "36",
@@ -1626,7 +2081,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "A single ubiquitin can accept branches at Lys48 and Lys63, creating a recognition surface for proteins that bind or remove branched chains.",
+      "同一泛素可在 Lys48 和 Lys63 接上两条分支，形成供分支识别蛋白或去分支酶结合的表面。"
+    ],
+    "limit": [
+      "The current AlphaFold 3 input format cannot require these two isopeptide bonds while retaining all three ubiquitins as separate polymers.",
+      "在保留三个泛素各自聚合物身份的前提下，当前 AlphaFold 3 输入格式无法强制指定这两条异肽键。"
+    ],
+    "check": [
+      "In 7NBB the Gly76 carbonyls of chains C and E connect to Lys48 and Lys63 on chain A at 1.327 and 1.321 Å. The two links establish the branch pattern in this bound state.",
+      "7NBB 中，C、E 链的 Gly76 羰基碳分别与 A 链 Lys48、Lys63 的侧链氮相连，键长为 1.327 和 1.321 Å。这两条连接确定了该结合态的分支拓扑。"
+    ],
+    "ref": "https://doi.org/10.1038/s41594-024-01354-y"
   },
   {
     "id": "37",
@@ -1677,7 +2145,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Benenodin-1 is a lasso peptide whose tail can slide through its ring between two experimentally observed positions.",
+      "Benenodin-1 是一种套索肽，其尾部可以在环内滑动，实验观察到两种穿环位置。"
+    ],
+    "limit": [
+      "Both states share the Gly1–Asp8 ring closure. Specifying that covalent bond leaves the position of the tail inside the ring ambiguous.",
+      "两个状态都由 Gly1 与 Asp8 闭环。即使指定这条共价键，仍无法确定尾部的哪一段位于环内。"
+    ],
+    "check": [
+      "In the first NMR models, the tail Cα nearest the centroid of the eight ring Cα atoms shifts from Gln15 in 5TJ1 to Ala16 in 6B5W. Each archive contains 20 conformers, so this comparison describes two snapshots.",
+      "在两套 NMR 的首个构象中，距环上八个 Cα 质心最近的尾部 Cα 分别属于 5TJ1 的 Gln15 和 6B5W 的 Ala16。两套归档各含 20 个构象，此处只比较了其中两个。"
+    ],
+    "ref": "https://doi.org/10.1021/jacs.7b04830"
   },
   {
     "id": "38",
@@ -1727,7 +2208,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Transferrin receptor 1 binds a bicyclic peptide used in studies of targeted oligonucleotide delivery. Here a fluorescent label illustrates a possible attachment site.",
+      "结合转铁蛋白受体 1 的双环肽已用于靶向递送寡核苷酸的研究。这里用荧光标记展示一种可能的连接位置。"
+    ],
+    "limit": [
+      "The parent complex in 9GH7 constrains the peptide’s two loops. The added fluorescent arm can adopt many poses near the receptor surface.",
+      "9GH7 中的母体复合物限定了两个肽环的形状。新增荧光臂在受体表面附近仍有多种可选姿态。"
+    ],
+    "check": [
+      "The three scaffold bonds to Cys2, Cys10 and Cys14 measure 1.811–1.818 Å, consistent with thioethers. The effect of the fluorescent arm on binding is unknown.",
+      "支架与 Cys2、Cys10、Cys14 的三条连接长 1.811–1.818 Å，符合硫醚键的尺度。荧光臂是否影响结合仍需测定。"
+    ],
+    "ref": "https://doi.org/10.1093/nar/gkaf270"
   },
   {
     "id": "39",
@@ -1767,7 +2261,20 @@ const molecularCases = [
           "实验坐标局部修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Secretory IgM protects mucosal surfaces. Its pentameric core supports multiple antigen-binding arms and associates with a secretory component.",
+      "分泌型 IgM 参与黏膜防御。其五聚体核心支撑多个抗原结合臂，并与分泌组分结合。"
+    ],
+    "limit": [
+      "The J chain and secretory component break the symmetry of the core. Flexible Fab arms add uncertainty to how many sites can reach an antigen array at once.",
+      "J 链和分泌组分使核心呈现不对称性。Fab 臂具有柔性，因此很难仅凭核心判断有多少位点可以同时接触抗原阵列。"
+    ],
+    "check": [
+      "The 7K0C coordinates show ten heavy-chain fragments arranged around a single J chain. Seven gaps remain in the protein coordinates, and the number of occupied antigen sites is undetermined.",
+      "7K0C 坐标显示十段重链围绕一条 J 链排列。蛋白坐标中仍有七处缺口，实际占用的抗原位点数尚无法确定。"
+    ],
+    "ref": "https://doi.org/10.1016/j.str.2021.01.002"
   },
   {
     "id": "40",
@@ -1808,7 +2315,20 @@ const molecularCases = [
           "混合体系几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "IgG molecules bound on a cell surface can form an Fc ring that recruits C1q to initiate classical complement activation.",
+      "细胞表面的 IgG 可以通过 Fc 形成环状排列，招募 C1q，启动经典补体途径。"
+    ],
+    "limit": [
+      "A local C1q–Fc interface leaves the relative angles of six heads uncertain. The collagen-like stalks and surface-bound IgG arms would constrain those angles.",
+      "局部 C1q–Fc 结合界面无法确定六个头部的相对夹角。胶原样柄部和固定在细胞表面的 IgG 臂都会限制这些角度。"
+    ],
+    "check": [
+      "All six modeled heads make local contacts with their assigned Fc dimers, with heavy atoms within 4 Å. Whether the complete C1 complex can adopt this arrangement remains open.",
+      "六个建模头部与各自对应的 Fc 二聚体之间均存在 4 Å 以内的重原子接触，说明局部可接触。完整 C1 复合物能否采用这一排布仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1126/science.aao4988"
   },
   {
     "id": "41",
@@ -1848,7 +2368,20 @@ const molecularCases = [
           "实验坐标局部修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Human heavy-chain ferritin stores iron in a protein cage and can bind transferrin receptor 1 at the cell surface.",
+      "人重链铁蛋白在蛋白笼中储存铁，并可在细胞表面结合转铁蛋白受体 1。"
+    ],
+    "limit": [
+      "The much larger receptor spans neighboring subunits of the 24-mer. Cage symmetry alone cannot specify receptor occupancy.",
+      "蛋白笼由 24 个相同亚基组成，体积更大的受体会横跨相邻亚基。仅凭笼体对称性无法推断受体占用情况。"
+    ],
+    "check": [
+      "In the B/Q receptor dimer of 6GSR, chain B comes within 4 Å of ferritin chains M and N, supporting an interface shared by adjacent subunits. Saturation remains undetermined.",
+      "6GSR 受体二聚体的 B、Q 两链中，B 链与铁蛋白 M、N 两链均有 4 Å 以内的接触，支持相邻亚基共同形成结合面。饱和占用量仍待测定。"
+    ],
+    "ref": "https://doi.org/10.1038/s41467-019-09098-w"
   },
   {
     "id": "42",
@@ -1916,7 +2449,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "The experimental AAV2 capsid entry 1LP3 is an example of a large assembly in the Protein Data Bank.",
+      "AAV2 衣壳实验结构 1LP3 是蛋白质结构数据库中大型装配体的一个例子。"
+    ],
+    "limit": [
+      "The atom count exceeds the five-digit serial field of the legacy PDB format. Viewing one file fragment hides most of the deposited structure.",
+      "该条目的原子数超出传统 PDB 五位原子编号的容量。单独查看一个分片只能看到部分归档结构。"
+    ],
+    "check": [
+      "The complete view covers all 60 subunits listed in biological assembly 1. The display is limited to the capsid regions resolved in that entry.",
+      "完整视图覆盖生物装配 1 列出的全部 60 个亚基，显示范围限于该条目中已解析的衣壳区域。"
+    ],
+    "ref": "https://doi.org/10.1073/pnas.162250899"
   },
   {
     "id": "43",
@@ -1977,7 +2523,20 @@ const molecularCases = [
           "实验坐标局部修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Ubiquitin attached to histone H2B changes the surface that chromatin-binding proteins encounter. An array also brings neighboring nucleosomes into view.",
+      "组蛋白 H2B 连接泛素后，会改变染色质结合蛋白接触到的表面。核小体阵列还可显示相邻核小体的位置。"
+    ],
+    "limit": [
+      "The single nucleosome in 6JMA gives a local reference. AlphaFold 3 cannot directly require the isopeptide bond with both proteins kept as polymer chains, and the array may restrict ubiquitin orientation.",
+      "6JMA 中的单个核小体提供了局部参照。将两种蛋白都保留为聚合物链时，AlphaFold 3 无法直接指定这条异肽键，阵列中的相邻核小体还会限制泛素朝向。"
+    ],
+    "check": [
+      "The distance from chain K Lys117 NZ to chain z Gly76 C is 1.348 Å after removal of the terminal OXT. This supports an amide junction, while the orientation of ubiquitin remains a modeling choice.",
+      "移除末端 OXT 后，K 链 Lys117 的 NZ 与小写 z 链 Gly76 的羰基碳相距 1.348 Å，符合酰胺键的尺度。泛素的整体朝向仍是建模假设。"
+    ],
+    "ref": "https://doi.org/10.1101/gad.323790.118"
   },
   {
     "id": "44",
@@ -2027,7 +2586,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Crosslinks between neighboring collagen triple helices contribute to the mechanical properties of fibrils. The axial offset determines which sites can approach each other.",
+      "相邻胶原三螺旋之间的交联影响原纤维的力学性质。沿轴向的错位决定哪些位点可以靠近。"
+    ],
+    "limit": [
+      "The low-resolution 3HR2 trace leaves lysine side-chain orientations and crosslink chemistry unresolved. A backbone distance can test only an initial geometric condition.",
+      "低分辨率的 3HR2 骨架未给出赖氨酸侧链朝向与交联化学。骨架距离只能检验初步的空间条件。"
+    ],
+    "check": [
+      "The modeled Cα separation between Lys9 on chain C and Lys942 on E is 12.02 Å. A sample-specific crosslink assignment and its permitted span would be needed to judge this pairing.",
+      "模型中 C 链 Lys9 与 E 链 Lys942 的 Cα 距离为 12.02 Å。判断该配对是否成立，还需样品中实际交联位点及相应交联化学允许的跨度。"
+    ],
+    "ref": "https://doi.org/10.1073/pnas.0502718103"
   },
   {
     "id": "45",
@@ -2078,7 +2650,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "The degrader MZ1 recruits BRD4 to the VHL ubiquitin ligase. Productive protein degradation also depends on how the target approaches the ubiquitin donor.",
+      "降解剂 MZ1 将 BRD4 招募到 VHL 泛素连接酶附近。蛋白能否有效降解，还与靶蛋白如何接近泛素供体有关。"
+    ],
+    "limit": [
+      "5T35 resolves the recognition complex. The relative motion of the cullin scaffold and the position of a ubiquitin-loaded E2 introduce additional degrees of freedom.",
+      "5T35 解析了识别复合物。Cullin 骨架的相对运动和携带泛素的 E2 所处的位置又引入了额外自由度。"
+    ],
+    "check": [
+      "MZ1 lies within 4 Å of both BRD4 and VHL, and CUL2 contacts Elongin C and RBX1, supporting continuity of the extended assembly. Productive ubiquitin transfer requires additional evidence.",
+      "扩展模型中，MZ1 与 BRD4 和 VHL 均存在 4 Å 以内的接触，CUL2 同时接触 Elongin C 和 RBX1，支持各模块在空间上衔接。能否发生泛素转移还需其他证据。"
+    ],
+    "ref": "https://doi.org/10.1038/nchembio.2329"
   },
   {
     "id": "46",
@@ -2140,7 +2725,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Abraxane is a nanoparticle formulation that carries the anticancer drug paclitaxel with albumin. Its size describes a population of particles.",
+      "Abraxane 是一种由白蛋白携带抗癌药物紫杉醇的纳米制剂。标示的粒径反映的是颗粒群体的特征。"
+    ],
+    "limit": [
+      "Many arrangements of protein and amorphous drug can have the same diameter. The structures of isolated albumin and paclitaxel leave the internal distribution ambiguous.",
+      "蛋白与无定形药物的多种排布都能产生相同粒径。单独的白蛋白和紫杉醇结构无法确定颗粒内部的分布。"
+    ],
+    "check": [
+      "The points span about 129.9 nm along each axis, as expected from the size restraint. The locations of drug-rich regions remain illustrative.",
+      "受粒径约束，采样点沿三个方向的跨度均约 129.9 nm，符合设定尺度。药物富集区的位置仅供示意。"
+    ],
+    "ref": "https://doi.org/10.1371/journal.pone.0131429"
   },
   {
     "id": "47",
@@ -2338,7 +2936,20 @@ const molecularCases = [
           "实验坐标局部修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Ciliary doublet microtubules form a scaffold for movement. Proteins bound along the tubulin lattice follow several different repeat patterns.",
+      "纤毛双联微管为纤毛运动提供支架。沿微管蛋白晶格分布的附属蛋白有多种不同的重复周期。"
+    ],
+    "limit": [
+      "Copying a single tubulin unit would erase the distinct positions of accessory proteins. Legacy PDB fields also limit chain identifiers in a large repeat.",
+      "直接复制一个微管蛋白单元会丢失附属蛋白各自的位置差异。传统 PDB 的链标识字段也难以容纳这样的大型重复单元。"
+    ],
+    "check": [
+      "The partition map preserves 961 distinct source chain identifiers, including nonpolymer entries, and the atom totals match the complete 6U42 repeat. The local edits still require validation against the density map.",
+      "分片映射保留了 961 个不同的原始链标识，其中包括非聚合物条目，分片原子数之和也与完整的 6U42 重复单元一致。局部修整结果仍需对照密度图验证。"
+    ],
+    "ref": "https://doi.org/10.1016/j.cell.2019.09.030"
   },
   {
     "id": "48",
@@ -2457,7 +3068,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Ex3 links EGFR and CD3. Its two variable-domain orders provide an experimental comparison of how domain order changes antigen spacing.",
+      "Ex3 同时结合 EGFR 和 CD3。两种可变域排列的实验结构可用于比较结构域顺序与抗原间距的关系。"
+    ],
+    "limit": [
+      "A single structure misses the differences between conformational states. Different amounts of resolved antigen can also shift a calculated centroid.",
+      "单个结构无法反映不同构象状态的差异。各条目中抗原的可见范围不同，也会使计算出的几何中心发生偏移。"
+    ],
+    "check": [
+      "Using 508 shared EGFR and 168 shared CD3 Cα sites, LH exceeds HL in antigen centroid distance by 14.96, 13.15 and 8.50 Å in the closed, middle and open pairs. Membrane spacing remains unknown.",
+      "取共同可见的 508 个 EGFR 和 168 个 CD3 的 Cα 位点，闭合、中间、开放三组中 LH 型抗原中心距分别比 HL 型大 14.96、13.15 和 8.50 Å。这项几何比较只涉及抗原，膜间距仍未知。"
+    ],
+    "ref": "https://doi.org/10.1016/j.celrep.2025.115965"
   },
   {
     "id": "49",
@@ -2499,7 +3123,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Tarlatamab recruits T cells to DLL3-expressing small-cell lung cancer cells. A single-chain Fc module extends its time in circulation.",
+      "Tarlatamab 招募 T 细胞接近表达 DLL3 的小细胞肺癌细胞。单链 Fc 模块有助于延长药物在体内的循环时间。"
+    ],
+    "limit": [
+      "The Fc module takes up space near the two binding modules. Its orientation relative to the two cell surfaces depends on the linkers and the DLL3 and CD3 epitopes.",
+      "Fc 模块在两个结合模块附近占据一定空间。它相对两侧细胞膜的朝向取决于连接肽及 DLL3 和 CD3 的表位位置。"
+    ],
+    "check": [
+      "Disulfides join Cys506 to Cys761 and Cys509 to Cys764 within the same chain, bringing the two Fc segments together. Whether this pose leaves room for both cell surfaces is untested.",
+      "同一条链内，Cys506 与 Cys761、Cys509 与 Cys764 分别形成二硫键，使两段 Fc 靠在一起。该姿态能否容纳两侧细胞膜仍待检验。"
+    ],
+    "ref": "https://doi.org/10.1200/jco.22.02823"
   },
   {
     "id": "50",
@@ -2540,7 +3177,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Tebentafusp recruits T cells through CD3 while recognizing a gp100 peptide presented by HLA-A*02:01 on melanoma cells.",
+      "Tebentafusp 识别黑色素瘤细胞表面由 HLA-A*02:01 呈递的 gp100 肽，并通过 CD3 招募 T 细胞。"
+    ],
+    "limit": [
+      "The peptide and its presenting HLA jointly define the TCR binding surface. A TCR fold borrowed from another complex leaves peptide-specific contacts and the approach to CD3 uncertain.",
+      "抗原肽与呈递它的 HLA 共同构成 TCR 识别面。来自其他复合物的 TCR 折叠参照无法确定肽特异性接触或接近 CD3 的方向。"
+    ],
+    "check": [
+      "A 2.033 Å disulfide between Cys157 and Cys427 supports pairing of the 195-residue α chain and the 500-residue fusion chain. The gp100–HLA docking pose remains unresolved here.",
+      "195 残基的 α 链与 500 残基的融合链通过 Cys157 和 Cys427 相连，硫原子间距 2.033 Å，符合链间配对的预期。模型尚未确定 gp100–HLA 的结合姿态。"
+    ],
+    "ref": "https://doi.org/10.1158/1078-0432.ccr-20-1247"
   },
   {
     "id": "51",
@@ -2581,7 +3231,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Amivantamab targets the receptor tyrosine kinases EGFR and MET, two signaling pathways implicated in lung cancer.",
+      "埃万妥单抗靶向 EGFR 和 MET 两种受体酪氨酸激酶，二者参与肺癌相关的信号传导。"
+    ],
+    "limit": [
+      "The MET–Fab complex in 6WVZ constrains one arm. Simultaneous binding on a cell depends on the height and tilt of both receptors and their separation along the membrane.",
+      "6WVZ 的 MET–Fab 复合物为其中一臂提供参照。能否在同一细胞表面同时结合，取决于两个受体的高度、倾角和沿膜面的间距。"
+    ],
+    "check": [
+      "Each heavy chain has a disulfide to its partner light chain. The N-terminal heavy-chain Cα atoms are 134.1 Å apart in this pose, a measure of arm spread that varies with the hinge.",
+      "两条重链各有一条二硫键连接对应轻链。这一姿态下，两重链首个残基的 Cα 相距 134.1 Å，反映了双臂的张开程度，铰链转动会改变这个距离。"
+    ],
+    "ref": "https://doi.org/10.1016/j.jbc.2021.100641"
   },
   {
     "id": "52",
@@ -2622,7 +3285,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Faricimab inhibits VEGF-A and angiopoietin-2 in retinal vascular disease. Each arm recognizes a different soluble ligand.",
+      "法瑞西单抗用于视网膜血管疾病，两个结合臂分别识别可溶性配体 VEGF-A 和血管生成素 2。"
+    ],
+    "limit": [
+      "The exchanged antibody domains complicate chain assignment. The oligomeric states of both ligands also affect the space available to the hinge.",
+      "抗体结构域发生交换，增加了链配对判断的难度。两种配体的寡聚状态还会影响铰链可活动的空间。"
+    ],
+    "check": [
+      "The disulfide linking residue 360 on H to 365 on K and the two heavy–light links support chain pairing. The swapped region and dual-ligand poses need independent structural evidence.",
+      "H 链第 360 位与 K 链第 365 位的二硫键，以及两条重轻链间连接，支持模型中的链配对。交换区及双配体结合姿态仍需独立结构证据。"
+    ],
+    "ref": "https://doi.org/10.1016/j.ophtha.2019.03.023"
   },
   {
     "id": "53",
@@ -2662,7 +3338,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Ozoralizumab places an albumin-binding domain between two TNF-binding domains, combining TNF neutralization with prolonged circulation.",
+      "Ozoralizumab 在两个 TNF 结合域之间插入一个白蛋白结合域，兼顾 TNF 中和与体内循环时间。"
+    ],
+    "limit": [
+      "The separate interfaces in 8Z8M and 8Z8V leave the angle of albumin relative to the TNF trimer uncertain. The two flexible linkers can permit several relative poses.",
+      "8Z8M 和 8Z8V 分别给出局部界面，无法确定白蛋白相对 TNF 三聚体的角度。两段柔性接头允许多种相对姿态。"
+    ],
+    "check": [
+      "Cryo-EM entry 21TV shows both end domains bound to one TNF trimer while the central domain binds albumin. Chain A has coordinate gaps after residues 113 and 239, leaving both linker paths incomplete.",
+      "冷冻电镜结构 21TV 显示，两端结构域同时结合一个 TNF 三聚体，中间域结合白蛋白。A 链在第 113 和 239 位之后各有一处坐标缺口，两段连接肽的路径仍不完整。"
+    ],
+    "ref": "https://doi.org/10.1016/j.bbrc.2026.153572"
   },
   {
     "id": "54",
@@ -2703,7 +3392,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Caplacizumab blocks platelet binding to the A1 domain of von Willebrand factor in acquired thrombotic thrombocytopenic purpura.",
+      "Caplacizumab用于获得性血栓性血小板减少性紫癜，通过结合血管性血友病因子 A1 域阻断血小板黏附。"
+    ],
+    "limit": [
+      "7EOW captures a single binding module with one A1 domain. Simultaneous binding by both modules depends on how adjacent A1 domains sit in the multimer.",
+      "7EOW 捕获了单个结合模块与一个 A1 域的复合物。两个模块能否同时结合，取决于多聚体中相邻 A1 域的相对位置。"
+    ],
+    "check": [
+      "Both 128-residue modules have identical sequences, with four continuous peptide bonds of 1.339–1.344 Å across the three-alanine linker. The distance between occupied A1 sites remains unknown.",
+      "两个 128 残基模块的序列完全相同，跨越三丙氨酸接头的四条肽键长 1.339–1.344 Å，支持肽链连续性。实际被占用的两个 A1 位点之间的距离仍未知。"
+    ],
+    "ref": "https://doi.org/10.1016/j.bbrc.2021.06.030"
   },
   {
     "id": "55",
@@ -2745,7 +3447,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Rilonacept traps IL-1 using binding domains from the signaling receptor and its accessory protein.",
+      "Rilonacept 利用 IL-1 受体及其辅助蛋白的结合域捕获 IL-1。"
+    ],
+    "limit": [
+      "In 4DEP these domains approach the cytokine on separate chains. Joining them in tandem changes which orientations the linker can reach.",
+      "在 4DEP 中，两个受体域分属不同链，从两侧接触细胞因子。串联后，连接肽的长度和走向会限制两个域的相对取向。"
+    ],
+    "check": [
+      "Interchain disulfides at Cys659 and Cys662 span 2.032 and 2.030 Å, supporting the modeled dimer. Whether both domains can clasp one IL-1 molecule remains open.",
+      "模型中 Cys659 和 Cys662 形成的两条链间二硫键分别长 2.032 和 2.030 Å，支持二聚体的连接方式。两个域能否同时包夹一个 IL-1 分子仍待验证。"
+    ],
+    "ref": "https://doi.org/10.1038/nsmb.2260"
   },
   {
     "id": "56",
@@ -2787,7 +3502,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Abatacept binds CD80 and CD86 to reduce the costimulatory signal that activates T cells.",
+      "阿巴西普结合 CD80 和 CD86，减弱激活 T 细胞所需的共刺激信号。"
+    ],
+    "limit": [
+      "A CTLA-4 binding interface gives a local orientation. Simultaneous engagement by two arms also depends on the hinge and ligand spacing on the cell surface.",
+      "CTLA-4 的结合界面只能限定局部朝向。两臂能否同时结合，还取决于铰链构象和细胞表面配体的间距。"
+    ],
+    "check": [
+      "The model draws on the CTLA-4–CD80 interface in 1I8L and the Fc structure in 1E4K. A 2.032 Å Cys121 bridge joins the two chains, leaving the spacing of membrane-bound partners unresolved.",
+      "模型参考了 1I8L 的 CTLA-4–CD80 界面和 1E4K 的 Fc 结构。两条链由长 2.032 Å 的 Cys121 二硫键相连，膜上两个配体的间距仍是未知量。"
+    ],
+    "ref": "https://doi.org/10.1038/35069118"
   },
   {
     "id": "57",
@@ -2829,7 +3557,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Asfotase alfa replaces deficient alkaline phosphatase in hypophosphatasia. An acidic peptide helps direct the enzyme to bone mineral.",
+      "Asfotase alfa 用于低磷酸酯酶症的酶替代治疗，酸性肽帮助酶定位到骨矿物表面。"
+    ],
+    "limit": [
+      "The enzyme structure alone leaves the flexible tail’s adsorption geometry and the exposure of the active site at the mineral surface undetermined.",
+      "仅凭酶结构，难以判断柔性尾部如何吸附于矿物表面，以及吸附后活性位点是否仍朝向溶液。"
+    ],
+    "check": [
+      "The catalytic domain follows 7YIV and residues 717–726 form the expected ten-Asp tail. The mineral surface is absent, so the pose cannot establish adsorption strength.",
+      "催化域以 7YIV 为参照，第 717–726 位连续十个 Asp 与骨靶向尾部的设计吻合。模型未加入矿物表面，无法据此判断吸附强度。"
+    ],
+    "ref": "https://doi.org/10.1358/dot.2016.52.5.2482878"
   },
   {
     "id": "58",
@@ -2881,7 +3622,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Vutrisiran uses GalNAc recognition by hepatocytes to deliver an siRNA that lowers transthyretin production.",
+      "Vutrisiran 通过肝细胞对 GalNAc 的识别递送 siRNA，减少转甲状腺素蛋白（TTR）的合成。"
+    ],
+    "limit": [
+      "A sugar-binding site constrains one branch. Simultaneous binding by three branches would require the spacing and orientations of multiple receptor domains.",
+      "单个糖结合口袋只能约束一个分支的位置。判断三个分支能否同时结合，还需要多个受体域的间距与朝向。"
+    ],
+    "check": [
+      "The terminal O3′ on sense residue 21 lies 1.596 Å from P2 of the L96 cluster. This supports the attachment geometry, while the 9G76 alignment tests only one sugar contact.",
+      "正义链第 21 位的 O3′ 与 L96 糖簇的 P2 相距 1.596 Å，支持末端连接的局部几何。与 9G76 叠合仅检验了一个糖头的接触位置。"
+    ],
+    "ref": "https://doi.org/10.1080/13506129.2022.2091985"
   },
   {
     "id": "59",
@@ -2922,7 +3676,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Nedosiran targets hepatic LDHA to reduce oxalate production in primary hyperoxaluria type 1.",
+      "Nedosiran 靶向肝脏 LDHA，用于减少 1 型原发性高草酸尿症患者的草酸生成。"
+    ],
+    "limit": [
+      "Four sugar-bearing nucleosides sit in a flexible loop. A two-strand sequence alone leaves the loop geometry and distances between the sugars open.",
+      "四个带糖核苷位于柔性环区，仅凭双链序列很难确定环的形状和糖头间距。"
+    ],
+    "check": [
+      "The file contains 57 phosphorus and six sulfur atoms, matching the label counts. Four links at sense positions 27–30 establish placement along the strand, while receptor occupancy remains unknown.",
+      "文件中的 57 个磷原子和 6 个硫原子与说明书计数一致。四条连接定位于正义链第 27–30 位，实际能同时结合几个受体仍未知。"
+    ],
+    "ref": "https://doi.org/10.1007/s40265-023-01976-4"
   },
   {
     "id": "60",
@@ -2974,7 +3741,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Givosiran suppresses hepatic ALAS1 to reduce heme precursor accumulation in acute hepatic porphyria.",
+      "Givosiran 抑制肝脏 ALAS1 表达，减少急性肝卟啉症患者体内血红素前体的积累。"
+    ],
+    "limit": [
+      "The sequence uses shorthand for 2′-fluoro and 2′-O-methyl sugars. The L96 symbol also represents a branched chemical group with its own attachment atom.",
+      "序列中的缩写分别代表 2′-氟和 2′-O-甲基修饰。L96 还代表一个有特定连接原子的支化基团，需要展开其化学结构。"
+    ],
+    "check": [
+      "The free duplex contains 16 fluorines and six sulfurs, consistent with its modification map. The S21 O3′–L96 P2 distance is 1.596 Å, supporting the local junction but leaving the branch ensemble unresolved.",
+      "游离双链含 16 个氟和 6 个硫，与逐位修饰表相符。S 链第 21 位 O3′ 与 L96 的 P2 相距 1.596 Å，连接处几何合理，分支的构象分布仍待确定。"
+    ],
+    "ref": "https://doi.org/10.2147/dddt.s281631"
   },
   {
     "id": "61",
@@ -3015,7 +3795,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Patisiran delivers TTR-directed siRNA to the liver in a lipid nanoparticle.",
+      "Patisiran 通过脂质纳米颗粒将靶向 TTR 的 siRNA 递送至肝脏。"
+    ],
+    "limit": [
+      "Particle size and lipid fractions permit many internal RNA arrangements. Predicting one duplex leaves the packaging problem open.",
+      "相同的粒径和脂质配比可以容纳多种 RNA 排列方式。即使确定了双链构象，仍需单独研究颗粒内部的包载方式。"
+    ],
+    "check": [
+      "Each strand ends in two deoxythymidines. Together the two 21-mers contain the expected 40 backbone phosphorus atoms, supporting the free cargo model. RNA–lipid contacts remain unknown.",
+      "两条链均以两个脱氧胸苷结尾，两条 21 聚体共含预期的 40 个骨架磷原子，符合游离核酸载荷的组成。RNA 与脂质的接触仍未知。"
+    ],
+    "ref": "https://doi.org/10.1016/j.dmpk.2021.100424"
   },
   {
     "id": "62",
@@ -3055,7 +3848,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Human Argonaute 2 uses a bound guide RNA to recognize complementary sites in a target transcript.",
+      "人 Argonaute 2（Ago2）借助装载的向导 RNA 识别靶转录本上的互补位点。"
+    ],
+    "limit": [
+      "After loading, the guide strand engages the target. Different experimental structures can capture different sequences and pairing states.",
+      "装载后，参与靶标识别的是保留在 Ago2 内的向导链。不同实验结构所用的靶序列和配对状态可能不同。"
+    ],
+    "check": [
+      "4W5O preserves 20 resolved guide nucleotides on B and ten target nucleotides on D. Their contacts provide a reference for local pairing, with limited coverage of the target transcript.",
+      "4W5O 中 B 链有 20 个可见的向导核苷，D 链有 10 个可见的靶核苷。两者的接触可用于核对局部配对方式，靶转录本其余区域缺少坐标。"
+    ],
+    "ref": "https://doi.org/10.1126/science.1258040"
   },
   {
     "id": "63",
@@ -3096,7 +3902,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Nusinersen binds SMN2 pre-mRNA to promote exon 7 inclusion in spinal muscular atrophy.",
+      "诺西那生钠结合 SMN2 前体 mRNA，促进外显子 7 保留，用于治疗脊髓性肌萎缩症。"
+    ],
+    "limit": [
+      "Each phosphorothioate introduces a phosphorus stereocenter. A sequence with 17 unspecified centers permits up to 131,072 stereochemical assignments.",
+      "每个硫代磷酸酯引入一个磷手性中心。17 个中心若均未指定构型，理论上可有 131,072 种构型组合。"
+    ],
+    "check": [
+      "The file contains 17 phosphorus and 17 sulfur atoms for 17 internucleotide links. That count supports full substitution, while the abundance of each stereoisomer requires measurements on the sample.",
+      "17 个核苷间连接对应 17 个磷和 17 个硫，符合全硫代修饰。每种立体异构体在样品中的比例仍需实测。"
+    ],
+    "ref": "https://doi.org/10.3389/fncel.2022.942976"
   },
   {
     "id": "64",
@@ -3137,7 +3956,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Eteplirsen promotes skipping of exon 51 in dystrophin pre-mRNA for patients with eligible Duchenne muscular dystrophy mutations.",
+      "Eteplirsen 促进肌营养不良蛋白前体 mRNA 跳过外显子 51，适用于携带相应突变的杜氏肌营养不良症患者。"
+    ],
+    "limit": [
+      "A standard RNA input would assign ribose and a charged phosphate backbone. The drug requires morpholine rings and neutral phosphorodiamidate linkages.",
+      "常规 RNA 输入会采用核糖和带电磷酸骨架，而该分子需要六元吗啉环及中性磷酰二胺连接。"
+    ],
+    "check": [
+      "Topology-guided refinement removed all 34 flagged nonbonded contacts below 2.2 Å. That improves the single-strand geometry, while the hybrid structure with the target RNA remains untested.",
+      "按化学拓扑优化后，34 对小于 2.2 Å 的异常非键接触均已消除。单链局部几何得到改善，与靶 RNA 杂交时的构象仍待验证。"
+    ],
+    "ref": "https://doi.org/10.2147/dddt.s97635"
   },
   {
     "id": "65",
@@ -3178,7 +4010,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Eplontersen targets TTR RNA with an antisense strand. Its central DNA segment supports RNase H cleavage of the paired RNA.",
+      "Eplontersen 通过反义链靶向 TTR RNA，中间的 DNA 区有助于 RNase H 切割与其配对的 RNA。"
+    ],
+    "limit": [
+      "The single strand can change shape on hybridization. Comparing GalNAc accessibility with vutrisiran also requires accounting for the different linker and attachment end.",
+      "单链在杂交后可改变形状。与 Vutrisiran 比较 GalNAc 的可及性时，还要考虑连接臂和偶联端不同。"
+    ],
+    "check": [
+      "The first nucleotide’s O5′ lies 1.595 Å from P2 on the ligand, consistent with the intended 5′ junction. This free-strand pose gives no measure of sugar exposure after hybridization.",
+      "第一个核苷的 O5′ 与配体 P2 相距 1.595 Å，符合预期的 5′ 连接方式。杂交后糖簇的暴露程度仍需另行评估。"
+    ],
+    "ref": "https://doi.org/10.1001/jama.2023.18688"
   },
   {
     "id": "66",
@@ -3219,7 +4064,20 @@ const molecularCases = [
           "核酸几何优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Avacincaptad pegol is a C5-binding RNA aptamer used for geographic atrophy secondary to age-related macular degeneration.",
+      "Avacincaptad pegol 是结合补体 C5 的 RNA 适配体，用于治疗年龄相关性黄斑变性继发的地图样萎缩。"
+    ],
+    "limit": [
+      "The folded RNA interface and the conformations of the flexible PEG arms require distinct constraints. The PEG mass alone gives little information about shielding of the C5 interface.",
+      "RNA 的结合构象和柔性 PEG 支链需要各自的约束。仅凭 PEG 分子量，很难判断它会遮挡多少 C5 结合界面。"
+    ],
+    "check": [
+      "The two arms contain 455 beads each. The geometry screen covers the 841 RNA heavy atoms only, so the rendering illustrates polymer reach while leaving PEG linkage chemistry and C5 contacts open.",
+      "两条 PEG 支链各有 455 个珠点，几何检查仅覆盖核酸的 841 个重原子。图中可观察支链延伸范围，PEG 连接化学和 C5 接触仍属未知。"
+    ],
+    "ref": "https://doi.org/10.1016/j.ophtha.2020.08.027"
   },
   {
     "id": "67",
@@ -3269,7 +4127,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "A minimal circular 7SK RNA construct in 7SLQ provides a reference for studying how RNA chain closure is represented.",
+      "7SLQ 中的最小环状 7SK RNA 构建体可用于研究如何表示 RNA 首尾闭合。"
+    ],
+    "limit": [
+      "Only 51 of 65 nucleotides are visible on chain R. The missing segment at positions 8–21 leaves multiple possible paths for the backbone.",
+      "R 链的 65 个核苷中只有 51 个可见。第 8–21 位缺少坐标，骨架可以通过多条路径跨过这段缺口。"
+    ],
+    "check": [
+      "The largest deviation from the prescribed trace step is 0.001 Å after refinement. This supports a continuous coarse path, with the terminal phosphodiester geometry still unspecified.",
+      "优化后，轨迹相邻点间距相对设定步长的最大偏差为 0.001 Å，说明粗粒路径连续。首尾磷酸二酯键的原子几何尚未定义。"
+    ],
+    "ref": "https://doi.org/10.1016/j.molcel.2022.03.001"
   },
   {
     "id": "68",
@@ -3309,7 +4180,20 @@ const molecularCases = [
           "连接或占位修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Cyclosporin A binds cyclophilin. The resulting complex inhibits calcineurin, a phosphatase involved in T-cell activation.",
+      "环孢素 A 与亲环素形成复合物，进而抑制参与 T 细胞激活的磷酸酶钙调神经磷酸酶。"
+    ],
+    "limit": [
+      "Keeping all 11 residue identities requires a head-to-tail bond within the peptide. AlphaFold 3 currently restricts manual specification of that bond in a polymer input.",
+      "保留 11 个残基的独立身份时，需要额外指定肽链首尾的连接。AlphaFold 3 目前限制在聚合物内部手工指定这种键。"
+    ],
+    "check": [
+      "In 1MF8 chain D, the D-Ala1 nitrogen and Ala11 carbonyl carbon are explicitly linked at 1.330 Å. This verifies ring closure in the bound state. Free-ring conformations may differ.",
+      "1MF8 的 D 链中，D-Ala1 的氮与 Ala11 的羰基碳有显式连接，键长 1.330 Å，符合结合态宏环闭合的几何要求。游离环肽可采用其他构象。"
+    ],
+    "ref": "https://doi.org/10.1073/pnas.212504399"
   },
   {
     "id": "69",
@@ -3349,7 +4233,20 @@ const molecularCases = [
           "连接或占位修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Etelcalcetide activates the calcium-sensing receptor (CaSR) to reduce parathyroid hormone secretion in patients on hemodialysis.",
+      "依特卡肽激活钙敏感受体（CaSR），减少血液透析患者的甲状旁腺激素分泌。"
+    ],
+    "limit": [
+      "The free drug carries an L-cysteine partner. In the receptor complex the disulfide partner changes, and requiring this cross-chain link is difficult when both chains retain polymer identity.",
+      "游离药物中的二硫键连接 L-半胱氨酸，受体结合后配对对象发生改变。保留两条聚合物链身份时，很难在输入中强制指定这条跨链键。"
+    ],
+    "check": [
+      "In both copies of 7M3G, CaSR Cys482 connects to peptide D-Cys2. The S–S distances of 2.037 and 2.033 Å support the bound topology. The exchange kinetics require separate measurements.",
+      "7M3G 的两份复合物中，CaSR 的 Cys482 都与肽上的 D-Cys2 相连。两处 S–S 距离为 2.037 和 2.033 Å，支持结合态的配对方式，交换速率仍需另测。"
+    ],
+    "ref": "https://doi.org/10.1038/s41586-021-03691-0"
   },
   {
     "id": "70",
@@ -3389,7 +4286,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Linaclotide is a 14-residue guanylate cyclase C agonist. Three disulfides constrain its shape.",
+      "利那洛肽是由 14 个残基组成的鸟苷酸环化酶 C 激动剂，三条二硫键限制了肽链构象。"
+    ],
+    "limit": [
+      "Six cysteines allow 15 complete pairing patterns. The drug requires pairs 1–6, 2–10 and 5–13, which the current AlphaFold 3 polymer input cannot explicitly impose.",
+      "6 个半胱氨酸有 15 种完全配对方式。药物要求 1–6、2–10 和 5–13 三组配对，当前 AlphaFold 3 的聚合物输入无法直接强制指定这些键。"
+    ],
+    "check": [
+      "The single-component model has three S–S distances of 2.052–2.063 Å, consistent with disulfide geometry. The SDF carries the pairing information, which distances alone cannot establish.",
+      "单组分模型的三条 S–S 键长在 2.052–2.063 Å 之间，符合二硫键的局部几何。具体配对由 SDF 化学图记录，仅凭键长无法判定。"
+    ],
+    "ref": "https://doi.org/10.1016/j.jpba.2024.116533"
   },
   {
     "id": "71",
@@ -3557,7 +4467,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Lanreotide is a cyclic somatostatin analogue that can self-assemble into hollow peptide nanotubes.",
+      "兰瑞肽是一种环状生长抑素类似物，可以自组装成中空的多肽纳米管。"
+    ],
+    "limit": [
+      "A single peptide pose leaves the tube’s helical repeat undetermined. The cryo-EM asymmetric unit contains eight peptide environments to account for.",
+      "单条肽的构象无法确定管壁的螺旋重复方式。冷冻电镜结构的不对称单元中有八种局部肽链环境，需要一并保留。"
+    ],
+    "check": [
+      "Each of the eight 7Q5A peptide copies recurs 100 times in the assembly. All 800 intrachain S–S distances fall between 2.033 and 2.041 Å. Tube lengths in a formulation can vary.",
+      "7Q5A 不对称单元中的八条肽各重复 100 次，800 条链内 S–S 键长均在 2.033–2.041 Å 之间。制剂中实际管长仍会变化。"
+    ],
+    "ref": "https://doi.org/10.1073/pnas.2120346119"
   },
   {
     "id": "72",
@@ -3637,7 +4560,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Glatiramer acetate is a mixture of four-amino-acid copolymers used to treat relapsing forms of multiple sclerosis.",
+      "醋酸格拉替雷是由四种氨基酸共聚形成的多肽混合物，用于治疗复发型多发性硬化。"
+    ],
+    "limit": [
+      "Average amino acid fractions leave both residue order and chain length undetermined. Every sequence submitted to a structure predictor fixes one such choice.",
+      "氨基酸平均摩尔分数无法确定残基顺序和链长。每向结构预测器输入一条序列，就已经选定了一种组成方式。"
+    ],
+    "check": [
+      "The five samples contain 117 Ala in 275 residues, or 42.5%, close to the target 42.7%. Individual chains contain zero to ten Tyr, illustrating how little the mean predicts about one chain.",
+      "五条样本链共 275 个残基，其中 117 个为 Ala，占 42.5%，接近目标的 42.7%。单链 Tyr 数却可从 0 到 10，显示总体均值难以预测单链组成。"
+    ],
+    "ref": "https://doi.org/10.1038/s41598-017-12416-1"
   },
   {
     "id": "73",
@@ -3690,7 +4626,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Enoxaparin is a low-molecular-weight heparin anticoagulant. Its chains vary in length, sulfation and end groups.",
+      "依诺肝素是低分子肝素类抗凝药，不同糖链的长度、硫酸化模式和端基均有差异。"
+    ],
+    "limit": [
+      "A molecular weight distribution leaves the positions of sulfate groups ambiguous. Those positions affect charge patterns and potential protein contacts.",
+      "分子量分布无法确定硫酸基的具体位置，而这些位置会影响电荷分布以及与蛋白质的接触。"
+    ],
+    "check": [
+      "The 12-sugar example has 18 sulfur atoms and the unsaturated terminal sugar UAP from 1BFC. It illustrates a highly sulfated chain. The neutral acid representation limits electrostatic interpretation.",
+      "十二糖示例含 18 个硫原子，末端为来自 1BFC 的不饱和糖醛酸 UAP，适合展示高硫酸化糖链。模型采用中性酸形式，限制了对静电作用的解读。"
+    ],
+    "ref": "https://doi.org/10.1080/14789450.2018.1480110"
   },
   {
     "id": "74",
@@ -3730,7 +4679,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Cisplatin can crosslink adjacent guanines on one DNA strand, altering local duplex geometry.",
+      "顺铂可在同一条 DNA 链的相邻鸟嘌呤之间形成交联，改变局部双螺旋几何。"
+    ],
+    "limit": [
+      "Specifying a platinum ion alone leaves its coordination partners open. The deposited metal coordination records also carry information beyond a simple atom-pair list.",
+      "只输入铂离子会留下配位对象未定的问题。实验结构中的金属配位记录还包含普通原子对清单无法表达的配位类型。"
+    ],
+    "check": [
+      "In 3LPV chain A, Pt binds the N7 atoms of DG6 and DG7 at 2.073 and 2.108 Å. Their N7–Pt–N7 angle of 90.9° is consistent with adjacent sites in square-planar Pt(II) coordination.",
+      "3LPV 的 A 链中，铂与 DG6、DG7 的 N7 距离分别为 2.073 和 2.108 Å。N7–Pt–N7 夹角为 90.9°，符合平面四方形 Pt(II) 配位中相邻位点的几何关系。"
+    ],
+    "ref": "https://doi.org/10.1016/j.jinorgbio.2010.04.005"
   },
   {
     "id": "75",
@@ -3770,7 +4732,20 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Sotorasib binds the switch-II pocket of KRAS G12C and forms a covalent adduct at the mutant cysteine.",
+      "索托拉西布结合 KRAS G12C 的 switch-II 口袋，并与突变产生的半胱氨酸形成共价加合物。"
+    ],
+    "limit": [
+      "AlphaFold 3 supports a named protein–ligand bond. The challenge here is to specify the reacted chemical component and identify the correct carbon atom.",
+      "AlphaFold 3 支持指定蛋白与配体之间的共价键。本例的难点在于采用反应后的化学组分，并准确指定参与反应的碳原子。"
+    ],
+    "check": [
+      "The 6OIM record connects Cys12 SG to MOV C25 at 1.805 Å, consistent with a C–S bond. This experimental reference tests atom naming and adduct geometry. Reaction rates need independent data.",
+      "6OIM 记录了 Cys12 的 SG 与 MOV 的 C25 之间的连接，距离 1.805 Å，符合 C–S 键长。该实验参照可核对原子命名和加合物几何，反应速率仍需独立测量。"
+    ],
+    "ref": "https://doi.org/10.1038/s41586-019-1694-1"
   },
   {
     "id": "76",
@@ -3810,7 +4785,20 @@ const molecularCases = [
           "实验坐标局部修订"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Lenalidomide acts as a molecular glue that recruits casein kinase 1α (CK1α) to cereblon (CRBN) for degradation.",
+      "来那度胺作为分子胶，将酪蛋白激酶 1α（CK1α）招募至 CRBN，促进其降解。"
+    ],
+    "limit": [
+      "A ligand pose inside CRBN accounts for one side of the interface. The recruitment question also requires a compatible CK1α surface at the exposed face of the ligand.",
+      "配体在 CRBN 口袋内的姿势只描述了界面的一侧。要解释招募过程，还需在配体暴露面找到与之匹配的 CK1α 表面。"
+    ],
+    "check": [
+      "In each of the two 5FQD copies, ten CRBN and six CK1α residues have a heavy atom within 4 Å of lenalidomide. This supports contact with both proteins. Degradation efficiency remains a functional question.",
+      "5FQD 两份复合物中，各有 10 个 CRBN 残基和 6 个 CK1α 残基的重原子距来那度胺不超过 4 Å，支持配体同时接触两种蛋白。降解效率仍需功能实验验证。"
+    ],
+    "ref": "https://doi.org/10.1038/nature16979"
   },
   {
     "id": "77",
@@ -3861,7 +4849,20 @@ const molecularCases = [
           "MMFF94s"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Doxil encapsulates doxorubicin in a PEG-coated liposome. The carrier and the internal drug phase occupy different length scales.",
+      "Doxil 将多柔比星包封在 PEG 修饰的脂质体内，载体和腔内药物相需要在不同尺度下观察。"
+    ],
+    "limit": [
+      "The drug’s molecular graph leaves the bilayer thickness, PEG coverage and shape of the internal drug phase undetermined.",
+      "单个药物分子的化学图无法确定脂质双层厚度、PEG 覆盖程度及腔内药物相的形状。"
+    ],
+    "check": [
+      "The two membrane surfaces have radii of about 40 and 36 nm, leaving a 4 nm shell. The internal rod resembles features in cryo-TEM of Doxil-like liposomes. The sample points give no drug loading measurement.",
+      "两层膜表面的半径约为 40 和 36 nm，对应约 4 nm 的膜厚。腔内棒状结构与类似 Doxil 脂质体的冷冻透射电镜观察相符，采样点数无法换算成实际载药量。"
+    ],
+    "ref": "https://doi.org/10.3390/pharmaceutics13010123"
   },
   {
     "id": "78",
@@ -3901,7 +4902,20 @@ const molecularCases = [
           "粗粒优化"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Ferumoxytol delivers iron intravenously using a carbohydrate-coated iron oxide nanoparticle.",
+      "Ferumoxytol 通过静脉给药补充铁，颗粒由氧化铁核心和多糖包覆层构成。"
+    ],
+    "limit": [
+      "An ion list leaves the crystal lattice, nonstoichiometric composition and hydration of the flexible shell unspecified. These properties affect particle size.",
+      "离子清单难以描述氧化铁的晶格、非化学计量组成和柔性外壳的水合状态，这些因素都会影响粒径。"
+    ],
+    "check": [
+      "The selected 23 nm outer diameter lies within the reported 17–31 nm colloidal range. This checks the illustrative scale. Iron content and crystal phase require materials characterization.",
+      "示例选取的 23 nm 外径落在文献所报 17–31 nm 胶体粒径范围内，支持图示的尺度选择。铁含量和晶相仍需材料表征。"
+    ],
+    "ref": "https://doi.org/10.7150/thno.67375"
   },
   {
     "id": "79",
@@ -3942,7 +4956,20 @@ const molecularCases = [
           "Amber ff14SB"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Cilta-cel is a CAR T-cell therapy for multiple myeloma. Its receptor uses tandem single-domain antibodies to recognize BCMA.",
+      "西达基奥仑赛是治疗多发性骨髓瘤的 CAR-T 细胞疗法，受体通过串联的两个单域抗体识别 BCMA。"
+    ],
+    "limit": [
+      "A receptor sequence leaves membrane tilt, receptor clustering and antigen spacing undetermined. These variables affect whether both domains can engage at once.",
+      "受体序列无法确定膜上倾角、受体聚集状态和抗原间距，而这些变量会影响两个识别域能否同时结合。"
+    ],
+    "check": [
+      "Two modeled disulfides, Cys22–96 and Cys146–217, span 2.035 and 2.036 Å. Their geometry supports the two antibody domains locally. The proxy template provides no BCMA binding pose.",
+      "模型中 Cys22–96 和 Cys146–217 两条二硫键分别长 2.035 和 2.036 Å，支持两个抗体域的局部几何。替代模板无法确定 BCMA 结合姿势。"
+    ],
+    "ref": "https://doi.org/10.1186/s13045-018-0681-6"
   },
   {
     "id": "80",
@@ -3994,6 +5021,19 @@ const molecularCases = [
           "归档核验"
         ]
       }
-    ]
+    ],
+    "background": [
+      "Lecanemab is a monospecific antibody against aggregated amyloid-β. Its two arms may encounter different epitope spacings across aggregate forms.",
+      "仑卡奈单抗是识别聚集态 β-淀粉样蛋白（Aβ）的单特异性抗体，不同聚集形态可为两个抗体臂提供不同的表位间距。"
+    ],
+    "limit": [
+      "A brain-derived Aβ42 fibril provides one antigen arrangement. Soluble protofibrils can present different surfaces, so a single filament leaves the binding geometry underdetermined.",
+      "脑组织来源的 Aβ42 纤维只代表一种抗原排列。可溶性原纤维可能暴露不同表面，因此单一纤维结构难以确定抗体的结合方式。"
+    ],
+    "check": [
+      "The IgG model has two heavy–light and two hinge disulfides linking its four chains. The separate 7Q4B fibril supplies a structural comparison. Bivalent occupancy requires a mapped binding interface.",
+      "IgG 模型中，两条重轻链间二硫键和两条铰链二硫键连接四条链。独立的 7Q4B 纤维提供抗原形态参照，判断双臂能否同时结合仍需明确表位和结合界面。"
+    ],
+    "ref": "https://doi.org/10.1007/s13311-022-01308-6"
   }
 ];
