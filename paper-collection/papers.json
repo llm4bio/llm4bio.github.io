@@ -1,5 +1,56 @@
 [
   {
+    "id": "054bb53b4751",
+    "date": "2026-12-30",
+    "title": "Kimi Life Science Plugins for Kimi Hosted Agents",
+    "source": "Kimi.ai · Moonshot AI",
+    "tags": [],
+    "url": "https://www.kimi.ai/news/open-model-for-science",
+    "links": [
+      "https://x.com/Kimi_Moonshot/status/2138263485113131297"
+    ],
+    "related": [
+      {
+        "url": "https://llm4bio.github.io/paper-collection/pdfs/kimi-life-science-plugins.pdf",
+        "label": "12 plugins · 中文清单 (PDF)"
+      },
+      {
+        "url": "https://platform.kimi.ai/docs/hosted-agents/plugins",
+        "label": "Plugin documentation"
+      },
+      {
+        "url": "https://platform.kimi.ai/docs/hosted-agents/quickstart",
+        "label": "Hosted Agents quickstart"
+      },
+      {
+        "url": "https://platform.kimi.ai/console/hosted-agents/resources",
+        "label": "Kimi Console"
+      },
+      {
+        "url": "https://platform.kimi.ai/docs/api-reference/plugins/list-plugins",
+        "label": "List Plugins API"
+      }
+    ],
+    "credit": {
+      "Kimi · Open Models for Science: How Researchers Use Kimi": "https://www.kimi.ai/news/open-model-for-science#kimi-life-science-plugin"
+    }
+  },
+  {
+    "id": "fc0179f12a62",
+    "date": "2026-12-29",
+    "title": "TalkFold: Steering Pretrained Co-folding Models with Frontier Language Models",
+    "source": "arXiv",
+    "tags": [],
+    "url": "https://arxiv.org/abs/2612.45825",
+    "links": [
+      "https://arxiv.org/pdf/2612.45825",
+      "https://github.com/holymollyhao/talkfold"
+    ],
+    "credit": {
+      "Fig. 1 · Kim et al. (2026)": "https://arxiv.org/pdf/2612.45825v1#page=1"
+    }
+  },
+  {
     "id": "df8297d0ed9a",
     "date": "2026-12-27",
     "title": "General-Zero: Towards Unified Biological World Models",
