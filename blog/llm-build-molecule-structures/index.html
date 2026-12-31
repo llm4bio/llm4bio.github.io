@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Building Molecular Structures Beyond AlphaFold 3’s Input Limits with Large Language Models · LLM4Bio</title>
+  <meta name="description" content="An annotated collection of 80 molecular structure cases, from antibody conjugates and modified RNA to large assemblies, with experimental references and a geometry audit.">
+  <meta property="og:title" content="Building Molecular Structures Beyond AlphaFold 3’s Input Limits with Large Language Models · LLM4Bio">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="An annotated collection of 80 molecular structure cases, from antibody conjugates and modified RNA to large assemblies, with experimental references and a geometry audit.">
+  <meta property="og:image" content="https://llm4bio.github.io/blog/llm-build-molecule-structures/previews/04_T-DXd.webp">
+  <meta property="og:url" content="https://llm4bio.github.io/blog/llm-build-molecule-structures/">
+  <link rel="canonical" href="https://llm4bio.github.io/blog/llm-build-molecule-structures/">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="../../favicon.ico?v=2">
+  <link rel="preload" href="../../assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=10">
+  <link rel="stylesheet" href="../../assets/css/collection.css?v=26">
+  <link rel="stylesheet" href="../../assets/css/blog.css?v=1">
+  <script src="../../assets/js/appearance.js?v=7" defer></script>
+  <script src="cases.js?v=1" defer></script>
+  <script src="../../assets/js/blog.js?v=1" defer></script>
+</head>
+<body id="top">
+  <main>
+    <div class="heading">
+      <div class="heading-title">
+        <a class="brand" href="../" lang="en" translate="no">LLM4Bio blog</a>
+        <a class="skills-link" href="../../" data-zh="首页">Home</a>
+        <a class="skills-link" href="../../refs/">Refs</a>
+        <a class="skills-link" href="../../skills/">Skills</a>
+      </div>
+      <div id="site-stats" hidden></div>
+      <button id="switch-language" type="button" lang="zh-CN">中文</button>
+    </div>
+    <article class="story">
+      <time datetime="2026-12-31" data-zh="2026 年 12 月 31 日">December 31, 2026</time>
+      <h1 data-zh="用大语言模型构建超出 AlphaFold 3 输入能力的分子结构">Building Molecular Structures Beyond AlphaFold 3’s Input Limits with Large Language Models</h1>
+      <p class="intro" data-zh="T-DM1 的说明书写着，每个抗体平均携带 3.5 个 DM1。如果请大语言模型把这种药物画成一个分子，第四个载荷该不该画？又该接在哪个赖氨酸上？">The T-DM1 label reports an average of 3.5 DM1 molecules per antibody. Ask a language model to draw a single molecule of the drug. Should it include a fourth payload? Which lysine would carry it?</p>
+      <div class="story-links">
+        <a href="#atlas" data-zh="浏览 80 个案例">Explore 80 cases</a>
+        <a href="#geometry" data-zh="查看几何核验">Geometry checks</a>
+        <a href="https://github.com/llm4bio/LLMPDB">GitHub</a>
+      </div>
+      <figure>
+        <div class="comparison">
+          <a href="#case-03">
+            <img src="previews/03_T-DM1.webp" width="1200" height="1500" alt="T-DM1" fetchpriority="high">
+            <span data-zh="T-DM1 · 4 个赖氨酸位点">T-DM1 · 4 lysine sites</span>
+          </a>
+          <a href="#case-04">
+            <img src="previews/04_T-DXd.webp" width="1200" height="1500" alt="T-DXd" fetchpriority="high">
+            <span data-zh="T-DXd · 8 个半胱氨酸位点">T-DXd · 8 cysteine sites</span>
+          </a>
+        </div>
+        <figcaption data-zh="两种 HER2 抗体偶联药物的计算模型。点击结构可查看假设、下载坐标和旋转视频。">Two computational models of HER2-targeting antibody–drug conjugates. Select either structure for its assumptions, coordinates and rotation video.</figcaption>
+      </figure>
+      <p data-zh="我们选了四个位点。H 链的 Lys329、L 链的 Lys169、K 链的 Lys343 和 M 链的 Lys169 各接一个 MCC–DM1。这样得到一个载药比为 4 的候选分子。换掉其中一个位点，载药比依旧是 4，但载荷与抗体表面的接触就可能改变。说明书中的平均值无法决定这四个位点是否同时存在于一个分子上。">We chose four sites. Lys329 on chain H, Lys169 on L, Lys343 on K and Lys169 on M each carry one MCC–DM1. This gives one candidate with a drug-to-antibody ratio (DAR) of four. Move one attachment and the DAR stays at four, yet the payload may contact a different part of the antibody. The average on the label cannot tell us whether these four sites ever occur together.</p>
+      <p data-zh="再看 T-DXd。说明书给出的数字是每个抗体约 8 个载荷。我们把四对链间二硫键还原后暴露的八个半胱氨酸作为连接位点。两份模型都借用了 1N8Z 的 HER2–Fab 界面，完整抗体的取向、载荷构象和新立体中心来自建模选择。">The T-DXd label reports about eight payloads per antibody. We used the eight cysteines exposed by reducing four interchain disulfides. Both models borrow the HER2–Fab interface from 1N8Z. We chose the arrangement of the full antibody, the linker poses and the configurations at new stereocenters.</p>
+      <div class="citations">
+        <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e" data-zh="KADCYLA 说明书">KADCYLA label</a>
+        <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6" data-zh="ENHERTU 说明书">ENHERTU label</a>
+        <a href="https://www.rcsb.org/structure/1N8Z">PDB 1N8Z</a>
+      </div>
+      <h2 data-zh="大语言模型具体做了什么？">What did the language model do?</h2>
+      <p data-zh="我们把搭建过程拆成一个个可以核对的决定。大语言模型查找来源、比对序列与残基编号、编写和运行装配脚本，再依据核验结果定位问题。脚本对齐实验模板、补建缺失片段、连接修饰基团，并调用 RDKit、OpenMM 等工具生成构象或优化坐标。每个案例的记录都列出所用模板和仍需验证的部分。">We broke each reconstruction into decisions we could check. The LLM located sources, reconciled sequences and residue numbers, wrote and ran assembly scripts, then traced problems flagged by geometry checks. The scripts aligned experimental templates, filled selected gaps, attached chemical groups and called tools such as RDKit and OpenMM to generate conformers or refine coordinates. Each case records its sources and assumptions.</p>
+      <div class="example">
+        <a href="#case-02"><img src="previews/02_Semaglutide_7KI0.webp" loading="lazy" width="1200" height="1500" alt="Semaglutide · GLP-1R"></a>
+        <div>
+          <h3 data-zh="司美格鲁肽缺的那一段">Completing semaglutide</h3>
+          <p data-zh="在 7KI0 里，P 链能看到 30 个肽残基和一段名为 WF1 的修饰片段。我们保留 Aib8，补上末端的 Gly37，再从 Lys26 重建含两个 AEEA、γ-谷氨酸和 C18 二酸的侧臂。读者可以单独选中 X 链，查看这 50 个补建的重原子。">In 7KI0, chain P has 30 visible peptide residues and a modification fragment called WF1. We retained Aib8, added the terminal Gly37 and rebuilt the arm at Lys26 with two AEEA units, γ-glutamate and a C18 diacid. Select chain X in the new file to inspect the 50 modeled heavy atoms of this arm.</p>
+          <p data-zh="这个构象可以用来检查脂链在当前位置会碰到什么。要判断它常朝哪个方向，还得考察其他构象及其出现概率。">This pose lets us ask what the arm touches here. Its preferred direction depends on the other accessible conformations and their populations.</p>
+          <div class="citations"><a href="#case-02" data-zh="查看重建模型">Reconstruction</a><a href="https://www.rcsb.org/structure/7KI0">PDB 7KI0</a><a href="https://doi.org/10.1016/j.celrep.2021.109374" data-zh="冷冻电镜论文">Cryo-EM study</a></div>
+        </div>
+      </div>
+      <h2 data-zh="AlphaFold 3 的输入能指定什么？">What can we specify in AlphaFold 3?</h2>
+      <p data-zh="公开本地版 AlphaFold 3 可以接收蛋白质、DNA、RNA、配体和离子，也能用 bondedAtomPairs 指定共价配体的连接。当前输入规范限制了手工指定聚合物链内及链间共价键的做法。以利那洛肽为例，预测时让模型推断二硫键，和在输入时锁定三组指定配对，是两个不同的问题。把整个分子描述为一个自定义化学组分，还需要重新考虑如何保留肽链编号。">The public local implementation of AlphaFold 3 accepts proteins, DNA, RNA, ligands and ions. Its bondedAtomPairs field can specify covalent ligand attachments. The input specification currently excludes manually assigned covalent bonds within or between polymer chains. For linaclotide, asking the model to infer disulfides differs from fixing three exact pairs in the input. Encoding the whole molecule as one custom chemical component also changes how we track peptide residue numbers.</p>
+      <p data-zh="我们从 9 个案例的 PDB 里读出 24 条指定连接。其中 7 条跨越两条聚合物链。比如在分支泛素 7NBB 里，C 链和 E 链的 Gly76 分别连接到 A 链的 Lys48 和 Lys63。保留三条蛋白链的身份时，当前输入格式无法要求这两条键必须形成。另有 14 条属于可指定的聚合物与配体连接，利那洛肽的 3 条二硫键则写在同一个化学组分内。">We read 24 selected connections from nine cases. Seven join two polymers. In branched ubiquitin (7NBB), Gly76 on chains C and E attaches to Lys48 and Lys63 on chain A, respectively. Keeping all three proteins as polymers prevents a user from requiring these two bonds in the current input format. Fourteen other links use a ligand endpoint, a supported class of attachment. The three linaclotide disulfides are internal to one chemical component.</p>
+      <div class="citations"><a href="#case-36" data-zh="分支泛素">Branched ubiquitin</a><a href="#case-69" data-zh="依特卡肽与 CaSR">Etelcalcetide and CaSR</a><a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/links.csv" data-zh="24 条键的原子编号与距离">24 atom pairs and distances</a><a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/links.py" data-zh="复算脚本">Analysis script</a></div>
+      <p data-zh="另一些问题来自样品本身。T-DM1 的位点丰度需要实验测量。即使知道双抗每只臂的局部结构，也还需要膜锚位置和方向才能讨论两膜之间的桥接。我们给每个案例分配了一个主要问题，点击下方分类可以查看对应结构。这个分类依据任务定义，尚未做 AlphaFold 3 预测准确率对照。">Other questions depend on the sample. T-DM1 site abundances require measurements. Even with the local structure of each bispecific arm, a membrane-bridging model needs anchor positions and orientations. We assigned each case one primary challenge. Select a category below to inspect its examples. These counts describe the tasks. An AlphaFold 3 accuracy comparison would require a separate benchmark.</p>
+      <div id="questions"></div>
+      <div class="citations"><a href="https://github.com/google-deepmind/alphafold3/blob/b29605a1e58b4134fd1cbe410b7bc3746c69cf8a/docs/input.md#bonds" data-zh="AlphaFold 3 输入规范">AlphaFold 3 input specification</a><a href="https://doi.org/10.1038/s41586-024-07487-w" data-zh="AlphaFold 3 论文">AlphaFold 3 paper</a><a href="#case-70" data-zh="利那洛肽">Linaclotide</a></div>
+      <h2 data-zh="双抗的两种排列，相差多少？">How much does domain order change the spacing?</h2>
+      <p data-zh="Ex3 是一种同时结合 EGFR 和 CD3 的双特异性抗体片段。研究者解析了两种可变域排列，每种都有闭合、中间和开放三种状态。我们从六份实验模型中找出共同可见的 508 个 sEGFR 和 168 个 CD3 Cα 原子，分别取几何中心，计算两个中心的直线距离。">Ex3 is a bispecific antibody fragment that binds EGFR and CD3. Researchers resolved two variable-domain orders, each in closed, middle and open states. We identified the 508 sEGFR and 168 CD3 Cα atoms shared across all six experimental models, then measured the straight-line distance between the two geometric centers.</p>
+      <div class="example experiment">
+        <a href="#case-48"><img src="previews/48_Ex3_9IP8.webp" loading="lazy" width="1200" height="1500" alt="Ex3 · PDB 9IP8"></a>
+        <div>
+          <h3 data-zh="两抗原的中心距（Å）">Antigen centroid distance (Å)</h3>
+          <label class="switch"><input id="all-sites" type="checkbox"> <span data-zh="改用每个结构的全部可见 Cα">Use all resolved Cα sites per structure</span></label>
+          <table id="ex3">
+            <thead><tr><th data-zh="构象">State</th><th>HL</th><th>LH</th><th>LH − HL</th></tr></thead>
+            <tbody>
+              <tr><th data-zh="闭合">Closed</th><td><a href="#case-48">9IP8</a><span>97.2</span></td><td><a href="#case-48-4">9IPC</a><span>112.2</span></td><td>15.0</td></tr>
+              <tr><th data-zh="中间">Middle</th><td><a href="#case-48-2">9IP9</a><span>92.8</span></td><td><a href="#case-48-5">9IPD</a><span>105.9</span></td><td>13.1</td></tr>
+              <tr><th data-zh="开放">Open</th><td><a href="#case-48-3">9IPA</a><span>95.4</span></td><td><a href="#case-48-6">9IPE</a><span>103.9</span></td><td>8.5</td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-zh="差值先用原始距离相减，再四舍五入。点击 PDB 编号可查看对应结构。">Differences use unrounded distances. Select a PDB ID to inspect the structure.</p>
+        </div>
+      </div>
+      <p data-zh="三组比较中，LH 型的中心距都较大。采用共同位点时，相差 8.5–15.0 Å。换成各自全部可见位点，方向依旧。链 A 和 C 给出的是抗原几何中心，膜间距和 T 细胞活性仍需各自的实验依据。">The LH models have larger separations in all three comparisons, by 8.5–15.0 Å using the shared sites. Including every resolved site preserves that ordering. Chains A and C describe antigen geometry. Membrane spacing and T-cell activity each need independent evidence.</p>
+      <div class="citations"><a href="https://doi.org/10.1016/j.celrep.2025.115965" data-zh="Ex3 原始论文">Ex3 study</a><a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/ex3.py" data-zh="计算脚本">Analysis script</a><a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/ex3.csv" data-zh="距离数据">Distance table</a></div>
+      <h2 data-zh="同一套坐标格式，可以描述多大的对象？">What fits in a coordinate file?</h2>
+      <p data-zh="度拉糖肽的两条链各有 275 个氨基酸。连接肽足够柔软，允许两段 GLP-1 类似肽相对 Fc 转动。一个二聚体模型只能给出一组角度。对 Inclisiran，先要逐位记录核糖和骨架修饰，再决定三价 GalNAc 糖簇的位置。我们保留游离双链，并另给出一个糖分支与 ASGPR 叠合的假说。三个分支能否同时结合，仍有待检验。">Dulaglutide has two 275-residue chains. Flexible linkers allow the GLP-1 analogs to move relative to Fc. A single dimer captures one set of angles. For inclisiran, the first step is to specify sugar and backbone modifications at each position, followed by the placement of a triantennary GalNAc cluster. We kept the free duplex and separately aligned one sugar branch to ASGPR. Whether all three branches can bind together remains open.</p>
+      <figure>
+        <div class="comparison three">
+          <a href="#case-13"><img src="previews/13_Dulaglutide.webp" width="720" height="900" loading="lazy" alt="Dulaglutide"><span data-zh="度拉糖肽 · 模型">Dulaglutide · Model</span></a>
+          <a href="#case-19"><img src="previews/19_Inclisiran.webp" width="1200" height="1500" loading="lazy" alt="Inclisiran"><span data-zh="Inclisiran · 模型">Inclisiran · Model</span></a>
+          <a href="#case-42"><img src="previews/42_AAV2_1LP3_bio1.webp" width="720" height="900" loading="lazy" alt="AAV2"><span data-zh="AAV2 · 实验参照">AAV2 · Reference</span></a>
+        </div>
+        <figcaption data-zh="三幅图分别按各自尺寸取景。AAV2 使用 1LP3 的生物装配，展示实验解析的壳体区域。">Each view has its own scale. The AAV2 image shows the resolved capsid regions of biological assembly 1 in 1LP3.</figcaption>
+      </figure>
+      <p data-zh="AAV2 壳体有 60 个亚基，完整装配有 249,120 个原子。传统 PDB 文件的五位原子序号容纳不下这个数字。案例库提供完整 mmCIF 文件，也把同一坐标系中的壳体分为三份 PDB。切换到单个分片时，看到的只是整个壳体的一部分。">The 60-subunit AAV2 assembly has 249,120 atoms. That count exceeds the five-digit atom serial field in the legacy PDB format. The collection offers a complete mmCIF file as well as three PDB parts in the same coordinate frame. Each part shows only a portion of the capsid.</p>
+      <p data-zh="每个视图都附有透明背景高清 PNG、8 秒旋转视频和循环 GIF。旋转时分子内部的坐标固定。纳米制剂的颗粒图采用剖视，点代表示意组分。胶原等细长结构沿长轴方向观察，便于看清横截面。">Each view includes a transparent high-resolution PNG, an eight-second rotation and a looping GIF. Internal coordinates stay fixed during rotation. The nanoparticle cutaways use points to illustrate component distributions. Near-axial views of long structures such as collagen show their cross-sections.</p>
+      <h2 id="geometry" data-zh="核验能发现什么？">What does the audit catch?</h2>
+      <p data-zh="一个常见的错误是给泛素的末端羧基加上一条连接，却保留了多余的末端氧。我们把泛素 Gly76 接到核小体模型 K 链的 Lys117 时，移除了 OXT，再优化连接处。二硫键也有类似陷阱。即使两个硫原子的距离合适，两侧的扭转角也可能异常。在 48 份 OpenMM 模型中，优化后 639 条显式二硫键的 χ3 绝对值为 81.7°–105.6°。">A terminal oxygen can be left behind when a new bond is added to ubiquitin. In the nucleosome model, we removed OXT while attaching Gly76 to Lys117 on chain K and refined the junction. A disulfide presents a different problem. Even with a plausible sulfur–sulfur distance, the surrounding atoms can form a strained torsion. Across 48 OpenMM models, the absolute χ3 angles of 639 explicit disulfides ranged from 81.7° to 105.6° after refinement.</p>
+      <p data-zh="80 个案例共含 143 份 PDB。80 份计算文件按体系做了约束优化。其余 63 份来自实验归档，其中 23 份局部调整了坐标，3 份修订了连接或占位记录，37 份保留原始归档。一个案例可以包含多个构象、参照文件或装配分片。">The 80 cases contain 143 PDB files. We refined 80 computational files using restraints appropriate to each system. Of the 63 files derived from experimental archives, 23 had local coordinate adjustments, three had connectivity or occupancy updates and 37 retained their archived representation. One case can include several poses, references or parts of a larger assembly.</p>
+      <p data-zh="对照同名的 143 份初稿，42 份文件共触发 2,469 项阈值报警，其中 2,417 项是标准氨基酸残基内部键长偏差超过 0.15 Å。另有 374 对近距离原子需要复核连接关系。按这些规则修整坐标、补录连接后，两类计数都降至零。修整和复查用的是同一套规则。">We screened the initial versions of the same 143 files. In 42 files, 2,469 features crossed a threshold. Most (2,417) were bonds within standard amino acids that differed from their reference lengths by more than 0.15 Å. A further 374 close pairs required a connectivity review. After coordinate repairs and annotation, both counts fell to zero under the same rules that guided the work.</p>
+      <p data-zh="逐文件检查覆盖 2,435,537 个重原子和 294,909 条标准肽键。筛查包括标准氨基酸的键长与手性、显式连接、明显过配位和小于 1.15 Å 的极短重原子接触。42 份文件中仍有 384 处标准蛋白坐标缺口。单文件检查没有覆盖分片间的接触，也无法判定柔性域的真实取向或样品中各构象的比例。">The file-by-file screen covered 2,435,537 heavy atoms and 294,909 standard peptide bonds. It checked standard amino acid bond lengths and chirality, explicit links, obvious overcoordination and heavy-atom contacts below 1.15 Å. We still recorded 384 protein coordinate gaps in 42 files. This screen excludes contacts between separate files and cannot establish the true orientations or populations of flexible domains.</p>
+      <div class="citations">
+        <a href="#case-43" data-zh="核小体案例">Nucleosome case</a>
+        <a href="https://github.com/llm4bio/LLMPDB/blob/main/analysis/paired_audit.csv" data-zh="修整前后对照表">Paired audit</a>
+        <a href="https://github.com/llm4bio/LLMPDB/blob/main/Relaxed/checks.csv" data-zh="逐文件核验表">File-level checks</a>
+        <a href="https://github.com/llm4bio/LLMPDB/blob/main/Relaxed/gaps.csv" data-zh="坐标缺口表">Coordinate gaps</a>
+      </div>
+    </article>
+    <section id="atlas" aria-labelledby="atlas-title">
+      <div class="heading">
+        <div class="heading-title">
+          <h2 id="atlas-title" data-zh="分子结构案例库">Structure collection</h2>
+          <output id="count" aria-live="polite"></output>
+        </div>
+        <div class="toolbar">
+          <label class="query">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="query" type="search" autocomplete="off" spellcheck="false">
+          </label>
+          <select id="group"></select>
+          <select id="question"></select>
+          <button id="reset" type="button" data-zh="清空筛选">Reset filters</button>
+        </div>
+      </div>
+      <div id="choices" role="group" class="tags"></div>
+      <div id="grid"></div>
+      <p id="empty" hidden data-zh="没有符合条件的案例。">No matching cases.</p>
+      <noscript><a href="https://github.com/llm4bio/LLMPDB/tree/main/Relaxed">Browse all 80 cases on GitHub</a></noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="tools">
+      <button id="language" type="button" lang="zh-CN">中文</button>
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 8.65 8.65 0 1 0 20.5 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+      </button>
+    </div>
+    <a href="#top">
+      <span data-zh="回到顶部">Back to top</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </a>
+  </footer>
+  <dialog id="detail" aria-labelledby="paper-title">
+    <button class="close" type="button" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+    <a id="full-image" target="_blank" rel="noopener noreferrer"><img id="preview" width="720" height="900" alt=""></a>
+    <div class="reading">
+      <div class="meta" id="kind"></div>
+      <h2 id="paper-title"></h2>
+      <select id="variant"></select>
+      <div class="note" id="coordinates" aria-live="polite"></div>
+      <div class="resources"></div>
+      <h3 data-zh="案例范围">Case scope</h3>
+      <p id="scope"></p>
+      <div id="sources" class="citations"></div>
+    </div>
+  </dialog>
+</body>
+</html>
