@@ -1,5 +1,36 @@
 [
   {
+    "id": "dcdd1c7f2f9a",
+    "date": "2026-12-31",
+    "title": "5 prompts to draw chemistry in Claude with MolDraw",
+    "source": "MolDraw",
+    "tags": [
+      "LLM",
+      "Chemistry",
+      "Claude",
+      "Small molecule"
+    ],
+    "url": "https://x.com/moldraw/status/2138613177231278405",
+    "links": [],
+    "related": [
+      {
+        "url": "https://www.moldraw.com/docs/developers/connect-ai-agents-to-moldraw-with-mcp/#connect-claude",
+        "label": "Connect Claude to MolDraw via MCP"
+      },
+      {
+        "url": "https://www.moldraw.com/docs/developers/connect-ai-agents-to-moldraw-with-mcp/#example-prompts",
+        "label": "More example prompts"
+      },
+      {
+        "url": "https://www.moldraw.com/",
+        "label": "MolDraw editor"
+      }
+    ],
+    "credit": {
+      "MolDraw · Caffeine and (S)-ibuprofen examples": "https://x.com/moldraw/status/2138613177231278405"
+    }
+  },
+  {
     "id": "054bb53b4751",
     "date": "2026-12-30",
     "title": "Kimi Life Science Plugins for Kimi Hosted Agents",
@@ -36,6 +67,44 @@
     }
   },
   {
+    "id": "b02689b543c8",
+    "date": "2026-12-30",
+    "title": "General-purpose LLMs outperform protein foundation models in designing protein circular permutation",
+    "source": "arXiv",
+    "tags": [
+      "LLM",
+      "Protein",
+      "Benchmark",
+      "Design",
+      "PLM"
+    ],
+    "url": "https://arxiv.org/abs/2612.48402",
+    "links": [
+      "https://arxiv.org/pdf/2612.48402"
+    ],
+    "related": [
+      {
+        "url": "https://arxiv.org/pdf/2612.48402#page=11",
+        "label": "Supplementary Tables S1–S20"
+      },
+      {
+        "url": "https://circular-permutation-study.yikuuun-zhang.chatgpt.site/",
+        "label": "Interactive report · sign-in required"
+      },
+      {
+        "url": "https://www.nature.com/articles/s41467-026-74059-z",
+        "label": "SplitSeek-Pro · Wang et al."
+      },
+      {
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-74059-z/MediaObjects/41467_2026_74059_MOESM3_ESM.xlsx",
+        "label": "Experimental labels · Supplementary Data 1 (XLSX)"
+      }
+    ],
+    "credit": {
+      "Fig. 1 · Zhang & Jiang (2026)": "https://arxiv.org/pdf/2612.48402#page=2"
+    }
+  },
+  {
     "id": "fc0179f12a62",
     "date": "2026-12-29",
     "title": "TalkFold: Steering Pretrained Co-folding Models with Frontier Language Models",
@@ -48,6 +117,72 @@
     ],
     "credit": {
       "Fig. 1 · Kim et al. (2026)": "https://arxiv.org/pdf/2612.45825v1#page=1"
+    }
+  },
+  {
+    "id": "33ac18e9ea00",
+    "date": "2026-12-29",
+    "title": "Latent Space Programming",
+    "source": "Carnegie Mellon University",
+    "tags": [
+      "LLM",
+      "Protein",
+      "AI4Science",
+      "Cell",
+      "Folding"
+    ],
+    "url": "https://latent-space-programming.github.io/",
+    "links": [],
+    "related": [
+      {
+        "url": "https://latent-space-programming.github.io/#protein-folding",
+        "label": "ESMFold2 · Open and closed protein conformations"
+      },
+      {
+        "url": "https://latent-space-programming.github.io/#microscopy",
+        "label": "CELL-Diff3D · 3D virtual staining"
+      },
+      {
+        "url": "https://doi.org/10.64898/2026.06.03.729735",
+        "label": "ESMFold2 paper"
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.02324",
+        "label": "DynaCell / CELL-Diff3D paper"
+      }
+    ],
+    "credit": {
+      "Jaiswal et al. · Steering FlgA with ESMFold2": "https://latent-space-programming.github.io/media/science/protein-dark.jpg"
+    }
+  },
+  {
+    "id": "6beb2e93be7a",
+    "date": "2026-12-28",
+    "title": "ATOM: A Shared Interface for 3D Atomic Geometry in Large Language Models",
+    "source": "arXiv",
+    "tags": [
+      "LLM",
+      "Protein",
+      "AI4Science",
+      "Chemistry",
+      "Structure"
+    ],
+    "url": "https://arxiv.org/abs/2612.45595",
+    "links": [
+      "https://arxiv.org/pdf/2612.45595"
+    ],
+    "related": [
+      {
+        "url": "https://arxiv.org/pdf/2612.45595#page=11",
+        "label": "Protein stability · BioEmu-Test-364 (Table 3)"
+      },
+      {
+        "url": "https://zenodo.org/records/15672282",
+        "label": "BioEmu reference data · Zenodo"
+      }
+    ],
+    "credit": {
+      "Fig. 1 · Yan et al., ByteDance Seed (2026)": "https://arxiv.org/pdf/2612.45595#page=2"
     }
   },
   {
@@ -1818,6 +1953,38 @@
     ],
     "url": "https://www.nature.com/articles/s42256-026-01329-2",
     "links": []
+  },
+  {
+    "id": "22131b657404",
+    "date": "2026-11-27",
+    "title": "Generating proteins with complex functions",
+    "source": "Nature Machine Intelligence · News & Views",
+    "tags": [
+      "Protein",
+      "Design",
+      "Generative model",
+      "News"
+    ],
+    "url": "https://www.nature.com/articles/s42256-026-01330-9",
+    "links": [
+      "https://doi.org/10.1038/s42256-026-01330-9"
+    ],
+    "related": [
+      {
+        "id": "f488504db498"
+      },
+      {
+        "url": "https://github.com/bjing2016/ProDiT",
+        "label": "ProDiT code"
+      },
+      {
+        "url": "https://doi.org/10.5281/zenodo.22968915",
+        "label": "ProDiT v1.0.0 · Zenodo"
+      }
+    ],
+    "credit": {
+      "Fig. 1 · Alamdari & Yang (2026)": "https://www.nature.com/articles/s42256-026-01330-9#figure-1"
+    }
   },
   {
     "id": "702d479bdb3d",
